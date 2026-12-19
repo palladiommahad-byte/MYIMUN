@@ -21,7 +21,7 @@ export function CertificateDownloadButton({ delegateName, eventDate, edition, si
         try {
             await generateCertificatePDF({
                 delegateName, eventDate, edition, signatory, location,
-                filename: `MGMUN-Certificate-${delegateName.replace(/\s+/g, '-')}.pdf`,
+                filename: `MYIMUN-Certificate-${delegateName.replace(/\s+/g, '-')}.pdf`,
             });
         } catch (err) {
             console.error('PDF generation failed:', err);

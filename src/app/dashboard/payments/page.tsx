@@ -420,7 +420,7 @@ export default function PaymentsPage() {
                             <input type="checkbox" checked={agreedToTerms} onChange={e => setAgreedToTerms(e.target.checked)}
                                 style={{ width: 16, height: 16, marginTop: 2, flexShrink: 0, accentColor: C.accent, cursor: 'pointer' }} />
                             <span style={{ fontSize: 13, color: C.textSec, lineHeight: 1.55 }}>
-                                I have read and agree to MGMUN&apos;s{' '}
+                                I have read and agree to MYIMUN&apos;s{' '}
                                 <Link href="/dashboard/terms" target="_blank" style={{ color: C.accent, fontWeight: 600 }}>Terms &amp; Conditions</Link>.
                                 <span style={{ color: C.red }}> *</span>
                             </span>

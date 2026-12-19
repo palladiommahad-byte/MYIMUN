@@ -7,7 +7,7 @@ export const TERMS_LAST_UPDATED = 'June 24, 2026';
 export const TERMS_SECTIONS: { title: string; body: React.ReactNode }[] = [
     {
         title: '1. Acceptance of Terms',
-        body: 'By creating a delegate account, registering for a MGMUN (Moroccan Global Model UN) event, or otherwise using this platform, you agree to be bound by these Terms & Conditions. If you do not agree, please do not register or use the platform.',
+        body: 'By creating a delegate account, registering for a MYIMUN (Moroccan Youth International Model UN) event, or otherwise using this platform, you agree to be bound by these Terms & Conditions. If you do not agree, please do not register or use the platform.',
     },
     {
         title: '2. Eligibility & Registration',
@@ -21,7 +21,7 @@ export const TERMS_SECTIONS: { title: string; body: React.ReactNode }[] = [
         title: '4. Payments & Packages',
         body: (
             <>
-                Conference packages must be paid in full according to the chosen package. All payments must be made exclusively through the official channels provided on this platform — using the bank account details published on your Payments page, or as instructed directly by the treasury agent assigned to your registration. MGMUN is not responsible for funds sent to any other account, intermediary, or unofficial channel.
+                Conference packages must be paid in full according to the chosen package. All payments must be made exclusively through the official channels provided on this platform — using the bank account details published on your Payments page, or as instructed directly by the treasury agent assigned to your registration. MYIMUN is not responsible for funds sent to any other account, intermediary, or unofficial channel.
                 <br /><br />
                 <strong style={{ color: '#0B1B3D' }}>Payment and Refund Policy</strong>
                 <br /><br />
@@ -31,7 +31,7 @@ export const TERMS_SECTIONS: { title: string; body: React.ReactNode }[] = [
                 <br /><br />
                 <strong style={{ color: '#0B1B3D' }}>2. Organizational Commitments Following Payment</strong>
                 <br />
-                Once payment has been confirmed, MGMUN begins making the necessary arrangements for the delegate, including hotel accommodation reservations, preparation of conference documents and materials, and allocation of the human resources, logistical support, and services associated with participation.
+                Once payment has been confirmed, MYIMUN begins making the necessary arrangements for the delegate, including hotel accommodation reservations, preparation of conference documents and materials, and allocation of the human resources, logistical support, and services associated with participation.
                 <br /><br />
                 <strong style={{ color: '#0B1B3D' }}>3. Cancellation by the Delegate</strong>
                 <br />
@@ -39,17 +39,17 @@ export const TERMS_SECTIONS: { title: string; body: React.ReactNode }[] = [
                 <br /><br />
                 <strong style={{ color: '#0B1B3D' }}>4. Conference Cancellation, Postponement, and Refund Policy</strong>
                 <br />
-                In the event that MGMUN permanently cancels the conference, participants will be informed of the available options, which may include receiving a credit that can be used to participate in any future MGMUN conference or requesting a partial refund.
+                In the event that MYIMUN permanently cancels the conference, participants will be informed of the available options, which may include receiving a credit that can be used to participate in any future MYIMUN conference or requesting a partial refund.
                 <br /><br />
                 Participants who do not wish to accept the credit may request a partial refund. The refund amount, payment method, and refund schedule must be agreed upon by both parties. Participants must follow the organization&apos;s guidelines and procedures for processing partial refunds.
                 <br /><br />
-                This refund policy applies exclusively when MGMUN permanently cancels the conference. All refund arrangements will be handled in accordance with applicable laws and the organization&apos;s legal obligations.
+                This refund policy applies exclusively when MYIMUN permanently cancels the conference. All refund arrangements will be handled in accordance with applicable laws and the organization&apos;s legal obligations.
                 <br /><br />
                 If the conference is postponed or rescheduled, participation fees will remain non-refundable, and participants will not be entitled to request a partial or full refund solely on the basis of the postponement or rescheduling, subject to applicable laws.
                 <br /><br />
                 <strong style={{ color: '#0B1B3D' }}>5. Force Majeure and Exceptional Circumstances</strong>
                 <br />
-                MGMUN reserves the right to take appropriate organizational measures in cases of force majeure or exceptional circumstances beyond its control, while respecting applicable laws and the legal rights of participants.
+                MYIMUN reserves the right to take appropriate organizational measures in cases of force majeure or exceptional circumstances beyond its control, while respecting applicable laws and the legal rights of participants.
                 <br /><br />
                 <strong style={{ color: '#0B1B3D' }}>6. Acknowledgment and Acceptance of the Policy</strong>
                 <br />
@@ -65,11 +65,11 @@ export const TERMS_SECTIONS: { title: string; body: React.ReactNode }[] = [
     },
     {
         title: '6. Intellectual Property',
-        body: 'Position papers, resolutions, and other materials you submit remain your intellectual property, but you grant MGMUN a non-exclusive license to store, review, and use them for conference administration and archival purposes.',
+        body: 'Position papers, resolutions, and other materials you submit remain your intellectual property, but you grant MYIMUN a non-exclusive license to store, review, and use them for conference administration and archival purposes.',
     },
     {
         title: '7. Limitation of Liability',
-        body: 'MGMUN and its organizers are not liable for indirect, incidental, or consequential damages arising from your participation, travel, or accommodation arrangements related to the conference.',
+        body: 'MYIMUN and its organizers are not liable for indirect, incidental, or consequential damages arising from your participation, travel, or accommodation arrangements related to the conference.',
     },
     {
         title: '8. Changes to These Terms',

@@ -69,7 +69,7 @@ export default function AdminRegistrationPage() {
     const registrationWhatsappMessage = (reg: Registration) => [
         `Hello ${reg.fullName},`,
         '',
-        'This is the MGMUN Secretariat contacting you about your registration.',
+        'This is the MYIMUN Secretariat contacting you about your registration.',
         '',
         `Registration status: ${reg.status}`,
         `Payment status: ${reg.paymentStatus}`,
@@ -108,7 +108,7 @@ export default function AdminRegistrationPage() {
                 <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Registrations
                 </h1>
-                <p style={{ fontSize: 14, color: C.textSec }}>Review and approve delegates applying to participate in MGMUN.</p>
+                <p style={{ fontSize: 14, color: C.textSec }}>Review and approve delegates applying to participate in MYIMUN.</p>
             </div>
 
             {/* ── Breakdown ── */}
@@ -334,7 +334,7 @@ export default function AdminRegistrationPage() {
                                 [CheckCircle2, 'Parent / guardian approval', viewReg.age < 18 ? (viewReg.parentApproval ? 'Confirmed' : 'Missing') : 'Not required'],
                                 [Megaphone, 'Heard about us from', viewReg.heardFrom],
                                 [Award, 'First time in a MUN?', viewReg.firstTimeMun ? 'Yes' : 'No'],
-                                [Repeat, 'Attended MGMUN before?', viewReg.attendedMyimunBefore ? 'Yes' : 'No'],
+                                [Repeat, 'Attended MYIMUN before?', viewReg.attendedMyimunBefore ? 'Yes' : 'No'],
                                 ...(viewReg.type === 'Group' ? [
                                     [Building2, 'Institution', viewReg.institution],
                                     [Users, 'Group Name', viewReg.groupName],

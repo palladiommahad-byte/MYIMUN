@@ -146,7 +146,7 @@ export default function CommitteePage() {
                                     <div className="committee-hero-country" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 2 }}>
                                         <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>Representing:</span>
                                         <img src={(application?.assignedCountry && getFlag(application.assignedCountry)) || '/assets/MYIMUN-EMBLEM-WHITE.png'}
-                                            alt={application?.assignedCountry || 'MGMUN'}
+                                            alt={application?.assignedCountry || 'MYIMUN'}
                                             style={{ width: 26, height: 26, borderRadius: '50%', objectFit: application?.assignedCountry ? 'cover' : 'contain', border: '2px solid rgba(255,255,255,0.4)', flexShrink: 0 }} />
                                         <strong style={{ color: application?.assignedCountry ? 'white' : 'rgba(255,255,255,0.6)', fontSize: 13, fontStyle: application?.assignedCountry ? 'normal' : 'italic' }}>
                                             {application?.assignedCountry || 'Country assignment pending'}

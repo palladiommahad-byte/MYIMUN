@@ -4,7 +4,7 @@ import { parseMoroccoDateTime, type SiteMaintenanceSettings } from '@/lib/siteMa
 import { MaintenancePage } from '@/components/maintenance/MaintenancePage';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'Maintenance preview | MGMUN', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Maintenance preview | MYIMUN', robots: { index: false, follow: false } };
 
 /** Preview of the maintenance page with the current settings (linked from Admin → Settings). */
 export default async function MaintenancePreviewPage() {

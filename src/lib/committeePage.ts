@@ -14,9 +14,9 @@ export interface CommitteePageData {
 }
 
 export const DEFAULT_COMMITTEE_PAGE: CommitteePageData = {
-    tag: 'MGMUN COMMITTEES',
+    tag: 'MYIMUN COMMITTEES',
     heading: 'Where Diplomacy Happens!',
-    introduction: 'MGMUN committees cover global and regional issues, from peace and health to development and cooperation.',
+    introduction: 'MYIMUN committees cover global and regional issues, from peace and health to development and cooperation.',
     committees: [
         {
             id: 'showcase-unsc',

@@ -221,7 +221,7 @@ export default function DelegateMessagesPage() {
                             </div>
                             <div>
                                 <p style={{ fontSize: 15, fontWeight: 600, color: C.text }}>Secretariat</p>
-                                <p style={{ fontSize: 12, color: C.textSec }}>MGMUN organizing team</p>
+                                <p style={{ fontSize: 12, color: C.textSec }}>MYIMUN organizing team</p>
                             </div>
                         </>
                     )}

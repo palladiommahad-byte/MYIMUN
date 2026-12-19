@@ -8,7 +8,7 @@ import { phoneDigits, whatsappHref } from '@/lib/contactLinks';
 import { COUNTRIES, type Country } from '@/lib/countries';
 
 /* ════════════════════════════════════════════════════════════
-   MGMUN Landing Page — fully admin-controllable.
+   MYIMUN Landing Page — fully admin-controllable.
    Every section reads its copy/images from the `landingPage`
    context (editable in Admin → Landing Page). Styles live in
    src/styles/site.css (`site-` classes).
@@ -277,7 +277,7 @@ function Hero() {
                         data-ready={videoReady}
                         onLoad={() => setTimeout(() => setVideoReady(true), 900)}
                         src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&controls=0&disablekb=1&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${HERO_VIDEO_START}`}
-                        title="MGMUN highlights"
+                        title="MYIMUN highlights"
                         allow="autoplay; encrypted-media; picture-in-picture"
                         tabIndex={-1}
                     />
@@ -329,7 +329,7 @@ function Hero() {
                     <span className="site-orbit__ring site-orbit__ring--inner" aria-hidden="true"><i /></span>
                     <span className="site-orbit__pulse" aria-hidden="true" />
                     <div className="site-orbit__core">
-                        <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="MGMUN emblem" />
+                        <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="MYIMUN emblem" />
                     </div>
 
                     {/* Location + dates come from the published event (Admin → Events).
@@ -398,7 +398,7 @@ function WhoWeAre() {
             <div className="site-glow" style={{ top: -120, right: -160 }} />
             <div className="site-shell site-split">
                 <Reveal className="site-photo site-arch">
-                    <AdminImage src={w.image} fallback={IMG.whoWeAre} loading={isPublicLoading} alt="MGMUN delegates at conference table" style={{ aspectRatio: '4 / 4.6' }} />
+                    <AdminImage src={w.image} fallback={IMG.whoWeAre} loading={isPublicLoading} alt="MYIMUN delegates at conference table" style={{ aspectRatio: '4 / 4.6' }} />
                     <div className="site-photo__badge site-photo__badge--emblem" aria-hidden="true">
                         <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="" />
                     </div>
@@ -524,7 +524,7 @@ function RepresentedCountries() {
             <div className="site-shell">
                 <Reveal className="site-countries__card site-dark">
                     <div className="site-countries__head">
-                        <img className="site-countries__logo" src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="MGMUN" />
+                        <img className="site-countries__logo" src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="MYIMUN" />
                         <h2 className="site-h3">Represented Countries</h2>
                     </div>
 
@@ -626,7 +626,7 @@ function EventAnnouncement() {
                 </Reveal>
 
                 <Reveal className="site-photo site-arch site-announce__media" delay={150}>
-                    <AdminImage src={a.image} fallback={IMG.announcement} loading={isPublicLoading} alt="MGMUN conference room" />
+                    <AdminImage src={a.image} fallback={IMG.announcement} loading={isPublicLoading} alt="MYIMUN conference room" />
                 </Reveal>
             </div>
             <Wave />
@@ -700,7 +700,7 @@ function UnStory() {
                         </p>
                         <p className="site-lead" style={{ marginTop: 14 }}>
                             Eight decades later, the United Nations is where countries negotiate, compromise and act together.
-                            At MGMUN, you step into those same seats — and learn how diplomacy really works.
+                            At MYIMUN, you step into those same seats — and learn how diplomacy really works.
                         </p>
                         <div ref={factsRef} className="site-un__facts site-stagger" data-visible={factsVisible}>
                             {UN_FACTS.map((f, i) => (
@@ -732,13 +732,13 @@ function GetStarted() {
     const { landingPage, isPublicLoading, conferenceSettings } = useConference();
     const g = landingPage.getStarted;
     const whatsappPhone = conferenceSettings.whatsappSupportPhone;
-    const waLink = whatsappHref(whatsappPhone, 'Hello MGMUN Secretariat, I would like more information about registration.');
+    const waLink = whatsappHref(whatsappPhone, 'Hello MYIMUN Secretariat, I would like more information about registration.');
     return (
         <section className="site-section site-section--tint" style={{ paddingTop: 72 }}>
             <Reveal className="site-shell">
                 <div className="site-cta">
                     <div className="site-cta__media">
-                        <AdminImage src={g.image} fallback={IMG.getStarted} loading={isPublicLoading} alt="MGMUN delegates with country flags" />
+                        <AdminImage src={g.image} fallback={IMG.getStarted} loading={isPublicLoading} alt="MYIMUN delegates with country flags" />
                     </div>
                     <div className="site-cta__body">
                         <img className="site-cta__emblem" src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" aria-hidden="true" />
@@ -814,7 +814,7 @@ function GallerySection() {
                     <span className="site-bento__overlay">
                         <span className="site-bento__pill">
                             <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" />
-                            {pill || 'MGMUN'}
+                            {pill || 'MYIMUN'}
                         </span>
                         <span className="site-bento__title">
                             <span className="site-accent">{w.headingAccent}</span> {w.heading}

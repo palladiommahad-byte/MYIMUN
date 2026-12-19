@@ -37,8 +37,8 @@ export default function AboutPage() {
                     <div className={styles.missionMedia}>
                         {content.missionImage ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={content.missionImage} alt="MGMUN delegates collaborating" />
-                        ) : <div className={styles.imagePlaceholder}>MGMUN</div>}
+                            <img src={content.missionImage} alt="MYIMUN delegates collaborating" />
+                        ) : <div className={styles.imagePlaceholder}>MYIMUN</div>}
                     </div>
                     <div className={styles.missionCopy}>
                         <span className={styles.tag}>{content.missionTag}</span>
@@ -130,7 +130,7 @@ export default function AboutPage() {
                                         whileHover={{ scale: 1.025 }}
                                         transition={{ duration: 0.45 }}
                                     />
-                                ) : <div className={styles.imagePlaceholder}>MGMUN {entry.year}</div>}
+                                ) : <div className={styles.imagePlaceholder}>MYIMUN {entry.year}</div>}
                                 <span>{String(index + 1).padStart(2, '0')}</span>
                             </div>
                             <h3>{entry.title}</h3>

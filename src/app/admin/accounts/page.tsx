@@ -178,7 +178,7 @@ export default function AdminAccountsPage() {
         return [
             `Hello ${resetTarget.name},`,
             '',
-            'Your MGMUN delegate login credentials have been reset.',
+            'Your MYIMUN delegate login credentials have been reset.',
             '',
             `Full name: ${resetTarget.name}`,
             `Email: ${resetTarget.email}`,

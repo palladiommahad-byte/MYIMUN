@@ -11,7 +11,7 @@ export default function NotFound() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                     src="/assets/MYIMUN-EMBLEM-WHITE.png"
-                    alt="MGMUN"
+                    alt="MYIMUN"
                     className="mx-auto h-[104px] w-[166px] object-contain sm:h-[118px] sm:w-[188px]"
                 />
 

@@ -142,7 +142,7 @@ export default function DashboardPage() {
                         Live Session Active
                     </div>
                     <h1 className="app-hero-title" style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 'clamp(20px,5vw,32px)', color: 'white', lineHeight: 1.25, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                        <img src={flagUrl || '/assets/MYIMUN-EMBLEM-WHITE.png'} alt={displayCountry || 'MGMUN'} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: flagUrl ? 'cover' : 'contain', padding: flagUrl ? 0 : 2, border: '2px solid rgba(255,255,255,0.4)', flexShrink: 0 }} />
+                        <img src={flagUrl || '/assets/MYIMUN-EMBLEM-WHITE.png'} alt={displayCountry || 'MYIMUN'} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: flagUrl ? 'cover' : 'contain', padding: flagUrl ? 0 : 2, border: '2px solid rgba(255,255,255,0.4)', flexShrink: 0 }} />
                         {isAssigned ? `Ready to lead, ${displayCountry} Delegate?` : `Welcome, ${user?.name || 'Delegate'}!`}
                     </h1>
                     <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: 14, maxWidth: 460, lineHeight: 1.6, marginBottom: 22 }}>
@@ -241,7 +241,7 @@ export default function DashboardPage() {
                                 fontSize: 22, color: C.accent,
                             }}>{(displayCountry as string).substring(0, 2).toUpperCase()}</div>
                         ) : (
-                            <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="MGMUN"
+                            <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="MYIMUN"
                                 style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'contain', padding: 7, border: `2px solid ${C.border}`, background: '#FFFFFF', display: 'block' }} />
                         )}
                         <span style={{
@@ -349,12 +349,12 @@ export default function DashboardPage() {
                                 </div>
                                 <div>
                                     <p style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Acceptance Letter</p>
-                                    <p style={{ fontSize: 12, color: C.textMuted }}>Official MGMUN delegate acceptance letter</p>
+                                    <p style={{ fontSize: 12, color: C.textMuted }}>Official MYIMUN delegate acceptance letter</p>
                                 </div>
                             </div>
                             <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.65, marginBottom: 18, maxWidth: 440 }}>
                                 Your official acceptance letter confirming your participation in{' '}
-                                <strong style={{ color: C.text }}>MGMUN {letterEditionYear}</strong>.
+                                <strong style={{ color: C.text }}>MYIMUN {letterEditionYear}</strong>.
                                 Download it as a PDF for your records or visa application.
                             </p>
                             <AcceptanceLetterDownloadButton
@@ -389,12 +389,12 @@ export default function DashboardPage() {
                             </div>
                             <div>
                                 <p style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Certificate of Participation</p>
-                                <p style={{ fontSize: 12, color: C.textMuted }}>Official MGMUN delegate certificate</p>
+                                <p style={{ fontSize: 12, color: C.textMuted }}>Official MYIMUN delegate certificate</p>
                             </div>
                         </div>
                         <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.65, marginBottom: 18, maxWidth: 440 }}>
                             Download your personalized certificate as a high-resolution PDF. It is issued to{' '}
-                            <strong style={{ color: C.text }}>{certName}</strong> for participation in MGMUN {certDate}.
+                            <strong style={{ color: C.text }}>{certName}</strong> for participation in MYIMUN {certDate}.
                         </p>
                         <CertificateDownloadButton
                             delegateName={certName}

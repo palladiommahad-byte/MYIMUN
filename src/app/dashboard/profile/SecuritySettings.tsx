@@ -170,7 +170,7 @@ export function SecuritySettings({ user }: SecuritySettingsProps) {
                 {sectionTitle(<ScrollText size={18} />, 'Terms & Conditions Agreement')}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
                     <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.6, maxWidth: 560, margin: 0 }}>
-                        Your participation agreement with MGMUN, signed in your name and stamped with the official MGMUN seal. Last updated {TERMS_LAST_UPDATED}.
+                        Your participation agreement with MYIMUN, signed in your name and stamped with the official MYIMUN seal. Last updated {TERMS_LAST_UPDATED}.
                     </p>
                     <button
                         onClick={() => setContractOpen(true)}

@@ -70,7 +70,7 @@ export const Navbar: React.FC = () => {
                     <Link href="/" className="site-nav__brand" onClick={() => setIsMobileMenuOpen(false)}>
                         <img
                             src={navTransparent ? '/assets/MYIMUN-EMBLEM-WHITE.png' : '/assets/MYIMUN-EMBLEM-BLUE.png'}
-                            alt="MGMUN — Moroccan Global Model UN"
+                            alt="MYIMUN — Moroccan Youth International Model UN"
                         />
                     </Link>
 

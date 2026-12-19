@@ -376,7 +376,7 @@ export default function DelegateRegistrationPage() {
                     <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                         Event Registration
                     </h1>
-                    <p style={{ fontSize: 14, color: C.textSec }}>Complete your registration to participate in MGMUN events.</p>
+                    <p style={{ fontSize: 14, color: C.textSec }}>Complete your registration to participate in MYIMUN events.</p>
                 </div>
                 <div className="registration-card registration-status-banner" style={{ background: `${C.red}08`, border: `1px solid ${C.red}28`, borderRadius: 14, padding: '32px 28px', display: 'flex', alignItems: 'flex-start', gap: 16 }}>
                     <div style={{ width: 48, height: 48, borderRadius: 16, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
@@ -403,7 +403,7 @@ export default function DelegateRegistrationPage() {
                     Event Registration
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>
-                    Complete your registration to participate in MGMUN events. Once approved, you&apos;ll unlock payment and full platform access.
+                    Complete your registration to participate in MYIMUN events. Once approved, you&apos;ll unlock payment and full platform access.
                 </p>
             </div>
 
@@ -572,7 +572,7 @@ export default function DelegateRegistrationPage() {
                                 style={{ width: 16, height: 16, marginTop: 2, flexShrink: 0, accentColor: C.accent, cursor: 'pointer' }}
                             />
                             <span style={{ fontSize: 12.8, color: C.textSec, lineHeight: 1.55 }}>
-                                Since you are under 18, please confirm that your parent or guardian knows about and approves your participation in the MGMUN conference.
+                                Since you are under 18, please confirm that your parent or guardian knows about and approves your participation in the MYIMUN conference.
                                 <strong style={{ display: 'block', color: C.text, marginTop: 4 }}>
                                     I confirm my parent/guardian is aware of and approves my participation.
                                 </strong>
@@ -612,7 +612,7 @@ export default function DelegateRegistrationPage() {
 
                     <div className="registration-two-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                         <YesNoField label="Is this your first time in a MUN?" value={form.firstTimeMun} onChange={v => set('firstTimeMun', v)} />
-                        <YesNoField label="Have you participated in MGMUN before?" value={form.attendedMyimunBefore} onChange={v => set('attendedMyimunBefore', v)} />
+                        <YesNoField label="Have you participated in MYIMUN before?" value={form.attendedMyimunBefore} onChange={v => set('attendedMyimunBefore', v)} />
                     </div>
 
                     {/* Motivation textarea */}
@@ -622,7 +622,7 @@ export default function DelegateRegistrationPage() {
                             Tell us about yourself & why you want to participate<span style={{ color: C.red }}> *</span>
                         </label>
                         <textarea value={form.motivation} onChange={e => set('motivation', e.target.value)} rows={4}
-                            placeholder="Introduce yourself, your interests in diplomacy, and what motivates you to join MGMUN…"
+                            placeholder="Introduce yourself, your interests in diplomacy, and what motivates you to join MYIMUN…"
                             style={{
                                 width: '100%', padding: '12px 14px', borderRadius: 9, border: `1px solid ${C.border}`,
                                 fontSize: 13.5, color: C.text, background: C.bg, outline: 'none', resize: 'vertical',
@@ -695,7 +695,7 @@ export default function DelegateRegistrationPage() {
                     <input type="checkbox" checked={agreedToTerms} onChange={e => setAgreedToTerms(e.target.checked)}
                         style={{ width: 16, height: 16, marginTop: 2, flexShrink: 0, accentColor: C.accent, cursor: 'pointer' }} />
                     <span style={{ fontSize: 13, color: C.textSec, lineHeight: 1.55 }}>
-                        I have read and agree to MGMUN&apos;s{' '}
+                        I have read and agree to MYIMUN&apos;s{' '}
                         <Link href="/dashboard/terms" target="_blank" style={{ color: C.accent, fontWeight: 600 }}>Terms &amp; Conditions</Link>
                         {' '}and{' '}
                         <Link href="/dashboard/privacy" target="_blank" style={{ color: C.accent, fontWeight: 600 }}>Privacy Policy</Link>.
@@ -860,11 +860,11 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
                                 </div>
                                 <div>
                                     <p style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Acceptance Letter</p>
-                                    <p style={{ fontSize: 12, color: C.textMuted }}>Official MGMUN acceptance confirmation</p>
+                                    <p style={{ fontSize: 12, color: C.textMuted }}>Official MYIMUN acceptance confirmation</p>
                                 </div>
                             </div>
                             <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.6, marginBottom: 16, maxWidth: 420 }}>
-                                Your official acceptance letter for <strong style={{ color: C.text }}>MGMUN {letterEditionYear}</strong>.
+                                Your official acceptance letter for <strong style={{ color: C.text }}>MYIMUN {letterEditionYear}</strong>.
                                 Download it as a PDF for your records or for visa applications.
                             </p>
                             <AcceptanceLetterDownloadButton
@@ -908,7 +908,7 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
                         ['Address', existing.address],
                         ['Heard from', existing.heardFrom],
                         ['First MUN?', existing.firstTimeMun ? 'Yes' : 'No'],
-                        ['Attended MGMUN before?', existing.attendedMyimunBefore ? 'Yes' : 'No'],
+                        ['Attended MYIMUN before?', existing.attendedMyimunBefore ? 'Yes' : 'No'],
                         ...(existing.type === 'Group' ? [
                             ['Institution', existing.institution],
                             ['Group Name', existing.groupName],

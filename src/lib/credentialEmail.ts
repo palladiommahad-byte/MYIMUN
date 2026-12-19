@@ -19,7 +19,7 @@ export async function sendDelegateCredentialEmail(input: {
     const text = [
         `Hello ${input.fullName},`,
         '',
-        'Your MGMUN delegate login credentials have been updated.',
+        'Your MYIMUN delegate login credentials have been updated.',
         '',
         `Full name: ${input.fullName}`,
         `Email: ${input.email}`,
@@ -32,7 +32,7 @@ export async function sendDelegateCredentialEmail(input: {
 
     return sendOutboundEmail({
         to: [{ name: input.fullName, email: input.email }],
-        subject: 'Your MGMUN login credentials',
+        subject: 'Your MYIMUN login credentials',
         text,
     });
 }

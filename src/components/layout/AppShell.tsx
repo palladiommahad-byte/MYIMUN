@@ -11,7 +11,7 @@ export interface AppNavItem { label: string; icon: LucideIcon; path: string; bad
 export interface AppNavGroup { label: string; items: AppNavItem[] }
 
 interface AppShellProps {
-    /** Shown under the MGMUN wordmark and in the top-bar breadcrumb, e.g. "Delegate Portal". */
+    /** Shown under the MYIMUN wordmark and in the top-bar breadcrumb, e.g. "Delegate Portal". */
     portal: string;
     homePath: string;
     groups: AppNavGroup[];
@@ -65,7 +65,7 @@ export function AppShell({ portal, homePath, groups, isActive, extraTitles, user
                 <Link href={homePath} className="app-sidebar__brand">
                     <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" />
                     <span>
-                        <b>MGMUN</b>
+                        <b>MYIMUN</b>
                         <small>{portal}</small>
                     </span>
                 </Link>
@@ -118,7 +118,7 @@ export function AppShell({ portal, homePath, groups, isActive, extraTitles, user
                         {open ? <X size={20} /> : <Menu size={20} />}
                         {hasUnread && !open && <span className="app-topbar__dot" />}
                     </button>
-                    <img className="app-topbar__logo" src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="MGMUN" />
+                    <img className="app-topbar__logo" src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="MYIMUN" />
                     <div className="app-topbar__title">
                         <span className="app-topbar__crumb">{portal}{activeGroup && !extraTitle ? <> <i>/</i> {activeGroup.label}</> : null}</span>
                         <p className="app-topbar__heading">{title}</p>

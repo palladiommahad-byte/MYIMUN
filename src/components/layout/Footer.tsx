@@ -25,9 +25,9 @@ export const Footer: React.FC = () => {
 
             <div className="site-shell site-footer__top">
                 <div className="site-footer__brand">
-                    <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="MGMUN" />
+                    <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="MYIMUN" />
                     {hasWhatsapp ? (
-                        <a className="site-footer__phone" href={whatsappHref(whatsappPhone, 'Hello MGMUN Secretariat, I would like more information.')} target="_blank" rel="noopener noreferrer">
+                        <a className="site-footer__phone" href={whatsappHref(whatsappPhone, 'Hello MYIMUN Secretariat, I would like more information.')} target="_blank" rel="noopener noreferrer">
                             <MessageCircle size={22} /> {whatsappPhone}
                         </a>
                     ) : (
@@ -40,8 +40,8 @@ export const Footer: React.FC = () => {
                 </div>
 
                 <div>
-                    <p className="site-footer__heading">MGMUN</p>
-                    <nav className="site-footer__links" aria-label="MGMUN">
+                    <p className="site-footer__heading">MYIMUN</p>
+                    <nav className="site-footer__links" aria-label="MYIMUN">
                         <Link href="/" aria-current={current('/')}>Home</Link>
                         <Link href="/committees" aria-current={current('/committees')}>Committees</Link>
                         <Link href="/terms" aria-current={current('/terms')}>Terms &amp; conditions</Link>

@@ -386,7 +386,7 @@ function LandingEditorInner() {
                             <FormSection label="Main Headline">
                                 <Grid2>
                                     <Field label="Accent Word (shown first, in blue)" value={landingPage.hero.headlineAccent} maxLen={20}>
-                                        <Input value={landingPage.hero.headlineAccent} onChange={v => setHero({ headlineAccent: v })} placeholder="MGMUN" maxLen={20} />
+                                        <Input value={landingPage.hero.headlineAccent} onChange={v => setHero({ headlineAccent: v })} placeholder="MYIMUN" maxLen={20} />
                                     </Field>
                                     <Field label="Rest of Headline (white)" value={landingPage.hero.headline} maxLen={60}>
                                         <Input value={landingPage.hero.headline} onChange={v => setHero({ headline: v })} placeholder="Model United Nations" maxLen={60} />
@@ -395,7 +395,7 @@ function LandingEditorInner() {
                                 <div style={{ padding: '16px 20px', borderRadius: 10, background: '#0D1B4B', marginBottom: 16 }}>
                                     <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Headline Preview</p>
                                     <p style={{ fontWeight: 800, fontSize: 24, color: 'white', lineHeight: 1.15 }}>
-                                        <span style={{ color: '#1447C9' }}>{landingPage.hero.headlineAccent || 'MGMUN'}</span>
+                                        <span style={{ color: '#1447C9' }}>{landingPage.hero.headlineAccent || 'MYIMUN'}</span>
                                         {' '}<span style={{ color: '#1447C9' }}>.</span>{' '}
                                         {landingPage.hero.headline || 'Model United Nations'}
                                     </p>
@@ -449,7 +449,7 @@ function LandingEditorInner() {
                         <Card title="Heading & Body" subtitle="Right-column text of the Who We Are section" accent={S.purple}>
                             <Field label="Eyebrow Tag"><Input value={landingPage.whoWeAre.tag} onChange={v => setWho({ tag: v })} placeholder="WHO WE ARE" /></Field>
                             <Grid2>
-                                <Field label="Heading — Blue Accent"><Input value={landingPage.whoWeAre.headingAccent} onChange={v => setWho({ headingAccent: v })} placeholder="MGMUN :" /></Field>
+                                <Field label="Heading — Blue Accent"><Input value={landingPage.whoWeAre.headingAccent} onChange={v => setWho({ headingAccent: v })} placeholder="MYIMUN:" /></Field>
                                 <Field label="Heading — Rest"><Input value={landingPage.whoWeAre.heading} onChange={v => setWho({ heading: v })} placeholder="high-level debate, cultural exchange, and leadership growth." /></Field>
                             </Grid2>
                             <Field label="Body Paragraph"><Textarea value={landingPage.whoWeAre.body} onChange={v => setWho({ body: v })} rows={3} /></Field>
@@ -580,7 +580,7 @@ function LandingEditorInner() {
                     <Card title="Photo Gallery" subtitle="Animated 3D coverflow carousel shown above the FAQ. Leave empty to use sample photos." accent={S.red}>
                         <Grid2>
                             <Field label="Eyebrow Tag"><Input value={landingPage.gallery.eyebrow} onChange={v => setGal({ eyebrow: v })} placeholder="Gallery" /></Field>
-                            <Field label="Heading"><Input value={landingPage.gallery.title} onChange={v => setGal({ title: v })} placeholder="Moments from MGMUN" /></Field>
+                            <Field label="Heading"><Input value={landingPage.gallery.title} onChange={v => setGal({ title: v })} placeholder="Moments from MYIMUN" /></Field>
                         </Grid2>
                         <FormSection label={`Photos (${landingPage.gallery.images.length})`}>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 12 }}>
@@ -658,7 +658,7 @@ function LandingEditorInner() {
                                 <Field label="Phone Number"><Input value={landingPage.footerData.phone} onChange={v => setFooter({ phone: v })} placeholder="+212 681 537 480" /></Field>
                                 <Field label="Office Hours"><Input value={landingPage.footerData.hours} onChange={v => setFooter({ hours: v })} placeholder="Monday to Friday: 9 am – 6 pm" /></Field>
                             </Grid2>
-                            <Field label="Copyright Line"><Input value={landingPage.footerData.copyright} onChange={v => setFooter({ copyright: v })} placeholder="© 2025 MGMUN  |  All Rights Reserved" /></Field>
+                            <Field label="Copyright Line"><Input value={landingPage.footerData.copyright} onChange={v => setFooter({ copyright: v })} placeholder="© 2025 MYIMUN  |  All Rights Reserved" /></Field>
                             <Grid2>
                                 <Field label="Contact Email (legacy)"><Input value={landingPage.footerData.email} onChange={v => setFooter({ email: v })} placeholder="info@myimun.org" type="email" /></Field>
                                 <Field label="Location (legacy)"><Input value={landingPage.footerData.location} onChange={v => setFooter({ location: v })} placeholder="Casablanca, Morocco" /></Field>

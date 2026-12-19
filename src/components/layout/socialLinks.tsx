@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** Official MGMUN social accounts. Used whenever Admin → Landing Page → footer leaves a link empty. */
+/** Official MYIMUN social accounts. Used whenever Admin → Landing Page → footer leaves a link empty. */
 export const DEFAULT_SOCIAL_URLS = {
     facebook: 'https://www.facebook.com/moroccanmun',
     instagram: 'https://www.instagram.com/moroccanmun',

@@ -79,11 +79,11 @@ export default function LoginPage() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src="/assets/MYIMUN-EMBLEM-WHITE.png"
-                            alt="MGMUN"
+                            alt="MYIMUN"
                             className="auth-brand-logo mx-auto mb-5 object-contain"
                         />
                         <h2 className="text-3xl font-extrabold text-white tracking-tight">{view === 'login' ? 'Welcome Back' : 'Reset Password'}</h2>
-                        <p className="text-slate-400 mt-2 text-sm">{view === 'login' ? 'Sign in to the MGMUN Portal' : 'Send a reset request to the organizers'}</p>
+                        <p className="text-slate-400 mt-2 text-sm">{view === 'login' ? 'Sign in to the MYIMUN Portal' : 'Send a reset request to the organizers'}</p>
                     </div>
 
                     {view === 'forgot' ? (

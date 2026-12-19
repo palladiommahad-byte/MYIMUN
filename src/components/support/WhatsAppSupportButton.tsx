@@ -17,10 +17,10 @@ export function WhatsAppSupportButton() {
     return (
         <a
             className="myimun-whatsapp-sticky"
-            href={whatsappHref(phone, 'Hello MGMUN Secretariat, I need support.')}
+            href={whatsappHref(phone, 'Hello MYIMUN Secretariat, I need support.')}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Contact MGMUN support on WhatsApp"
+            aria-label="Contact MYIMUN support on WhatsApp"
             title="WhatsApp support"
         >
             <MessageCircle size={25} strokeWidth={2.2} />

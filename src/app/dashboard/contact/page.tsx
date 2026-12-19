@@ -100,7 +100,7 @@ export default function ContactPage() {
                     <p style={{ fontSize: 15, fontWeight: 600, color: C.text }}>Direct Contact</p>
                     {[
                         { Icon: Mail,   color: C.accent,  label: 'Email Us',            detail: support.email,          sub: support.emailNote,     href: `mailto:${support.email}` },
-                        ...(conferenceSettings.whatsappSupportEnabled && phoneDigits(whatsappPhone) ? [{ Icon: MessageCircle, color: C.green, label: 'WhatsApp', detail: whatsappPhone, sub: support.whatsappNote, href: whatsappHref(whatsappPhone, 'Hello MGMUN Secretariat, I need support.'), external: true }] : []),
+                        ...(conferenceSettings.whatsappSupportEnabled && phoneDigits(whatsappPhone) ? [{ Icon: MessageCircle, color: C.green, label: 'WhatsApp', detail: whatsappPhone, sub: support.whatsappNote, href: whatsappHref(whatsappPhone, 'Hello MYIMUN Secretariat, I need support.'), external: true }] : []),
                         { Icon: Phone,  color: C.green,   label: 'Emergency Line',      detail: support.emergencyPhone, sub: support.emergencyNote, href: `tel:${support.emergencyPhone.replace(/\s/g, '')}` },
                         { Icon: MapPin, color: C.purple,  label: 'Secretariat Office',  detail: support.office,         sub: support.officeNote,    href: undefined },
                     ].map(({ Icon, color, label, detail, sub, href, external }) => (

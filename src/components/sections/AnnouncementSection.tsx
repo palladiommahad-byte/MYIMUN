@@ -33,7 +33,7 @@ export function AnnouncementSection() {
 
                         {/* Heading */}
                         <h2 className="text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.1] mb-8 font-sans">
-                            MGMUN Marrakech 2025 – <br />
+                            MYIMUN Marrakech 2025 – <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
                                 Official Event Announcement
                             </span>
@@ -47,7 +47,7 @@ export function AnnouncementSection() {
 
                         {/* Body Text */}
                         <p className="text-slate-400 text-lg leading-relaxed mb-6">
-                            We are thrilled to announce the next edition of the <span className="text-slate-200 font-medium">Moroccan Global Model UN</span> will take place in the vibrant city of <span className="text-white font-medium">Marrakech October 2025!</span>
+                            We are thrilled to announce the next edition of the <span className="text-slate-200 font-medium">Moroccan Youth International Model UN</span> will take place in the vibrant city of <span className="text-white font-medium">Marrakech October 2025!</span>
                         </p>
                         <p className="text-slate-400 leading-relaxed mb-8">
                             Join passionate youth leaders, aspiring diplomats, and changemakers from around the world for four days of intense debate, cultural exchange, and unforgettable experiences.

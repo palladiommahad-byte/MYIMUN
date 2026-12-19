@@ -92,7 +92,7 @@ function ScreenPreview({ type, title, accent }: { type: GuideStep['preview']; ti
                     <>
                         <div style={{ borderRadius: 8, background: C.surface, border: `1px solid ${C.border}`, overflow: 'hidden' }}>
                             <div style={{ height: 58, background: `linear-gradient(135deg, ${accent}, #1B57E8)`, padding: 10, color: '#fff' }}>
-                                <p style={{ fontSize: 15, fontWeight: 900 }}>MGMUN Conference</p>
+                                <p style={{ fontSize: 15, fontWeight: 900 }}>MYIMUN Conference</p>
                                 <p style={{ fontSize: 10, opacity: 0.82, marginTop: 3 }}>Dates, venue, guide and agenda</p>
                             </div>
                             <div style={{ padding: 9, display: 'grid', gap: 6 }}>{bar(92)}{bar(64)}{bar(38, accent)}</div>

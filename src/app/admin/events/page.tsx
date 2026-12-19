@@ -320,7 +320,7 @@ export default function AdminEventsPage() {
                             {section === 'basic' && (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 200px', gap: 12 }}>
-                                        <Inp label="Event Title" value={form.title} onChange={v => set('title', v)} placeholder="MGMUN 2026" required />
+                                        <Inp label="Event Title" value={form.title} onChange={v => set('title', v)} placeholder="MYIMUN 2026" required />
                                         <Inp label="Edition" value={form.edition} onChange={v => set('edition', v)} placeholder="12th Annual" />
                                     </div>
                                     <Inp label="Subtitle" value={form.subtitle} onChange={v => set('subtitle', v)} placeholder="Model United Nations Conference" />
@@ -602,7 +602,7 @@ export default function AdminEventsPage() {
                                         <div style={{ marginBottom: 14 }}>
                                             <Inp label="Edition / Year" value={form.letterEditionYear ?? ''} onChange={v => set('letterEditionYear', v)} placeholder="8th Annual Edition 2026" />
                                             <p style={{ fontSize: 11, color: C.textMuted, marginTop: 5 }}>
-                                                Shown as &quot;MGMUN [Edition/Year]&quot; in the letter. Start &amp; end dates come from the Basic Info tab.
+                                                Shown as &quot;MYIMUN [Edition/Year]&quot; in the letter. Start &amp; end dates come from the Basic Info tab.
                                             </p>
                                         </div>
                                         <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 10 }}>Letter Preview</label>

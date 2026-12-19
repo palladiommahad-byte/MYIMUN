@@ -53,8 +53,8 @@ export function getMailConfig(): MailConfig | null {
         fromName: process.env.MAIL_FROM_NAME || 'Moroccan MUN',
         fromAddress: process.env.MAIL_FROM_ADDRESS || smtpUser,
         signature: {
-            name: process.env.MAIL_SIGNATURE_NAME || 'MGMUN Secretariat',
-            title: process.env.MAIL_SIGNATURE_TITLE || 'Moroccan Global Model UN',
+            name: process.env.MAIL_SIGNATURE_NAME || 'MYIMUN Secretariat',
+            title: process.env.MAIL_SIGNATURE_TITLE || 'Moroccan Youth International Model UN',
             phone: process.env.MAIL_SIGNATURE_PHONE || '',
             website: process.env.MAIL_SIGNATURE_WEBSITE || 'https://moroccanmun.org',
             address: process.env.MAIL_SIGNATURE_ADDRESS || 'Morocco',
@@ -201,7 +201,7 @@ function buildEmailHtml(text: string, config: MailConfig) {
               <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-top:1px solid #e5eaf2;padding-top:18px;">
                 <tr>
                   <td style="width:155px;padding:4px 22px 4px 0;vertical-align:middle;border-right:3px solid #3B7FFF;">
-                    <img src="cid:${LOGO_CID}" width="88" alt="MGMUN" style="display:block;width:88px;max-width:88px;height:auto;border:0;outline:none;text-decoration:none;" />
+                    <img src="cid:${LOGO_CID}" width="88" alt="MYIMUN" style="display:block;width:88px;max-width:88px;height:auto;border:0;outline:none;text-decoration:none;" />
                   </td>
                   <td style="padding:4px 0 4px 22px;vertical-align:middle;">
                     <p style="margin:0;color:#111827;font-size:16px;font-weight:700;line-height:1.3;">${safeName}</p>

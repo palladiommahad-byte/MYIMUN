@@ -178,7 +178,7 @@ export interface Registration {
     heardFrom: string;
     // Experience
     firstTimeMun: boolean;       // first time participating in any MUN?
-    attendedMyimunBefore: boolean; // participated in MGMUN before?
+    attendedMyimunBefore: boolean; // participated in MYIMUN before?
     motivation: string;          // self-introduction & why they want to participate
     // ID document (passport / ID card for hotel reservation) — file lives in IndexedDB
     idDocName?: string;
@@ -389,8 +389,8 @@ export const DEFAULT_LANDING: LandingPageData = {
     hero: {
         badge: 'Registration Open 2025',
         headline: 'Model United Nations',
-        headlineAccent: 'MGMUN',
-        subheadline: 'MGMUN is an international platform where youth simulate UN debates, represent countries, and develop diplomacy and leadership skills. Based in Morocco.',
+        headlineAccent: 'MYIMUN',
+        subheadline: 'MYIMUN is an international platform where youth simulate UN debates, represent countries, and develop diplomacy and leadership skills. Based in Morocco.',
         ctaPrimary: 'Register Now', ctaSecondary: 'Log In',
         videoUrl: '', imageUrl: '',
         backgroundImages: [],
@@ -399,7 +399,7 @@ export const DEFAULT_LANDING: LandingPageData = {
     ticker: { text: "Registration is Closed. We'll be back soon." },
     whoWeAre: {
         tag: 'WHO WE ARE',
-        headingAccent: 'MGMUN :',
+        headingAccent: 'MYIMUN:',
         heading: 'high-level debate, cultural exchange, and leadership growth.',
         stat1Prefix: '6th', stat1Value: 'Editions', stat1Label: 'And More',
         stat2Prefix: '', stat2Value: '+436', stat2Label: 'Participants',
@@ -417,12 +417,12 @@ export const DEFAULT_LANDING: LandingPageData = {
     },
     announcement: {
         tag: "REGISTRATION IS CLOSED. WE'LL BE BACK SOON.",
-        heading: 'MGMUN Marrakech 2025 — Official Event Announcement',
+        heading: 'MYIMUN Marrakech 2025 — Official Event Announcement',
         subheading: 'About the Conference',
         paragraphs: [
-            'We are thrilled to announce the next edition of the **Moroccan Global Model UN** will take place in the vibrant city of **Marrakech October 2025**!',
+            'We are thrilled to announce the next edition of the **Moroccan Youth International Model UN** will take place in the vibrant city of **Marrakech October 2025**!',
             'Join passionate youth leaders, aspiring diplomats, and changemakers from around the world for four days of intense debate, cultural exchange, and unforgettable experiences.',
-            "Whether you're a seasoned MUN participant or attending for the first time — MGMUN is the place to challenge yourself, speak up, and shape tomorrow's global dialogue.",
+            "Whether you're a seasoned MUN participant or attending for the first time — MYIMUN is the place to challenge yourself, speak up, and shape tomorrow's global dialogue.",
         ],
         bullets: [
             'Opening & Closing Ceremonies',
@@ -442,15 +442,15 @@ export const DEFAULT_LANDING: LandingPageData = {
     faq: {
         tag: 'FREQUENTLY ASKED QUESTIONS',
         items: [
-            { question: 'What Is MGMUN?', answer: 'MGMUN is the Moroccan Global Model UN — a youth conference where participants simulate UN committees, debate global issues, and develop diplomacy and leadership skills.' },
+            { question: 'What Is MYIMUN?', answer: 'MYIMUN is the Moroccan Youth International Model UN — a youth conference where participants simulate UN committees, debate global issues, and develop diplomacy and leadership skills.' },
             { question: 'What Is Included In The Participation Fee?', answer: 'The fee includes access to all committee sessions, conference materials, networking events, and select meals during the conference days.' },
-            { question: 'Who Can Participate In MGMUN?', answer: 'Students and young people passionate about international affairs, public speaking, and diplomacy are welcome, regardless of prior MUN experience.' },
-            { question: 'Can I Attend If I Live In Another City Or Country?', answer: 'Absolutely — MGMUN welcomes delegates from across Morocco and around the world. Accommodation options are available for travelling participants.' },
+            { question: 'Who Can Participate In MYIMUN?', answer: 'Students and young people passionate about international affairs, public speaking, and diplomacy are welcome, regardless of prior MUN experience.' },
+            { question: 'Can I Attend If I Live In Another City Or Country?', answer: 'Absolutely — MYIMUN welcomes delegates from across Morocco and around the world. Accommodation options are available for travelling participants.' },
             { question: 'How Can I Participate?', answer: 'Register through our online platform, complete your application, and once accepted, secure your spot by completing the participation fee.' },
             { question: 'Do I Need Previous Experience To Participate?', answer: 'No prior experience is required. We provide workshops and study materials to help first-time delegates feel confident and prepared.' },
-            { question: 'Why Do Participants Need To Pay A Fee?', answer: 'The fee covers conference logistics, materials, venue, meals, and the activities that make the MGMUN experience possible.' },
+            { question: 'Why Do Participants Need To Pay A Fee?', answer: 'The fee covers conference logistics, materials, venue, meals, and the activities that make the MYIMUN experience possible.' },
             { question: 'Can I Cancel My Registration?', answer: 'Cancellation policies are outlined during registration. Please contact our team directly for any cancellation or refund requests.' },
-            { question: 'How Do I Prepare For MGMUN?', answer: 'Once assigned a committee and country, research your topics, prepare a position paper, and review the provided study guides ahead of the conference.' },
+            { question: 'How Do I Prepare For MYIMUN?', answer: 'Once assigned a committee and country, research your topics, prepare a position paper, and review the provided study guides ahead of the conference.' },
             { question: 'Will I Receive A Certificate?', answer: 'Yes — all participants receive an official certificate of participation, and outstanding delegates are recognized with awards.' },
         ],
     },
@@ -461,37 +461,37 @@ export const DEFAULT_LANDING: LandingPageData = {
         { value: 10,  suffix: '',  label: 'Awards'     },
     ],
     about: {
-        eyebrow: 'About MGMUN', title: 'What is', titleAccent: 'Model United Nations?',
+        eyebrow: 'About MYIMUN', title: 'What is', titleAccent: 'Model United Nations?',
         body1: 'Model United Nations (MUN) is an educational simulation where students learn about diplomacy, international relations, and the United Nations. Participants represent countries and work together to solve real-world problems.',
-        body2: 'MGMUN 2025 brings together the brightest young minds from across the globe in a premium conference experience designed to challenge, inspire, and connect.',
+        body2: 'MYIMUN 2025 brings together the brightest young minds from across the globe in a premium conference experience designed to challenge, inspire, and connect.',
         tags: ['Global Issues', 'Public Speaking', 'Diplomacy', 'Leadership'],
         photo: '', testimonialName: 'Aminata Diop', testimonialRole: 'Best Delegate 2024 · Senegal',
     },
     conference: {
-        badge: '⚡ Limited Spots Available', eyebrow: 'MGMUN 2025 — Casablanca',
+        badge: '⚡ Limited Spots Available', eyebrow: 'MYIMUN 2025 — Casablanca',
         title: 'Official Conference Announcement',
-        body: 'MGMUN 2025 is set to be our most ambitious edition yet — bringing together delegates from over 50 countries for four days of intensive debate, cultural exchange, and unforgettable experiences in the heart of Morocco.',
+        body: 'MYIMUN 2025 is set to be our most ambitious edition yet — bringing together delegates from over 50 countries for four days of intensive debate, cultural exchange, and unforgettable experiences in the heart of Morocco.',
         date: 'September 15–18, 2025', location: 'Casablanca, Morocco', delegates: '500+ Delegates',
         checklist: ['Opening & Closing Ceremonies', 'Public Speaking Workshops', 'Live Hague Simulation', 'Cultural Exchange Evening', 'Diplomatic Dinners', 'Guided Tour of the Medina'],
         ctaLabel: 'Register Now', photo: '',
     },
-    gallery: { eyebrow: 'Gallery', title: 'Moments from MGMUN', images: [] },
+    gallery: { eyebrow: 'Gallery', title: 'Moments from MYIMUN', images: [] },
     committeePhotos: [],
     testimonials: [
         { name: 'Sarah Johnson',  role: 'Delegate 2024 · UK',      quote: 'The most immersive MUN experience I have ever had. World-class organization and incredible debates that challenged me every step of the way.', initials: 'SJ' },
-        { name: 'David Khoury',   role: 'Delegate 2024 · Lebanon', quote: 'Incredible debates, amazing social events, and a team that genuinely cares about every delegate. I made connections for life at MGMUN.', initials: 'DK' },
-        { name: 'Maria González', role: 'Chair 2024 · Spain',      quote: 'As a chair, I was blown away by the delegate quality and seamless logistics. MGMUN sets the bar for what MUN should be.', initials: 'MG' },
+        { name: 'David Khoury',   role: 'Delegate 2024 · Lebanon', quote: 'Incredible debates, amazing social events, and a team that genuinely cares about every delegate. I made connections for life at MYIMUN.', initials: 'DK' },
+        { name: 'Maria González', role: 'Chair 2024 · Spain',      quote: 'As a chair, I was blown away by the delegate quality and seamless logistics. MYIMUN sets the bar for what MUN should be.', initials: 'MG' },
     ],
     cta: {
         headline: 'Ready to Lead?',
-        subtext: 'Secure your spot at MGMUN 2025 — the most anticipated conference of the year. Limited places available.',
+        subtext: 'Secure your spot at MYIMUN 2025 — the most anticipated conference of the year. Limited places available.',
         ctaPrimary: 'Register Now', ctaSecondary: 'Learn More',
     },
     footerData: {
-        tagline: 'Moroccan Global Model UN — shaping the next generation of global leaders.',
+        tagline: 'Moroccan Youth International Model UN — shaping the next generation of global leaders.',
         email: 'info@myimun.org', location: 'Casablanca, Morocco',
         phone: '+212 681 537 480', whatsappPhone: '+212 681 537 480', hours: 'Monday to Friday: 9 am – 6 pm',
-        copyright: '© 2025 MGMUN  |  All Rights Reserved',
+        copyright: '© 2025 MYIMUN  |  All Rights Reserved',
         facebookUrl: '', youtubeUrl: '', instagramUrl: '',
     },
 };
@@ -525,10 +525,10 @@ function resolveLandingPage(saved: Partial<LandingPageData> | undefined): Landin
 /* Removed demo event, settings, and pricing fixtures. */
 /*
 const SEED_EVENTS: ConferenceEvent[] = [{
-    id: 1, title: 'MGMUN 2026', subtitle: 'Model United Nations Conference', edition: '12th Annual Edition',
+    id: 1, title: 'MYIMUN 2026', subtitle: 'Model United Nations Conference', edition: '12th Annual Edition',
     startDate: '2026-09-15', endDate: '2026-09-18',
     venue: 'Royal Hotel Conference Center', address: '12 Boulevard Mohammed V', city: 'Casablanca', country: 'Morocco',
-    description: 'MGMUN 2026 is the 12th annual edition of our prestigious Model United Nations conference. Bringing together over 300 delegates from across the globe to engage in high-level diplomatic simulations, debate pressing international issues, and forge lifelong connections.\n\nThis year\'s theme focuses on "Global Resilience: Building a Sustainable Future Together." Delegates will explore the most critical challenges facing our world — from climate action and economic inequality to cybersecurity and public health — and draft concrete resolutions to address them.',
+    description: 'MYIMUN 2026 is the 12th annual edition of our prestigious Model United Nations conference. Bringing together over 300 delegates from across the globe to engage in high-level diplomatic simulations, debate pressing international issues, and forge lifelong connections.\n\nThis year\'s theme focuses on "Global Resilience: Building a Sustainable Future Together." Delegates will explore the most critical challenges facing our world — from climate action and economic inequality to cybersecurity and public health — and draft concrete resolutions to address them.',
     guidelines: [
         'All delegates must carry their official delegate badge at all times during the conference.',
         'Formal Western business attire or national formal dress is required for all committee sessions and ceremonies.',
@@ -537,7 +537,7 @@ const SEED_EVENTS: ConferenceEvent[] = [{
         'All position papers must be submitted no later than two weeks before the conference starts.',
         'Delegates must attend all scheduled sessions — three or more unexcused absences may result in disqualification from awards.',
         'Photography and video recording are not permitted during formal voting procedures.',
-        'All conference materials and resources remain the intellectual property of MGMUN.',
+        'All conference materials and resources remain the intellectual property of MYIMUN.',
         'Delegate accommodation bookings must be made through the official hotel partner using the provided promo code.',
         'Any violations of the code of conduct will result in immediate disqualification.',
     ],
@@ -600,14 +600,14 @@ const SEED_CONFERENCE_SETTINGS: ConferenceSettings = {
 const SEED_PAYMENT_SETTINGS: PaymentSettings = {
     fee: 150,
     currency: 'USD',
-    bankName: 'MGMUN Bank',
-    accountName: 'MGMUN Events Ltd.',
+    bankName: 'MYIMUN Bank',
+    accountName: 'MYIMUN Events Ltd.',
     accountNumber: '0001234567',
     iban: 'MA00 1234 5678 9012 3456',
     swift: 'MYIMMAMC',
     paypalEmail: 'payments@myimun.org',
     instructions: 'Please include your full name as the transfer reference. After paying, upload your receipt below for verification.',
-    banks: [{ id: 'myimun-bank', bankName: 'MGMUN Bank', accountName: 'MGMUN Events Ltd.', accountNumber: '0001234567', iban: 'MA00 1234 5678 9012 3456', swift: 'MYIMMAMC' }],
+    banks: [{ id: 'myimun-bank', bankName: 'MYIMUN Bank', accountName: 'MYIMUN Events Ltd.', accountNumber: '0001234567', iban: 'MA00 1234 5678 9012 3456', swift: 'MYIMMAMC' }],
 };
 
 const rand = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;

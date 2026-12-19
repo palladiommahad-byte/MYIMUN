@@ -11,7 +11,7 @@ import '@/styles/site.css';
 import '@/styles/site-morocco.css';
 import '@/styles/maintenance.css';
 
-const DEFAULT_MESSAGE = 'Please check back later. Thank you for using MGMUN.';
+const DEFAULT_MESSAGE = 'Please check back later. Thank you for using MYIMUN.';
 
 function formatReturn(until: number) {
     // Shown exactly as entered: the app stores Morocco time as UTC+1 (see parseMoroccoDateTime),
@@ -57,7 +57,7 @@ export function MaintenancePage({ until, message, preview = false }: { until: nu
 
     return (
         <div className={`mnt site-dark${preview ? ' mnt--preview' : ''}`}>
-            <title>We&apos;re updating our website | MGMUN</title>
+            <title>We&apos;re updating our website | MYIMUN</title>
             <meta name="robots" content="noindex" />
 
             {preview && (
@@ -111,7 +111,7 @@ export function MaintenancePage({ until, message, preview = false }: { until: nu
                             </a>
                         ))}
                         {hasWhatsapp && (
-                            <a href={whatsappHref(whatsappPhone, 'Hello MGMUN Secretariat, I have a question.')} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-platform="whatsapp">
+                            <a href={whatsappHref(whatsappPhone, 'Hello MYIMUN Secretariat, I have a question.')} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-platform="whatsapp">
                                 <MessageCircle size={19} />
                             </a>
                         )}
@@ -120,7 +120,7 @@ export function MaintenancePage({ until, message, preview = false }: { until: nu
             </main>
 
             <footer className="mnt__footer">
-                <span>MGMUN — Moroccan Global Model UN</span>
+                <span>MYIMUN — Moroccan Youth International Model UN</span>
                 <Link href="/login">Staff sign in</Link>
             </footer>
         </div>

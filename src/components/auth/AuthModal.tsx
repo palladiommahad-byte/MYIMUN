@@ -129,7 +129,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
                                         src="/assets/MYIMUN-EMBLEM-WHITE.png"
-                                        alt="MGMUN"
+                                        alt="MYIMUN"
                                         className="auth-brand-logo mx-auto mb-5 object-contain"
                                     />
                                     <h2 className="text-3xl font-extrabold text-white tracking-tight">

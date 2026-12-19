@@ -227,7 +227,7 @@ export function AboutPageEditor({ onBack }: { onBack: () => void }) {
             </EditorSection>
 
             <EditorSection
-                title="Why MGMUN"
+                title="Why MYIMUN"
                 description="The dark benefits section and each supporting point."
                 action={addButton(() => patch({ features: [...draft.features, { id: crypto.randomUUID(), title: 'New Benefit', body: '' }] }), 'Add Benefit')}
             >

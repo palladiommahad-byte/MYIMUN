@@ -38,7 +38,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     },
     {
         title: "7. Children's Privacy",
-        body: 'MGMUN events are open to high-school and university-age participants. If a parent or guardian believes a minor has provided personal information without appropriate consent, please contact us so we can review and, if necessary, remove it.',
+        body: 'MYIMUN events are open to high-school and university-age participants. If a parent or guardian believes a minor has provided personal information without appropriate consent, please contact us so we can review and, if necessary, remove it.',
     },
     {
         title: '8. Changes to This Policy',

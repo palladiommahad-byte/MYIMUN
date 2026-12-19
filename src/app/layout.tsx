@@ -5,7 +5,7 @@ import GlobalBackground from '@/components/layout/GlobalBackground';
 import { WhatsAppSupportButton } from '@/components/support/WhatsAppSupportButton';
 
 export const metadata: Metadata = {
-    title: 'MGMUN | Moroccan Global Model UN',
+    title: 'MYIMUN | Moroccan Youth International Model UN',
     description: 'Join delegates from around the world at Morocco\'s international Model United Nations conference.',
     icons: {
         icon: '/assets/MYIMUN-EMBLEM-BLUE.png',

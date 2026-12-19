@@ -536,10 +536,10 @@ export default function AdminSettingsPage() {
                                     maxLength={400}
                                     value={settingsForm.siteMaintenanceMessage}
                                     onChange={e => setSetting('siteMaintenanceMessage', e.target.value)}
-                                    placeholder="Please check back later. Thank you for using MGMUN."
+                                    placeholder="Please check back later. Thank you for using MYIMUN."
                                     style={{ width: '100%', padding: '10px 12px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 13, color: C.text, background: C.surface, outline: 'none', boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }}
                                 />
-                                <span style={{ fontSize: 11.5, color: C.textMuted }}>Leave empty to use the default: “Please check back later. Thank you for using MGMUN.”</span>
+                                <span style={{ fontSize: 11.5, color: C.textMuted }}>Leave empty to use the default: “Please check back later. Thank you for using MYIMUN.”</span>
                             </label>
                         </div>
 
