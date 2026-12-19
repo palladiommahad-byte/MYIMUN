@@ -22,7 +22,7 @@
     display: flex;
     min-height: 100vh;
     background: var(--app-bg);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Dubai", "Inter", system-ui, sans-serif;
     color: var(--app-ink);
 }
 

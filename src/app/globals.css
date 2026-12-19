@@ -3,8 +3,8 @@
 
 @theme {
   /* Fonts */
-  --font-display: "Sora", "Inter", sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Dubai", "Sora", "Inter", sans-serif;
+  --font-sans: "Dubai", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
   /* Base surfaces */
@@ -98,7 +98,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Dubai", "Inter", system-ui, sans-serif;
   background-color: var(--color-bg-base);
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
