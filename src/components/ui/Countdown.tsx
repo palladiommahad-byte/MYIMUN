@@ -24,8 +24,8 @@ const C = {
     border: '#E4E8EF', textMuted: '#9CA3AF', dark: '#9CA8BD',
 };
 
-export function Countdown({ target, variant = 'light', label = 'Conference begins in' }: {
-    target: string; variant?: 'light' | 'dark'; label?: string;
+export function Countdown({ target, end, variant = 'light', label = 'Conference begins in' }: {
+    target: string; end?: string; variant?: 'light' | 'dark'; label?: string;
 }) {
     // Start as null (not yet mounted) to avoid an SSR/client hydration mismatch on the ticking value.
     const [ms, setMs] = useState<number | null>(null);
@@ -40,6 +40,11 @@ export function Countdown({ target, variant = 'light', label = 'Conference begin
     if (ms === null) return null;
 
     const dark = variant === 'dark';
+
+    // Over once the last day has passed.
+    if (end && Date.now() >= parseTarget(end.slice(0, 10)) + 86400000) {
+        return <span style={{ fontSize: 13.5, fontWeight: 700, color: dark ? '#FFFFFF' : '#374151' }}>This edition has ended. See you at the next one!</span>;
+    }
 
     if (ms <= 0) {
         return (

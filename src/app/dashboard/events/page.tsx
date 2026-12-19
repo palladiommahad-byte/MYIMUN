@@ -232,7 +232,7 @@ function EventDetail({ event }: { event: ConferenceEvent }) {
             {/* Countdown — tied directly to this event's start date (Admin → Events) */}
             {event.startDate && (
                 <section style={{ background: C.surface, borderRadius: 14, padding: '20px 24px', border: `1px solid ${C.border}`, marginBottom: 20, boxShadow: C.shadow }}>
-                    <Countdown target={event.startDate} label="Conference begins in" />
+                    <Countdown target={event.startDate} end={event.endDate} label="Conference begins in" />
                 </section>
             )}
 

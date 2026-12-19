@@ -126,7 +126,7 @@
 }
 
 /* Announcement bullets: brass check marks */
-.site-bullets li svg { color: var(--site-brass); }
+.site-bullets li svg { color: var(--site-brand); }
 
 /* FAQ open icon gets a brass ring */
 .site-faq__item[data-open="true"] .site-faq__icon { box-shadow: 0 0 0 3px rgba(201, 162, 79, 0.35); }

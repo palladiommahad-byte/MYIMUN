@@ -592,15 +592,23 @@ function parseTarget(target: string): number {
     return new Date(hasTimezone ? withSeconds : `${withSeconds}+01:00`).getTime(); // Morocco time
 }
 
-function SiteCountdown({ target }: { target: string }) {
+function SiteCountdown({ target, end }: { target: string; end?: string }) {
     const [ms, setMs] = useState<number | null>(null);
+    const [ended, setEnded] = useState(false);
     useEffect(() => {
-        const tick = () => setMs(Math.max(0, parseTarget(target) - Date.now()));
+        const tick = () => {
+            setMs(Math.max(0, parseTarget(target) - Date.now()));
+            // Over once the last day has passed.
+            setEnded(Date.now() >= parseTarget((end || target).slice(0, 10)) + 86400000);
+        };
         tick();
         const id = setInterval(tick, 1000);
         return () => clearInterval(id);
-    }, [target]);
+    }, [target, end]);
     if (ms === null) return null;
+    if (ended) {
+        return <div className="site-countdown"><span className="site-countdown__live site-countdown__live--ended"><i />This edition has ended. See you at the next one!</span></div>;
+    }
     if (ms <= 0) {
         return <div className="site-countdown"><span className="site-countdown__live"><i />We&apos;re live — the conference has started!</span></div>;
     }
@@ -651,7 +659,7 @@ function EventAnnouncement() {
                     <span className="site-eyebrow">{a.tag}</span>
                     <h2 className="site-h2" style={{ marginTop: 14 }}>{a.heading}</h2>
 
-                    {upcomingEvent?.startDate && <SiteCountdown target={upcomingEvent.startDate} />}
+                    {upcomingEvent?.startDate && <SiteCountdown target={upcomingEvent.startDate} end={upcomingEvent.endDate} />}
 
                     <h3 className="site-announce__sub">{a.subheading}</h3>
                     <div className="site-announce__copy">
