@@ -7,10 +7,10 @@ import { useConference } from '@/context/ConferenceContext';
 import { useToast } from '@/components/ui/Toast';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 export default function OpeningSpeechPage() {
@@ -53,10 +53,10 @@ export default function OpeningSpeechPage() {
         return (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 760 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Opening Speech</h1>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Opening Speech</h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Prepare the speech you will deliver when your committee opens.</p>
                 </div>
-                <div style={{ background: `${C.amber}10`, border: `1px solid ${C.amber}30`, borderRadius: 12, padding: '28px 24px', display: 'flex', alignItems: 'flex-start', gap: 16 }}>
+                <div style={{ background: `${C.amber}10`, border: `1px solid ${C.amber}30`, borderRadius: 16, padding: '28px 24px', display: 'flex', alignItems: 'flex-start', gap: 16 }}>
                     <AlertCircle size={22} style={{ color: C.amber, flexShrink: 0, marginTop: 2 }} />
                     <div>
                         <p style={{ fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 6 }}>Committee Approval Required</p>
@@ -72,12 +72,12 @@ export default function OpeningSpeechPage() {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 760 }}>
             <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Opening Speech</h1>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Opening Speech</h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Submit your opening speech for <strong style={{ color: C.text }}>{approvedApplication.committeeAbbr}</strong> representing <strong style={{ color: C.text }}>{country}</strong>.</p>
             </div>
 
             {currentSpeech && (
-                <div style={{ background: `${C.green}12`, border: `1px solid ${C.green}30`, borderRadius: 12, padding: '16px 20px', display: 'flex', alignItems: 'flex-start', gap: 13 }}>
+                <div style={{ background: `${C.green}12`, border: `1px solid ${C.green}30`, borderRadius: 16, padding: '16px 20px', display: 'flex', alignItems: 'flex-start', gap: 13 }}>
                     <CheckCircle size={20} style={{ color: C.green, flexShrink: 0, marginTop: 1 }} />
                     <div>
                         <p style={{ fontWeight: 700, fontSize: 14, color: C.green, marginBottom: 3 }}>Opening speech submitted</p>
@@ -86,7 +86,7 @@ export default function OpeningSpeechPage() {
                 </div>
             )}
 
-            <form onSubmit={handleSubmit} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
+            <form onSubmit={handleSubmit} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
                 <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div style={{ width: 34, height: 34, borderRadius: 9, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><FileText size={17} style={{ color: C.accent }} /></div>
                     <div>
@@ -113,7 +113,7 @@ export default function OpeningSpeechPage() {
                 </div>
             </form>
 
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, boxShadow: C.shadow }}>
                 <p style={{ fontSize: 12, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 14 }}>Speech Guidance</p>
                 <ul style={{ margin: 0, paddingLeft: 18, color: C.textSec, fontSize: 13, lineHeight: 1.7 }}>
                     <li>Open with a formal greeting to the Chair and fellow delegates.</li>

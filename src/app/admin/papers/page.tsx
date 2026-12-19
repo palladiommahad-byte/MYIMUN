@@ -8,10 +8,10 @@ import { Donut, BarRow, StatPanel } from '@/components/admin/StatWidgets';
 import { fileUrl, uploadFile } from '@/lib/fileStore';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444', purple: '#7C5FFF',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444', purple: '#B8923F',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const STATUS_STYLE: Record<string, { bg: string; color: string }> = {
@@ -141,14 +141,14 @@ export default function AdminPapersPage() {
 
             {/* Header */}
             <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Position Papers
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Review, approve, or reject delegate submissions.</p>
             </div>
 
             {/* ── Breakdown ── */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, boxShadow: C.shadow }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, marginBottom: example ? 16 : 0 }}>
                     <div>
                         <p style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Position Paper Example</p>
@@ -230,11 +230,11 @@ export default function AdminPapersPage() {
             </div>
 
             {/* Table */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
                 <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
-                            <tr style={{ background: '#FAFBFC', borderBottom: `1px solid ${C.border}` }}>
+                            <tr style={{ background: '#F7F9FD', borderBottom: `1px solid ${C.border}` }}>
                                 {['Delegate', 'Committee / Country', 'File', 'Submitted', 'Status', 'Actions'].map((h, i) => (
                                     <th key={h} style={{ padding: '10px 18px', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', textAlign: i === 5 ? 'right' : 'left' }}>
                                         {h}
@@ -258,7 +258,7 @@ export default function AdminPapersPage() {
                                 return (
                                     <tr key={p.id}
                                         style={{ borderBottom: idx < filtered.length - 1 ? `1px solid ${C.border}` : 'none' }}
-                                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#FAFBFC'}
+                                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#F7F9FD'}
                                         onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}
                                     >
                                         {/* Delegate */}
@@ -338,7 +338,7 @@ export default function AdminPapersPage() {
             </div>
 
             {/* Opening speeches share this workspace, but never require staff approval. */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
                 <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                     <div>
                         <p style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Opening Speeches</p>
@@ -357,7 +357,7 @@ export default function AdminPapersPage() {
                     <div style={{ overflowX: 'auto' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 720 }}>
                             <thead>
-                                <tr style={{ background: '#FAFBFC', borderBottom: `1px solid ${C.border}` }}>
+                                <tr style={{ background: '#F7F9FD', borderBottom: `1px solid ${C.border}` }}>
                                     {['Delegate', 'Committee / Country', 'Opening Speech', 'Submitted'].map(header => (
                                         <th key={header} style={{ padding: '10px 18px', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', textAlign: 'left' }}>{header}</th>
                                     ))}

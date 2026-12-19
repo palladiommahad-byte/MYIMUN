@@ -10,8 +10,8 @@ export default function NotFound() {
             <div className="w-full max-w-lg text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                    src="/assets/MYIMUN-WHITE-LOGO-VERTICAL.png"
-                    alt="MYIMUN"
+                    src="/assets/MYIMUN-EMBLEM-WHITE.png"
+                    alt="MGMUN"
                     className="mx-auto h-[104px] w-[166px] object-contain sm:h-[118px] sm:w-[188px]"
                 />
 

@@ -22,10 +22,10 @@ function openStoredDoc(key: string) {
 const MAX_DOC_MB = 20;
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', purple: '#7C5FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', purple: '#B8923F', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const HEARD_OPTIONS = ['Social Media', 'Friend / Colleague', 'School / University', 'Past MUN Event', 'Online Search', 'Other'];
@@ -373,13 +373,13 @@ export default function DelegateRegistrationPage() {
             <div className="registration-page" style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 720 }}>
                 <RegistrationResponsiveStyles />
                 <div>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                         Event Registration
                     </h1>
-                    <p style={{ fontSize: 14, color: C.textSec }}>Complete your registration to participate in MYIMUN events.</p>
+                    <p style={{ fontSize: 14, color: C.textSec }}>Complete your registration to participate in MGMUN events.</p>
                 </div>
                 <div className="registration-card registration-status-banner" style={{ background: `${C.red}08`, border: `1px solid ${C.red}28`, borderRadius: 14, padding: '32px 28px', display: 'flex', alignItems: 'flex-start', gap: 16 }}>
-                    <div style={{ width: 48, height: 48, borderRadius: 12, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
+                    <div style={{ width: 48, height: 48, borderRadius: 16, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
                         <Lock size={24} style={{ color: C.red }} />
                     </div>
                     <div>
@@ -399,16 +399,16 @@ export default function DelegateRegistrationPage() {
 
             {/* Header */}
             <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Event Registration
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>
-                    Complete your registration to participate in MYIMUN events. Once approved, you&apos;ll unlock payment and full platform access.
+                    Complete your registration to participate in MGMUN events. Once approved, you&apos;ll unlock payment and full platform access.
                 </p>
             </div>
 
             {/* Progress indicator */}
-            <div className="registration-progress" style={{ display: 'flex', alignItems: 'center', gap: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: '14px 20px', boxShadow: C.shadow }}>
+            <div className="registration-progress" style={{ display: 'flex', alignItems: 'center', gap: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: '14px 20px', boxShadow: C.shadow }}>
                 {[
                     { label: 'Register', active: true },
                     { label: 'Approval', active: false },
@@ -444,7 +444,7 @@ export default function DelegateRegistrationPage() {
                             return (
                                 <button type="button" key={opt.val} onClick={() => set('type', opt.val)}
                                     style={{
-                                        textAlign: 'left', padding: '16px 16px', borderRadius: 12, cursor: 'pointer',
+                                        textAlign: 'left', padding: '16px 16px', borderRadius: 16, cursor: 'pointer',
                                         border: `2px solid ${selected ? C.accent : C.border}`,
                                         background: selected ? `${C.accent}08` : C.surface,
                                         display: 'flex', flexDirection: 'column', gap: 8, transition: 'all .15s',
@@ -507,7 +507,7 @@ export default function DelegateRegistrationPage() {
                                             minHeight: 190,
                                             textAlign: 'left',
                                             padding: 0,
-                                            borderRadius: 12,
+                                            borderRadius: 16,
                                             border: `2px solid ${selected || popular ? pkg.color : C.border}`,
                                             background: selected ? `${pkg.color}08` : C.surface,
                                             cursor: 'pointer',
@@ -524,7 +524,7 @@ export default function DelegateRegistrationPage() {
                                                     <p style={{ fontSize: 14, fontWeight: 800, color: selected ? '#fff' : C.text }}>{pkg.name}</p>
                                                     {pkg.badge && <span style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 7px', borderRadius: 999, background: selected ? 'rgba(255,255,255,0.22)' : `${pkg.color}16`, color: selected ? '#fff' : pkg.color }}>{pkg.badge}</span>}
                                                 </div>
-                                                <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 19, fontWeight: 800, color: selected ? '#fff' : pkg.color, marginTop: 3 }}>
+                                                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 19, fontWeight: 800, color: selected ? '#fff' : pkg.color, marginTop: 3 }}>
                                                     {formatMoney(Number(pkg.price), pkg.currency)}
                                                 </p>
                                             </div>
@@ -563,7 +563,7 @@ export default function DelegateRegistrationPage() {
                     {requiresParentApproval && (
                         <label style={{
                             display: 'flex', alignItems: 'flex-start', gap: 10, padding: '13px 14px',
-                            borderRadius: 12, border: `1px solid ${C.amber}35`, background: `${C.amber}0D`, cursor: 'pointer',
+                            borderRadius: 16, border: `1px solid ${C.amber}35`, background: `${C.amber}0D`, cursor: 'pointer',
                         }}>
                             <input
                                 type="checkbox"
@@ -572,7 +572,7 @@ export default function DelegateRegistrationPage() {
                                 style={{ width: 16, height: 16, marginTop: 2, flexShrink: 0, accentColor: C.accent, cursor: 'pointer' }}
                             />
                             <span style={{ fontSize: 12.8, color: C.textSec, lineHeight: 1.55 }}>
-                                Since you are under 18, please confirm that your parent or guardian knows about and approves your participation in the MYIMUN conference.
+                                Since you are under 18, please confirm that your parent or guardian knows about and approves your participation in the MGMUN conference.
                                 <strong style={{ display: 'block', color: C.text, marginTop: 4 }}>
                                     I confirm my parent/guardian is aware of and approves my participation.
                                 </strong>
@@ -612,7 +612,7 @@ export default function DelegateRegistrationPage() {
 
                     <div className="registration-two-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                         <YesNoField label="Is this your first time in a MUN?" value={form.firstTimeMun} onChange={v => set('firstTimeMun', v)} />
-                        <YesNoField label="Have you participated in MYIMUN before?" value={form.attendedMyimunBefore} onChange={v => set('attendedMyimunBefore', v)} />
+                        <YesNoField label="Have you participated in MGMUN before?" value={form.attendedMyimunBefore} onChange={v => set('attendedMyimunBefore', v)} />
                     </div>
 
                     {/* Motivation textarea */}
@@ -622,7 +622,7 @@ export default function DelegateRegistrationPage() {
                             Tell us about yourself & why you want to participate<span style={{ color: C.red }}> *</span>
                         </label>
                         <textarea value={form.motivation} onChange={e => set('motivation', e.target.value)} rows={4}
-                            placeholder="Introduce yourself, your interests in diplomacy, and what motivates you to join MYIMUN…"
+                            placeholder="Introduce yourself, your interests in diplomacy, and what motivates you to join MGMUN…"
                             style={{
                                 width: '100%', padding: '12px 14px', borderRadius: 9, border: `1px solid ${C.border}`,
                                 fontSize: 13.5, color: C.text, background: C.bg, outline: 'none', resize: 'vertical',
@@ -652,20 +652,20 @@ export default function DelegateRegistrationPage() {
                             onDragOver={e => e.preventDefault()}
                             onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files?.[0]; if (f) pickFile(f); }}
                             style={{
-                                border: `2px dashed ${C.border}`, borderRadius: 12, padding: '28px 20px',
+                                border: `2px dashed ${C.border}`, borderRadius: 16, padding: '28px 20px',
                                 textAlign: 'center', cursor: 'pointer', background: C.bg, transition: 'all .15s',
                             }}
                             onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = C.accent}
                             onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = C.border}
                         >
-                            <div style={{ width: 46, height: 46, borderRadius: 12, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
+                            <div style={{ width: 46, height: 46, borderRadius: 16, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
                                 <Upload size={20} style={{ color: C.accent }} />
                             </div>
                             <p style={{ fontSize: 14, fontWeight: 600, color: C.text }}>Click to upload or drag & drop</p>
                             <p style={{ fontSize: 12.5, color: C.textMuted, marginTop: 5 }}>PDF or image · Max {MAX_DOC_MB} MB</p>
                         </div>
                     ) : (
-                        <div className="registration-doc-row" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', borderRadius: 12, background: `${C.green}08`, border: `1px solid ${C.green}30` }}>
+                        <div className="registration-doc-row" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', borderRadius: 16, background: `${C.green}08`, border: `1px solid ${C.green}30` }}>
                             <div style={{ width: 44, height: 44, borderRadius: 10, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
                                 {idFile.type === 'application/pdf'
                                     ? <FileText size={20} style={{ color: C.red }} />
@@ -695,7 +695,7 @@ export default function DelegateRegistrationPage() {
                     <input type="checkbox" checked={agreedToTerms} onChange={e => setAgreedToTerms(e.target.checked)}
                         style={{ width: 16, height: 16, marginTop: 2, flexShrink: 0, accentColor: C.accent, cursor: 'pointer' }} />
                     <span style={{ fontSize: 13, color: C.textSec, lineHeight: 1.55 }}>
-                        I have read and agree to MYIMUN&apos;s{' '}
+                        I have read and agree to MGMUN&apos;s{' '}
                         <Link href="/dashboard/terms" target="_blank" style={{ color: C.accent, fontWeight: 600 }}>Terms &amp; Conditions</Link>
                         {' '}and{' '}
                         <Link href="/dashboard/privacy" target="_blank" style={{ color: C.accent, fontWeight: 600 }}>Privacy Policy</Link>.
@@ -711,7 +711,7 @@ export default function DelegateRegistrationPage() {
                         background: C.accent, color: '#fff', fontSize: 14, fontWeight: 700,
                         boxShadow: `0 4px 14px ${C.accent}45`, opacity: submitting ? 0.6 : 1,
                     }}
-                        onMouseEnter={e => { if (!submitting) (e.currentTarget as HTMLElement).style.background = '#2C6FEF'; }}
+                        onMouseEnter={e => { if (!submitting) (e.currentTarget as HTMLElement).style.background = '#1447C9'; }}
                         onMouseLeave={e => { if (!submitting) (e.currentTarget as HTMLElement).style.background = C.accent; }}
                     >
                         {submitting ? 'Submitting…' : 'Submit Registration'} {!submitting && <ArrowRight size={16} />}
@@ -748,7 +748,7 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
         <div className="registration-status-page" style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 720 }}>
             <RegistrationResponsiveStyles />
             <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Event Registration</h1>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Event Registration</h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Your registration status and submitted details.</p>
             </div>
 
@@ -781,7 +781,7 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
                             </div>
                             <div style={{ textAlign: 'right' }}>
                                 <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 2 }}>Amount Paid</p>
-                                <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 18, fontWeight: 800, color: paidPkg?.color ?? C.green }}>{formatMoney(Number(payment.amount), paidPkg?.currency)}</p>
+                                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 800, color: paidPkg?.color ?? C.green }}>{formatMoney(Number(payment.amount), paidPkg?.currency)}</p>
                             </div>
                         </div>
                     )}
@@ -806,7 +806,7 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
             ) : (
                 /* ── Normal status banner ── */
                 <div className="registration-card registration-status-banner" style={{ background: meta.bg, border: `1px solid ${meta.color}28`, borderRadius: 14, padding: '24px 24px', display: 'flex', alignItems: 'flex-start', gap: 16 }}>
-                    <div style={{ width: 48, height: 48, borderRadius: 12, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
+                    <div style={{ width: 48, height: 48, borderRadius: 16, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
                         <meta.Icon size={24} style={{ color: meta.color }} />
                     </div>
                     <div style={{ flex: 1 }}>
@@ -860,11 +860,11 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
                                 </div>
                                 <div>
                                     <p style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Acceptance Letter</p>
-                                    <p style={{ fontSize: 12, color: C.textMuted }}>Official MYIMUN acceptance confirmation</p>
+                                    <p style={{ fontSize: 12, color: C.textMuted }}>Official MGMUN acceptance confirmation</p>
                                 </div>
                             </div>
                             <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.6, marginBottom: 16, maxWidth: 420 }}>
-                                Your official acceptance letter for <strong style={{ color: C.text }}>MYIMUN {letterEditionYear}</strong>.
+                                Your official acceptance letter for <strong style={{ color: C.text }}>MGMUN {letterEditionYear}</strong>.
                                 Download it as a PDF for your records or for visa applications.
                             </p>
                             <AcceptanceLetterDownloadButton
@@ -887,7 +887,7 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
 
             {/* Submitted details summary */}
             <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 14, overflow: 'hidden', boxShadow: C.shadow }}>
-                <div style={{ padding: '14px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FAFBFC' }}>
+                <div style={{ padding: '14px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F7F9FD' }}>
                     <p style={{ fontSize: 13, fontWeight: 700, color: C.text }}>Submitted Details</p>
                     <span style={{
                         fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 999,
@@ -908,7 +908,7 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
                         ['Address', existing.address],
                         ['Heard from', existing.heardFrom],
                         ['First MUN?', existing.firstTimeMun ? 'Yes' : 'No'],
-                        ['Attended MYIMUN before?', existing.attendedMyimunBefore ? 'Yes' : 'No'],
+                        ['Attended MGMUN before?', existing.attendedMyimunBefore ? 'Yes' : 'No'],
                         ...(existing.type === 'Group' ? [
                             ['Institution', existing.institution],
                             ['Group Name', existing.groupName],
@@ -946,7 +946,7 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
                         </div>
                     </div>
                 )}
-                <div style={{ padding: '12px 20px', borderTop: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ padding: '12px 20px', borderTop: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', alignItems: 'center', gap: 6 }}>
                     <Clock size={12} style={{ color: C.textMuted }} />
                     <span style={{ fontSize: 12, color: C.textMuted }}>Submitted {existing.submittedAt}</span>
                 </div>

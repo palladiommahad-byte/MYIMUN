@@ -11,19 +11,19 @@ import { AcceptanceLetterDownloadButton, AcceptanceLetterPreview } from '@/compo
 
 /* ── Light-theme constants ── */
 const C = {
-    bg:       '#F4F5F7',
+    bg:       '#F3F6FB',
     surface:  '#FFFFFF',
-    border:   '#E4E8EF',
-    text:     '#111827',
-    textSec:  '#6B7280',
-    textMuted:'#9CA3AF',
-    accent:   '#3B7FFF',
+    border:   '#E3E8F2',
+    text:     '#0B1B3D',
+    textSec:  '#5D6A82',
+    textMuted:'#8A96AD',
+    accent:   '#1B57E8',
     green:    '#10B981',
     amber:    '#F59E0B',
     red:      '#EF4444',
-    purple:   '#7C5FFF',
-    cyan:     '#00D4FF',
-    shadow:   '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    purple:   '#B8923F',
+    cyan:     '#38BDF8',
+    shadow:   '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const PSTYLE: Record<string, { iconBg: string; iconColor: string; labelColor: string; label: string }> = {
@@ -116,35 +116,33 @@ export default function DashboardPage() {
         <div style={{ fontFamily: '"Inter",system-ui,sans-serif', display: 'flex', flexDirection: 'column', gap: 20 }}>
 
             {/* ── Hero banner ── */}
-            <div className="relative overflow-hidden rounded-xl px-5 py-6 sm:px-7 sm:py-8"
+            <div className="app-hero relative overflow-hidden rounded-xl px-5 py-6 sm:px-7 sm:py-8"
                 style={{
-                    background: 'linear-gradient(135deg, #1A3A8F 0%, #3B7FFF 55%, #00D4FF 100%)',
+                    background: 'linear-gradient(135deg, #0B1B3D 0%, #1B57E8 55%, #38BDF8 100%)',
                 }}>
                 <div className="absolute inset-0 pointer-events-none"
                     style={{ background: 'radial-gradient(ellipse 60% 80% at 90% 10%, rgba(255,255,255,0.12), transparent)' }} />
                 {/* White logo — small, top-right on mobile */}
-                <img src="/assets/MYIMUN-BLUE-LOGO-VERTICAL.png" alt="" className="block sm:hidden"
+                <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" className="block sm:hidden"
                     style={{
                         position: 'absolute', right: 14, top: 14,
-                        width: 44, height: 'auto', opacity: 0.9,
-                        filter: 'brightness(0) invert(1)', pointerEvents: 'none',
+                        width: 44, height: 'auto', opacity: 0.9, pointerEvents: 'none',
                     }} />
                 {/* White logo — right center on larger screens */}
-                <img src="/assets/MYIMUN-BLUE-LOGO-VERTICAL.png" alt="" className="hidden sm:block"
+                <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" className="hidden sm:block"
                     style={{
                         position: 'absolute', right: 40, top: '50%', transform: 'translateY(-50%)',
-                        width: 160, height: 'auto', opacity: 1,
-                        filter: 'brightness(0) invert(1)', pointerEvents: 'none',
+                        width: 140, height: 'auto', opacity: 1, pointerEvents: 'none',
                     }} />
                 <div className="relative z-10">
                     {/* Live pill */}
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-4 text-xs font-semibold"
                         style={{ background: 'rgba(255,255,255,0.18)', color: 'white', backdropFilter: 'blur(4px)' }}>
-                        <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#00D4FF', display: 'inline-block', boxShadow: '0 0 8px rgba(0,212,255,0.8)', animation: 'live-pulse 2s infinite' }} />
+                        <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#38BDF8', display: 'inline-block', boxShadow: '0 0 8px rgba(0,212,255,0.8)', animation: 'live-pulse 2s infinite' }} />
                         Live Session Active
                     </div>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 800, fontSize: 'clamp(20px,5vw,32px)', color: 'white', lineHeight: 1.25, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                        <img src={flagUrl || '/assets/010-un.png'} alt={displayCountry || 'United Nations'} style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(255,255,255,0.4)', flexShrink: 0 }} />
+                    <h1 className="app-hero-title" style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 'clamp(20px,5vw,32px)', color: 'white', lineHeight: 1.25, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                        <img src={flagUrl || '/assets/MYIMUN-EMBLEM-WHITE.png'} alt={displayCountry || 'MGMUN'} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: flagUrl ? 'cover' : 'contain', padding: flagUrl ? 0 : 2, border: '2px solid rgba(255,255,255,0.4)', flexShrink: 0 }} />
                         {isAssigned ? `Ready to lead, ${displayCountry} Delegate?` : `Welcome, ${user?.name || 'Delegate'}!`}
                     </h1>
                     <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: 14, maxWidth: 460, lineHeight: 1.6, marginBottom: 22 }}>
@@ -157,7 +155,7 @@ export default function DashboardPage() {
                                     : <>Apply to a committee to get started — once the secretariat approves your application and assigns a country, your delegation will appear here.</>}
                     </p>
                     <Link href="/dashboard/schedule" className="flex items-center gap-2 font-semibold text-sm transition-all w-fit"
-                        style={{ background: 'white', color: '#1A3A8F', padding: '10px 22px', borderRadius: 8, textDecoration: 'none', display: 'inline-flex' }}
+                        style={{ background: 'white', color: '#0B1B3D', padding: '10px 22px', borderRadius: 8, textDecoration: 'none', display: 'inline-flex' }}
                         onMouseEnter={e => (e.currentTarget as HTMLElement).style.opacity = '0.92'}
                         onMouseLeave={e => (e.currentTarget as HTMLElement).style.opacity = '1'}
                     >
@@ -171,13 +169,13 @@ export default function DashboardPage() {
                 <div className="rounded-xl overflow-hidden" style={{ background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow }}>
                     {/* Header */}
                     <div className="flex items-center gap-3 px-5 py-4"
-                        style={{ borderBottom: `1px solid ${C.border}`, background: 'linear-gradient(100deg, rgba(59,127,255,0.06), rgba(124,95,255,0.04))' }}>
-                        <div style={{ width: 38, height: 38, borderRadius: 11, background: 'linear-gradient(135deg,#3B7FFF,#7C5FFF)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(59,127,255,0.3)', flexShrink: 0 }}>
+                        style={{ borderBottom: `1px solid ${C.border}`, background: 'linear-gradient(100deg, rgba(27, 87, 232,0.06), rgba(124,95,255,0.04))' }}>
+                        <div style={{ width: 38, height: 38, borderRadius: 11, background: 'linear-gradient(135deg,#0B1B3D,#1B57E8)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(27, 87, 232,0.3)', flexShrink: 0 }}>
                             <Megaphone size={18} style={{ color: '#fff' }} />
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <div className="flex items-center gap-2">
-                                <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 15.5, fontWeight: 700, color: C.text }}>Announcements</p>
+                                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 15.5, fontWeight: 700, color: C.text }}>Announcements</p>
                                 <span style={{ width: 7, height: 7, borderRadius: '50%', background: C.green, display: 'inline-block', animation: 'live-pulse 2s infinite' }} />
                             </div>
                             <p style={{ fontSize: 12.5, color: C.textMuted }}>Latest updates from the secretariat</p>
@@ -239,12 +237,12 @@ export default function DashboardPage() {
                                 width: 64, height: 64, borderRadius: '50%',
                                 background: `${C.accent}15`, border: `2px solid ${C.border}`,
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700,
+                                fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700,
                                 fontSize: 22, color: C.accent,
                             }}>{(displayCountry as string).substring(0, 2).toUpperCase()}</div>
                         ) : (
-                            <img src="/assets/010-un.png" alt="United Nations"
-                                style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${C.border}`, background: C.bg, display: 'block' }} />
+                            <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="MGMUN"
+                                style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'contain', padding: 7, border: `2px solid ${C.border}`, background: '#FFFFFF', display: 'block' }} />
                         )}
                         <span style={{
                             position: 'absolute', bottom: 2, right: 2,
@@ -254,12 +252,12 @@ export default function DashboardPage() {
                     </div>
                     {isAssigned ? (
                         <>
-                            <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 18, color: C.text, marginBottom: 2 }}>{displayCountry}</h2>
+                            <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 18, color: C.text, marginBottom: 2 }}>{displayCountry}</h2>
                             <p style={{ fontSize: 13, color: C.accent, fontWeight: 500, marginBottom: 16 }}>{committee}</p>
                         </>
                     ) : (
                         <>
-                            <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 18, color: C.text, marginBottom: 2 }}>Not Assigned Yet</h2>
+                            <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 18, color: C.text, marginBottom: 2 }}>Not Assigned Yet</h2>
                             <p style={{ fontSize: 13, color: C.textMuted, fontWeight: 500, marginBottom: 16 }}>{committee ?? 'Awaiting committee approval'}</p>
                         </>
                     )}
@@ -351,12 +349,12 @@ export default function DashboardPage() {
                                 </div>
                                 <div>
                                     <p style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Acceptance Letter</p>
-                                    <p style={{ fontSize: 12, color: C.textMuted }}>Official MYIMUN delegate acceptance letter</p>
+                                    <p style={{ fontSize: 12, color: C.textMuted }}>Official MGMUN delegate acceptance letter</p>
                                 </div>
                             </div>
                             <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.65, marginBottom: 18, maxWidth: 440 }}>
                                 Your official acceptance letter confirming your participation in{' '}
-                                <strong style={{ color: C.text }}>MYIMUN {letterEditionYear}</strong>.
+                                <strong style={{ color: C.text }}>MGMUN {letterEditionYear}</strong>.
                                 Download it as a PDF for your records or visa application.
                             </p>
                             <AcceptanceLetterDownloadButton
@@ -391,12 +389,12 @@ export default function DashboardPage() {
                             </div>
                             <div>
                                 <p style={{ fontSize: 15, fontWeight: 700, color: C.text }}>Certificate of Participation</p>
-                                <p style={{ fontSize: 12, color: C.textMuted }}>Official MYIMUN delegate certificate</p>
+                                <p style={{ fontSize: 12, color: C.textMuted }}>Official MGMUN delegate certificate</p>
                             </div>
                         </div>
                         <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.65, marginBottom: 18, maxWidth: 440 }}>
                             Download your personalized certificate as a high-resolution PDF. It is issued to{' '}
-                            <strong style={{ color: C.text }}>{certName}</strong> for participation in MYIMUN {certDate}.
+                            <strong style={{ color: C.text }}>{certName}</strong> for participation in MGMUN {certDate}.
                         </p>
                         <CertificateDownloadButton
                             delegateName={certName}

@@ -11,11 +11,11 @@ import { useConference } from '@/context/ConferenceContext';
 import { phoneDigits, whatsappHref } from '@/lib/contactLinks';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    purple: '#7C5FFF', pink: '#EC4899',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    purple: '#B8923F', pink: '#EC4899',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 interface DelegateAccount {
@@ -178,7 +178,7 @@ export default function AdminAccountsPage() {
         return [
             `Hello ${resetTarget.name},`,
             '',
-            'Your MYIMUN delegate login credentials have been reset.',
+            'Your MGMUN delegate login credentials have been reset.',
             '',
             `Full name: ${resetTarget.name}`,
             `Email: ${resetTarget.email}`,
@@ -249,7 +249,7 @@ export default function AdminAccountsPage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 2 }}>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 2 }}>
                     Accounts
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Manage delegate logins — reset passwords, change emails, and suspend access.</p>
@@ -350,7 +350,7 @@ export default function AdminAccountsPage() {
                     <div className="overflow-x-auto">
                         <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 720 }}>
                             <thead>
-                                <tr style={{ borderBottom: `1px solid ${C.border}`, background: '#FAFBFC' }}>
+                                <tr style={{ borderBottom: `1px solid ${C.border}`, background: '#F7F9FD' }}>
                                     {['User', 'Status', 'Joined', 'Actions'].map((h, i) => (
                                         <th key={h} style={{ padding: '10px 20px', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', textAlign: i === 3 ? 'right' : 'left', whiteSpace: 'nowrap' }}>{h}</th>
                                     ))}
@@ -364,7 +364,7 @@ export default function AdminAccountsPage() {
                                 ) : filtered.map((a, idx) => (
                                     <tr key={a.id}
                                         style={{ borderBottom: idx < filtered.length - 1 ? `1px solid ${C.border}` : 'none' }}
-                                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#FAFBFC'}
+                                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#F7F9FD'}
                                         onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}>
                                         <td style={{ padding: '13px 20px' }}>
                                             <div className="flex items-center gap-3">
@@ -436,9 +436,9 @@ export default function AdminAccountsPage() {
             {/* ── Reset-password modal ── */}
             {/* Create delegate modal */}
             {createOpen && (
-                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(17,24,39,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
+                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(6,14,34,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
                     onClick={e => { if (e.target === e.currentTarget && !creating) setCreateOpen(false); }}>
-                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 460, boxShadow: '0 20px 60px rgba(0,0,0,0.18)', padding: 26 }}>
+                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 460, boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)', padding: 26 }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
                                 <div style={{ width: 40, height: 40, borderRadius: 11, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -526,9 +526,9 @@ export default function AdminAccountsPage() {
             )}
 
             {resetTarget && (
-                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(17,24,39,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
+                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(6,14,34,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
                     onClick={e => { if (e.target === e.currentTarget && !resetting) setResetTarget(null); }}>
-                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 480, boxShadow: '0 20px 60px rgba(0,0,0,0.18)', padding: 26 }}>
+                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 480, boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)', padding: 26 }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
                                 <div style={{ width: 40, height: 40, borderRadius: 11, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -629,9 +629,9 @@ export default function AdminAccountsPage() {
 
             {/* ── Edit-email modal ── */}
             {emailTarget && (
-                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(17,24,39,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
+                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(6,14,34,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
                     onClick={e => { if (e.target === e.currentTarget && !emailSaving) setEmailTarget(null); }}>
-                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 420, boxShadow: '0 20px 60px rgba(0,0,0,0.18)', padding: 26 }}>
+                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 420, boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)', padding: 26 }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
                                 <div style={{ width: 40, height: 40, borderRadius: 11, background: `${C.purple}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -663,11 +663,11 @@ export default function AdminAccountsPage() {
 
             {/* ── Suspend/restore modal ── */}
             {statusTarget && (
-                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(17,24,39,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
+                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(6,14,34,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
                     onClick={e => { if (e.target === e.currentTarget && !statusSaving) setStatusTarget(null); }}>
-                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 420, boxShadow: '0 20px 60px rgba(0,0,0,0.18)', padding: 26 }}>
+                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 420, boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)', padding: 26 }}>
                         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16 }}>
-                            <div style={{ width: 44, height: 44, borderRadius: 12, background: statusTarget.suspend ? `${C.red}12` : `${C.green}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <div style={{ width: 44, height: 44, borderRadius: 16, background: statusTarget.suspend ? `${C.red}12` : `${C.green}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 {statusTarget.suspend ? <UserX size={20} style={{ color: C.red }} /> : <ShieldCheck size={20} style={{ color: C.green }} />}
                             </div>
                             <button onClick={() => !statusSaving && setStatusTarget(null)} style={{ padding: 6, borderRadius: 6, border: 'none', background: 'transparent', cursor: 'pointer', color: C.textMuted }}><X size={18} /></button>

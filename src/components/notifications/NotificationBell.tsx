@@ -6,20 +6,20 @@ import { Bell, ClipboardList, CreditCard, FileText, Shield, MessageSquare, Check
 import { useConference, AppNotification } from '@/context/ConferenceContext';
 
 const C = {
-    surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', red: '#EF4444', bg: '#F4F5F7',
+    surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', red: '#EF4444', bg: '#F3F6FB',
     shadow: '0 12px 32px rgba(17,24,39,0.14)',
 };
 
 function iconFor(type: string): { Icon: React.ElementType; color: string } {
     if (type.startsWith('registration')) return { Icon: ClipboardList, color: C.accent };
     if (type.startsWith('payment'))      return { Icon: CreditCard,    color: '#10B981' };
-    if (type.startsWith('paper'))        return { Icon: FileText,      color: '#7C5FFF' };
+    if (type.startsWith('paper'))        return { Icon: FileText,      color: '#B8923F' };
     if (type.startsWith('committee'))    return { Icon: Shield,        color: '#00A8CC' };
     if (type.startsWith('message'))      return { Icon: MessageSquare, color: '#F59E0B' };
     if (type.startsWith('password'))     return { Icon: KeyRound,      color: '#EC4899' };
-    if (type.startsWith('account'))      return { Icon: UserCog,       color: '#6B7280' };
+    if (type.startsWith('account'))      return { Icon: UserCog,       color: '#5D6A82' };
     return { Icon: Bell, color: C.textMuted };
 }
 
@@ -66,7 +66,7 @@ export function NotificationBell({ dark = false }: { dark?: boolean }) {
                         position: 'absolute', top: 3, right: 3, minWidth: 16, height: 16, borderRadius: 999,
                         background: C.red, color: '#fff', fontSize: 10, fontWeight: 700,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 3px',
-                        border: `2px solid ${dark ? '#1A3A8F' : C.surface}`,
+                        border: `2px solid ${dark ? '#0B1B3D' : C.surface}`,
                     }}>{unreadCount > 9 ? '9+' : unreadCount}</span>
                 )}
             </button>

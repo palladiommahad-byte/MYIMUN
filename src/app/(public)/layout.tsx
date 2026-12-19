@@ -1,19 +1,27 @@
-'use client';
+import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/auth';
+import { MAINTENANCE_BYPASS_ROLES, siteMaintenanceState, type SiteMaintenanceSettings } from '@/lib/siteMaintenance';
+import { PublicShell } from '@/components/layout/PublicShell';
 
-import { usePathname } from 'next/navigation';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+// Maintenance can be switched on at any moment, so this layout is evaluated per request.
+export const dynamic = 'force-dynamic';
 
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
-    const pathname = usePathname();
-    const isHome = pathname === '/';
+/**
+ * Public website layout. Decides on the server whether visitors get the site or the
+ * branded maintenance page (Admin → Settings → Website Maintenance), so the real
+ * page never flashes before the maintenance screen.
+ */
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+    const [row, session] = await Promise.all([
+        prisma.appSetting.findUnique({ where: { key: 'conference' } }).catch(() => null),
+        getSession().catch(() => null),
+    ]);
+    const state = siteMaintenanceState((row?.value ?? null) as SiteMaintenanceSettings | null);
+    const bypass = Boolean(session && MAINTENANCE_BYPASS_ROLES.has(session.role));
 
     return (
-        <>
-            <Navbar />
-            {/* Home's hero goes full-bleed under the fixed transparent nav; every other page needs the offset. */}
-            <main style={{ paddingTop: isHome ? 0 : 64 }}>{children}</main>
-            <Footer />
-        </>
+        <PublicShell maintenance={{ ...state, bypass }}>
+            {children}
+        </PublicShell>
     );
 }

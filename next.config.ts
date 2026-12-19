@@ -12,13 +12,14 @@ const csp = [
     "script-src 'self' 'unsafe-inline'",
     // Google Fonts stylesheets are pulled from fonts.googleapis.com (see app/layout.tsx + globals.css).
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "img-src 'self' data: blob: https://images.unsplash.com https://picsum.photos https://www.transparenttextures.com https://flagcdn.com",
+    "img-src 'self' data: blob: https://images.unsplash.com https://picsum.photos https://www.transparenttextures.com https://flagcdn.com https://i.ytimg.com",
     // Google Fonts files are served from fonts.gstatic.com.
     "font-src 'self' data: https://fonts.gstatic.com",
     "connect-src 'self'",
     "worker-src 'self' blob:",
     "frame-ancestors 'none'",
-    "frame-src 'none'",
+    // Home hero background video (privacy-enhanced YouTube player only).
+    "frame-src https://www.youtube-nocookie.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

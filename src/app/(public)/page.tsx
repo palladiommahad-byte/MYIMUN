@@ -1,35 +1,18 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { ChevronRight, ChevronUp, Plus, Search, ArrowLeft, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ChevronUp, MapPin, Plus, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useConference } from '@/context/ConferenceContext';
-import { Countdown } from '@/components/ui/Countdown';
 import { phoneDigits, whatsappHref } from '@/lib/contactLinks';
+import { COUNTRIES, type Country } from '@/lib/countries';
 
 /* ════════════════════════════════════════════════════════════
-   MYIMUN Landing Page — fully admin-controllable.
+   MGMUN Landing Page — fully admin-controllable.
    Every section reads its copy/images from the `landingPage`
-   context (editable in Admin → Landing Page). Font: Outfit.
+   context (editable in Admin → Landing Page). Styles live in
+   src/styles/site.css (`site-` classes).
    ════════════════════════════════════════════════════════════ */
-
-const C = {
-    blue:        '#2C74FF',
-    blueHover:   '#1A5FE6',
-    cyan:        '#06BAD3',
-    gradient:    'linear-gradient(90deg, #2C74FF 0%, #06BAD3 100%)',
-    heading:     '#0B1220',
-    body:        '#4A5568',
-    bodyLight:   '#6B7280',
-    softBlue:    '#EAF1FD',
-    dark:        '#00091C',
-    onDarkMuted: '#9CA8BD',
-    onDarkBody:  '#C5CCD9',
-    border:      '#E5E7EB',
-    white:       '#FFFFFF',
-};
-
-const FONT = '"Outfit", -apple-system, sans-serif';
 
 /* Placeholder photography used only when an admin image isn't set yet */
 const IMG = {
@@ -38,6 +21,45 @@ const IMG = {
     announcement: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=80',
     getStarted:   'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1100&q=80',
 };
+
+/* Hero background video, used when Admin → Landing Page has no video set. */
+const DEFAULT_HERO_VIDEO = 'https://www.youtube.com/watch?v=AFk7OW2Nggo';
+/* The hero video starts here (seconds) and loops back here, not to 0:00. */
+const HERO_VIDEO_START = 30;
+
+/** Keeps a muted YouTube embed looping from `start` using the player's postMessage API
+    (no extra script needed). YouTube's own loop=1 always restarts at 0:00. */
+function useYoutubeLoopFrom(iframe: React.RefObject<HTMLIFrameElement | null>, enabled: boolean, start: number) {
+    useEffect(() => {
+        if (!enabled) return;
+        const send = (func: string, args: unknown[] = []) =>
+            iframe.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+        const restart = () => { send('seekTo', [start, true]); send('playVideo'); };
+        let duration = 0;
+
+        const onMessage = (event: MessageEvent) => {
+            if (event.source !== iframe.current?.contentWindow) return;
+            let data: { event?: string; info?: unknown };
+            try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch { return; }
+            if (data?.event === 'onStateChange' && data.info === 0) restart(); // 0 = ended
+            if (data?.event === 'infoDelivery' && data.info && typeof data.info === 'object') {
+                const info = data.info as { duration?: number; currentTime?: number; playerState?: number };
+                if (info.duration) duration = info.duration;
+                // Jump back just before the end so YouTube's end screen never shows.
+                if (info.playerState === 0 || (duration && info.currentTime && info.currentTime >= duration - 0.8)) restart();
+            }
+        };
+        window.addEventListener('message', onMessage);
+
+        // Ask the player to start sending state/time events (retry until it is ready).
+        const listen = () => iframe.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'myimun-hero', channel: 'widget' }), '*');
+        const timers = [500, 1500, 3000, 6000].map(ms => setTimeout(listen, ms));
+        return () => {
+            window.removeEventListener('message', onMessage);
+            timers.forEach(clearTimeout);
+        };
+    }, [iframe, enabled, start]);
+}
 
 /* Default gallery photos (used until the admin uploads their own) */
 const DEFAULT_GALLERY = [
@@ -49,53 +71,70 @@ const DEFAULT_GALLERY = [
     'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80',
 ];
 
-function ImagePlaceholder({ className, style }: { className?: string; style?: React.CSSProperties }) {
-    return (
-        <div
-            className={className}
-            aria-hidden
-            style={{
-                width: '100%',
-                background: 'linear-gradient(135deg, #00091C 0%, #102A5C 52%, #2C74FF 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                overflow: 'hidden',
-                ...style,
-            }}
-        >
-            <img src="/assets/MYIMUN-LOGO-WHITE-.png" alt="" style={{ width: '58%', maxWidth: 280, opacity: 0.22 }} />
-        </div>
-    );
+/* ── helpers ── */
+function youtubeId(url: string): string | null {
+    if (!url) return null;
+    const match = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return match ? match[1] : null;
 }
 
-function AdminImage({ src, fallback, loading, alt, className, style }: {
-    src: string; fallback: string; loading: boolean; alt: string; className?: string; style?: React.CSSProperties;
-}) {
-    const resolvedSrc = src || (!loading ? fallback : '');
-    if (!resolvedSrc) return <ImagePlaceholder className={className} style={style} />;
-    return <img src={resolvedSrc} alt={alt} loading="lazy" decoding="async" className={className} style={style} />;
+function formatDateRange(start: string, end: string): string {
+    const parse = (value: string) => {
+        const date = new Date(`${value.slice(0, 10)}T12:00:00`);
+        return Number.isNaN(date.getTime()) ? null : date;
+    };
+    const a = parse(start);
+    if (!a) return '';
+    const b = end ? parse(end) : null;
+    const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric' });
+    const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short' });
+    if (!b || b.getTime() === a.getTime()) return `${day(a)} ${month(a)} ${a.getFullYear()}`;
+    if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) return `${day(a)}–${day(b)} ${month(a)} ${a.getFullYear()}`;
+    return `${day(a)} ${month(a)} – ${day(b)} ${month(b)} ${b.getFullYear()}`;
 }
 
-/* Parse **bold** spans (admin-editable) into <strong> on dark bg */
+/** "FREQUENTLY ASKED QUESTIONS" → "Frequently Asked Questions" (display only). */
+function titleCase(text: string) {
+    if (text !== text.toUpperCase()) return text;
+    return text.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
+}
+
+/** Colours the last word of a heading in the brand accent: "Frequently Asked *Questions*". */
+function accentLastWord(text: string) {
+    const i = text.trimEnd().lastIndexOf(' ');
+    if (i < 0) return <span className="site-accent">{text}</span>;
+    return <>{text.slice(0, i)} <span className="site-accent">{text.slice(i + 1)}</span></>;
+}
+
+/* Parse **bold** spans (admin-editable) into <strong> */
 function renderBold(text: string) {
     return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
         part.startsWith('**') && part.endsWith('**')
-            ? <strong key={i} style={{ fontWeight: 700, color: C.white }}>{part.slice(2, -2)}</strong>
+            ? <strong key={i}>{part.slice(2, -2)}</strong>
             : <React.Fragment key={i}>{part}</React.Fragment>
     );
 }
 
-/* ── Reusable: notched gradient eyebrow tag ── */
-function Tag({ children }: { children: React.ReactNode }) {
-    return <span className="tag-notched">{children}</span>;
+function Placeholder({ style }: { style?: React.CSSProperties }) {
+    return (
+        <div className="site-placeholder" aria-hidden style={style}>
+            <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" />
+        </div>
+    );
+}
+
+function AdminImage({ src, fallback, loading, alt, style }: {
+    src: string; fallback: string; loading: boolean; alt: string; style?: React.CSSProperties;
+}) {
+    const resolvedSrc = src || (!loading ? fallback : '');
+    if (!resolvedSrc) return <Placeholder style={style} />;
+    return <img src={resolvedSrc} alt={alt} loading="lazy" decoding="async" style={style} />;
 }
 
 const triggerRegister = () => document.getElementById('register-trigger')?.click();
 
 function useAutoplayEnabled() {
     const [enabled, setEnabled] = useState(false);
-
     useEffect(() => {
         const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
         const sync = () => setEnabled(media.matches);
@@ -103,19 +142,91 @@ function useAutoplayEnabled() {
         media.addEventListener('change', sync);
         return () => media.removeEventListener('change', sync);
     }, []);
-
     return enabled;
+}
+
+/** True once the element has scrolled into view (stays true). */
+function useInView<T extends Element>() {
+    const ref = useRef<T>(null);
+    const [visible, setVisible] = useState(false);
+    useEffect(() => {
+        const node = ref.current;
+        if (!node || typeof IntersectionObserver === 'undefined') { setVisible(true); return; }
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) { setVisible(true); observer.disconnect(); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, []);
+    return [ref, visible] as const;
+}
+
+/** CSS custom property used by `.site-stagger` children to offset their entrance. */
+const stagger = (i: number) => ({ '--i': i } as React.CSSProperties);
+
+/** Fades an element in the first time it scrolls into view. */
+function Reveal({ children, className = '', delay = 0 }: {
+    children: React.ReactNode; className?: string; delay?: number;
+}) {
+    const [ref, visible] = useInView<HTMLDivElement>();
+    return (
+        <div ref={ref} className={`site-reveal ${className}`} data-visible={visible} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+            {children}
+        </div>
+    );
+}
+
+/** Counts the number inside a stat ("+436" → "+0" … "+436") once it is visible.
+    Non-numeric values ("Editions") are shown as-is. */
+function CountUp({ value }: { value: string }) {
+    const match = value.match(/^(\D*)(\d[\d,]*)(.*)$/);
+    const target = match ? Number(match[2].replace(/,/g, '')) : NaN;
+    const [ref, visible] = useInView<HTMLSpanElement>();
+    const [shown, setShown] = useState<number | null>(null);
+
+    useEffect(() => {
+        if (!visible || Number.isNaN(target)) return;
+        // Reduced motion: jump straight to the final number on the first frame.
+        const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1600;
+        let frame = 0;
+        const start = performance.now();
+        const step = (now: number) => {
+            const t = duration ? Math.min(1, (now - start) / duration) : 1;
+            setShown(Math.round(target * (1 - Math.pow(1 - t, 3))));
+            if (t < 1) frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+        return () => cancelAnimationFrame(frame);
+    }, [visible, target]);
+
+    if (!match || Number.isNaN(target)) return <span>{value}</span>;
+    return (
+        <span ref={ref} aria-label={value}>
+            {match[1]}{(shown ?? 0).toLocaleString('en-US')}{match[3]}
+        </span>
+    );
+}
+
+function Wave({ tint = false }: { tint?: boolean }) {
+    return (
+        <svg className={`site-wave${tint ? ' site-wave--tint' : ''}`} viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 70V38C240 6 480 -6 720 18s480 46 720 14v38H0Z" fill="currentColor" />
+        </svg>
+    );
 }
 
 /* ════ PAGE ════ */
 export default function LandingPage() {
     return (
-        <div style={{ background: C.white, fontFamily: FONT, color: C.heading, overflowX: 'hidden' }}>
+        <div>
             <Hero />
             <Ticker />
+            <div className="site-zellige-strip" aria-hidden="true" />
             <WhoWeAre />
             <Partners />
+            <RepresentedCountries />
             <EventAnnouncement />
+            <UnStory />
             <GetStarted />
             <GallerySection />
             <FAQ />
@@ -126,56 +237,132 @@ export default function LandingPage() {
 
 /* ════ HERO ════ */
 function Hero() {
-    const { landingPage, isPublicLoading } = useConference();
+    const { landingPage, events, isPublicLoading } = useConference();
     const h = landingPage.hero;
     const slides = h.backgroundImages ?? [];
     const [index, setIndex] = useState(0);
+    const [videoReady, setVideoReady] = useState(false);
     const autoplay = useAutoplayEnabled();
 
+    const videoId = youtubeId(h.videoUrl) ?? youtubeId(DEFAULT_HERO_VIDEO);
+    const showVideo = autoplay && !!videoId;
+    const videoRef = useRef<HTMLIFrameElement>(null);
+    useYoutubeLoopFrom(videoRef, showVideo, HERO_VIDEO_START);
+    const event = events.find(e => e.published) ?? events[0];
+    const dateRange = event ? formatDateRange(event.startDate, event.endDate) : '';
+    const place = event ? [event.city, event.country].filter(Boolean).join(', ') : '';
+    const w = landingPage.whoWeAre;
+
     useEffect(() => {
-        if (!autoplay || slides.length < 2) return;
+        if (!autoplay || showVideo || slides.length < 2) return;
         const id = setInterval(() => setIndex(i => (i + 1) % slides.length), 5000);
         return () => clearInterval(id);
-    }, [autoplay, slides.length]);
+    }, [autoplay, showVideo, slides.length]);
+
+    // Poster under the video (and the only background on phones / reduced motion).
+    const poster = slides.length > 0 ? null : (h.imageUrl || (isPublicLoading ? '' : IMG.hero));
 
     return (
-        <section className="lp-hero" style={{ position: 'relative', minHeight: 620, display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-                {slides.length > 0 ? (
-                    slides.map((src, i) => (
-                        <img key={src + i} src={src} alt="" decoding="async"
-                            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: i === index ? 1 : 0, transition: 'opacity 1.4s ease-in-out' }} />
+        <section className="site-hero">
+            <div className="site-hero__media" aria-hidden="true">
+                {slides.length > 0
+                    ? slides.map((src, i) => (
+                        <img key={src + i} src={src} alt="" decoding="async" style={{ opacity: i === index ? 1 : 0 }} />
                     ))
-                ) : h.imageUrl ? (
-                    <img src={h.imageUrl} alt="" decoding="async" fetchPriority="high" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-                ) : isPublicLoading ? (
-                    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, #00091C 0%, #102A5C 52%, #2C74FF 100%)' }} />
-                ) : (
-                    <img src={IMG.hero} alt="" decoding="async" fetchPriority="high" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+                    : poster && <img src={poster} alt="" decoding="async" fetchPriority="high" />}
+                {showVideo && (
+                    <iframe
+                        ref={videoRef}
+                        className="site-hero__video"
+                        data-ready={videoReady}
+                        onLoad={() => setTimeout(() => setVideoReady(true), 900)}
+                        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&controls=0&disablekb=1&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${HERO_VIDEO_START}`}
+                        title="MGMUN highlights"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        tabIndex={-1}
+                    />
                 )}
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(0,9,28,0.78) 0%, rgba(0,9,28,0.5) 45%, rgba(0,9,28,0.18) 100%)' }} />
-                <img src="/assets/MYIMUN-LOGO-WHITE-.png" alt="" aria-hidden
-                    style={{ position: 'absolute', top: '34%', left: '52%', transform: 'translate(-50%,-50%)', width: 320, opacity: 0.1, pointerEvents: 'none' }} />
+                <div className="site-hero__shade" />
             </div>
 
-            <div style={{ position: 'relative', zIndex: 1, maxWidth: 1280, margin: '0 auto', width: '100%', padding: '120px 64px 60px' }} className="hero-pad">
-                <div className="lp-hero-copy" style={{ maxWidth: 640 }}>
-                    <h1 className="lp-hero-title" style={{ lineHeight: 1.25, margin: 0 }}>
-                        <span style={{ fontWeight: 800, fontSize: 'clamp(40px,6.25vw,60px)', color: C.blue }}>{h.headlineAccent}</span>
-                        <span style={{ fontWeight: 800, fontSize: 'clamp(40px,6.25vw,60px)', color: C.blue }}> . </span>
-                        <span style={{ fontWeight: 700, fontSize: 'clamp(40px,6.25vw,60px)', color: C.white }}>{h.headline}</span>
+            <div className="site-shell site-hero__inner">
+                <div>
+                    <span className="site-hero__pill site-enter" style={{ '--d': '100ms' } as React.CSSProperties}>
+                        <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" />
+                        {landingPage.ticker.text}
+                    </span>
+                    <h1 className="site-display site-hero__title site-enter" style={{ '--d': '220ms' } as React.CSSProperties}>
+                        <span className="site-accent">{h.headlineAccent}</span>{' '}
+                        {h.headline}
                     </h1>
+                    <p className="site-hero__copy site-enter" style={{ '--d': '380ms' } as React.CSSProperties}>{h.subheadline}</p>
+                    <div className="site-hero__actions site-enter" style={{ '--d': '520ms' } as React.CSSProperties}>
+                        <button type="button" className="site-btn site-btn--primary" onClick={triggerRegister}>
+                            {h.ctaPrimary} <ArrowRight size={18} />
+                        </button>
+                        <Link href="/login" className="site-btn site-btn--light">
+                            {h.ctaSecondary === 'Discover More' ? 'Log In' : h.ctaSecondary}
+                        </Link>
+                    </div>
+                    {!showVideo && slides.length > 1 && (
+                        <div className="site-hero__dots">
+                            {slides.map((_, i) => (
+                                <button key={i} type="button" aria-label={`Show slide ${i + 1}`} aria-current={i === index} onClick={() => setIndex(i)} />
+                            ))}
+                        </div>
+                    )}
+                </div>
 
-                    <p className="lp-hero-description" style={{ marginTop: 20, maxWidth: 480, fontWeight: 400, fontSize: 20, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)' }}>
-                        {h.subheadline}
-                    </p>
+                <div className="site-orbit">
+                    <span className="site-orbit__ring site-orbit__ring--outer" aria-hidden="true"><i /></span>
+                    <span className="site-orbit__ring site-orbit__ring--dashed" aria-hidden="true" />
+                    {/* The Moroccan star — the green interlaced pentagram of the flag — behind the emblem.
+                        Drawn as a wide green band with a thin dark line through it, so it reads as interlaced. */}
+                    <span className="site-orbit__mstar" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" fill="none" strokeLinejoin="miter" strokeMiterlimit="10">
+                            <polygon className="site-orbit__mstar-band" pathLength={1}
+                                points="50,2 78.21,88.83 4.35,35.17 95.65,35.17 21.79,88.83" />
+                            <polygon className="site-orbit__mstar-line" pathLength={1}
+                                points="50,2 78.21,88.83 4.35,35.17 95.65,35.17 21.79,88.83" />
+                        </svg>
+                    </span>
+                    <span className="site-orbit__ring site-orbit__ring--inner" aria-hidden="true"><i /></span>
+                    <span className="site-orbit__pulse" aria-hidden="true" />
+                    <div className="site-orbit__core">
+                        <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="MGMUN emblem" />
+                    </div>
 
-                    <div className="lp-hero-actions" style={{ marginTop: 32, display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                        <Link className="lp-hero-action" href="/login"><button className="lp-btn-outline">{h.ctaSecondary === 'Discover More' ? 'Log In' : h.ctaSecondary}</button></Link>
-                        <button className="lp-btn-primary" onClick={triggerRegister}>{h.ctaPrimary}</button>
+                    {/* Location + dates come from the published event (Admin → Events).
+                        Until one exists, the same slots show the Who We Are stats. */}
+                    <div className="site-orbit__card site-orbit__card--top">
+                        {place ? (
+                            <>
+                                <span className="site-icon-badge site-icon-badge--soft"><MapPin size={20} /></span>
+                                <div><small>Location</small><b>{place}</b></div>
+                            </>
+                        ) : (
+                            <>
+                                <span className="site-icon-badge site-icon-badge--soft"><Users size={20} /></span>
+                                <div><small>{w.stat2Label}</small><b><CountUp value={`${w.stat2Prefix}${w.stat2Value}`} /></b></div>
+                            </>
+                        )}
+                    </div>
+                    <div className="site-orbit__card site-orbit__card--bottom">
+                        {dateRange ? (
+                            <>
+                                <span className="site-icon-badge site-icon-badge--soft"><CalendarDays size={20} /></span>
+                                <div><small>Dates</small><b>{dateRange}</b></div>
+                            </>
+                        ) : (
+                            <>
+                                <span className="site-icon-badge site-icon-badge--soft"><CalendarDays size={20} /></span>
+                                <div><small>{w.stat1Label}</small><b>{w.stat1Prefix} {w.stat1Value}</b></div>
+                            </>
+                        )}
                     </div>
                 </div>
             </div>
+            <span className="site-hero__scroll" aria-hidden="true" />
         </section>
     );
 }
@@ -184,13 +371,20 @@ function Hero() {
 function Ticker() {
     const { landingPage } = useConference();
     const phrase = landingPage.ticker.text;
-    const content = `${phrase} / ${phrase} / ${phrase} / ${phrase} / `;
+    const items = Array.from({ length: 8 }, (_, i) => i);
+    const row = (
+        <span className="site-ticker__item">
+            {items.map(i => (
+                <React.Fragment key={i}>
+                    <span className="site-star" />
+                    {phrase}
+                </React.Fragment>
+            ))}
+        </span>
+    );
     return (
-        <div style={{ background: C.gradient, height: 44, overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
-            <div className="ticker-track">
-                <span style={{ color: C.white, fontWeight: 500, fontSize: 18, paddingRight: 40 }}>{content}</span>
-                <span style={{ color: C.white, fontWeight: 500, fontSize: 18, paddingRight: 40 }}>{content}</span>
-            </div>
+        <div className="site-ticker" aria-label={phrase}>
+            <div className="ticker-track" aria-hidden="true">{row}{row}</div>
         </div>
     );
 }
@@ -200,41 +394,52 @@ function WhoWeAre() {
     const { landingPage, isPublicLoading } = useConference();
     const w = landingPage.whoWeAre;
     return (
-        <section style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #EAF1FD 100%)', padding: '96px 64px' }} className="lp-section">
-            <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', gap: 64, alignItems: 'center' }} className="lp-2col">
-                <div style={{ flex: '0 0 42%' }} className="lp-2col-img">
-                    <AdminImage src={w.image} fallback={IMG.whoWeAre} loading={isPublicLoading} alt="MYIMUN delegates at conference table" className="img-corner-cut" style={{ aspectRatio: '4 / 3.4' }} />
-                </div>
-                <div style={{ flex: '0 0 58%' }}>
-                    <Tag>{w.tag}</Tag>
-                    <h2 className="lp-section-title" style={{ marginTop: 20, marginBottom: 24, fontWeight: 700, fontSize: 35, lineHeight: 1.35 }}>
-                        <span style={{ color: C.blue }}>{w.headingAccent}</span>{' '}
-                        <span style={{ color: C.heading }}>{w.heading}</span>
+        <section className="site-section">
+            <div className="site-glow" style={{ top: -120, right: -160 }} />
+            <div className="site-shell site-split">
+                <Reveal className="site-photo site-arch">
+                    <AdminImage src={w.image} fallback={IMG.whoWeAre} loading={isPublicLoading} alt="MGMUN delegates at conference table" style={{ aspectRatio: '4 / 4.6' }} />
+                    <div className="site-photo__badge site-photo__badge--emblem" aria-hidden="true">
+                        <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="" />
+                    </div>
+                </Reveal>
+                <Reveal delay={120}>
+                    <span className="site-eyebrow">{w.tag}</span>
+                    <h2 className="site-h2" style={{ marginTop: 14 }}>
+                        <span className="site-accent">{w.headingAccent}</span>{' '}{w.heading}
                     </h2>
 
-                    <div style={{ display: 'flex', gap: 64, marginBottom: 24, flexWrap: 'wrap' }}>
-                        <div>
-                            <div style={{ display: 'flex', alignItems: 'baseline' }}>
-                                {w.stat1Prefix && <span style={{ color: C.blue, fontWeight: 600, fontSize: 18, marginRight: 3 }}>{w.stat1Prefix}</span>}
-                                <span style={{ color: C.blue, fontWeight: 800, fontSize: 43 }}>{w.stat1Value}</span>
-                            </div>
-                            <span style={{ color: C.heading, fontWeight: 400, fontSize: 18 }}>{w.stat1Label}</span>
-                        </div>
-                        <div>
-                            <div style={{ display: 'flex', alignItems: 'baseline' }}>
-                                {w.stat2Prefix && <span style={{ color: C.blue, fontWeight: 600, fontSize: 18, marginRight: 3 }}>{w.stat2Prefix}</span>}
-                                <span style={{ color: C.blue, fontWeight: 800, fontSize: 43 }}>{w.stat2Value}</span>
-                            </div>
-                            <span style={{ color: C.heading, fontWeight: 400, fontSize: 18 }}>{w.stat2Label}</span>
-                        </div>
-                    </div>
+                    <StatsRow w={w} />
 
-                    <p className="lp-section-copy" style={{ maxWidth: 480, marginBottom: 32, fontWeight: 400, fontSize: 20, lineHeight: 1.7, color: C.body }}>{w.body}</p>
-
-                    <button className="lp-btn-primary" onClick={triggerRegister}>{w.cta}</button>
-                </div>
+                    <p className="site-lead" style={{ maxWidth: 520 }}>{w.body}</p>
+                    <button type="button" className="site-btn site-btn--primary" style={{ marginTop: 32 }} onClick={triggerRegister}>
+                        {w.cta} <ArrowRight size={18} />
+                    </button>
+                </Reveal>
             </div>
         </section>
+    );
+}
+
+function StatsRow({ w }: { w: ReturnType<typeof useConference>['landingPage']['whoWeAre'] }) {
+    const [ref, visible] = useInView<HTMLDivElement>();
+    return (
+        <div ref={ref} className="site-stats site-stagger" data-visible={visible}>
+            <div className="site-stat" style={stagger(1)}>
+                <span className="site-icon-badge site-icon-badge--soft"><CalendarDays size={22} /></span>
+                <div>
+                    <div className="site-stat__value">{w.stat1Prefix && <small>{w.stat1Prefix}</small>}<CountUp value={w.stat1Value} /></div>
+                    <span className="site-stat__label">{w.stat1Label}</span>
+                </div>
+            </div>
+            <div className="site-stat" style={stagger(2)}>
+                <span className="site-icon-badge site-icon-badge--soft"><Users size={22} /></span>
+                <div>
+                    <div className="site-stat__value">{w.stat2Prefix && <small>{w.stat2Prefix}</small>}<CountUp value={w.stat2Value} /></div>
+                    <span className="site-stat__label">{w.stat2Label}</span>
+                </div>
+            </div>
+        </div>
     );
 }
 
@@ -242,17 +447,154 @@ function WhoWeAre() {
 function Partners() {
     const { landingPage } = useConference();
     const p = landingPage.partners;
+    const [ref, visible] = useInView<HTMLDivElement>();
     return (
-        <section style={{ background: C.white, padding: '64px 64px 96px', textAlign: 'center' }} className="lp-section">
-            <p style={{ fontWeight: 500, fontSize: 23, color: C.heading, marginBottom: 48 }}>{p.heading}</p>
-            <div style={{ maxWidth: 1100, margin: '0 auto', display: 'flex', justifyContent: 'space-evenly', alignItems: 'center', flexWrap: 'wrap', gap: 40 }}>
-                {p.logos.map((logo, i) => (
-                    logo.image
-                        ? <img key={i} src={logo.image} alt={logo.name} loading="lazy" decoding="async" style={{ height: 64, objectFit: 'contain', filter: 'grayscale(1) brightness(0.4)' }} />
-                        : <span key={i} style={{ fontWeight: 700, fontSize: 20, letterSpacing: '0.05em', color: C.heading, opacity: 0.7 }}>{logo.name}</span>
-                ))}
+        <section className="site-partners">
+            <div className="site-shell">
+                <p className="site-partners__label"><span className="site-eyebrow">{p.heading}</span></p>
+                <div ref={ref} className="site-partners__row site-stagger" data-visible={visible}>
+                    {p.logos.map((logo, i) => (
+                        <div key={i} className="site-partners__item" style={stagger(i)}>
+                            {logo.image
+                                ? <img src={logo.image} alt={logo.name} loading="lazy" decoding="async" />
+                                : <span>{logo.name}</span>}
+                        </div>
+                    ))}
+                </div>
             </div>
         </section>
+    );
+}
+
+/* ════ REPRESENTED COUNTRIES (two flag rows drifting in opposite directions) ════ */
+const EXCLUDED_COUNTRY_CODES = new Set(['IL', 'DZ']);
+const HOST_COUNTRY_CODE = 'MA';
+/* Headline figure shown under the flags (counts up when the card scrolls into view). */
+const REPRESENTED_COUNTRIES_COUNT = '100+';
+const FLAG_POOL = COUNTRIES.filter(c => !EXCLUDED_COUNTRY_CODES.has(c.code) && c.code !== HOST_COUNTRY_CODE);
+const HOST_COUNTRY = COUNTRIES.find(c => c.code === HOST_COUNTRY_CODE) ?? { name: 'Morocco', code: HOST_COUNTRY_CODE };
+
+/** Two random rows of flags, each with Morocco placed in it. Server render uses the list order;
+    the shuffle happens after mount so hydration stays consistent. */
+function useFlagRows(perRow: number): [Country[], Country[]] {
+    const build = (pool: Country[]): [Country[], Country[]] => {
+        const a = pool.slice(0, perRow - 1);
+        const b = pool.slice(perRow - 1, perRow * 2 - 2);
+        a.splice(Math.floor(a.length / 3), 0, HOST_COUNTRY);
+        b.splice(Math.floor((b.length * 2) / 3), 0, HOST_COUNTRY);
+        return [a, b];
+    };
+    const [rows, setRows] = useState<[Country[], Country[]]>(() => build(FLAG_POOL));
+    useEffect(() => {
+        const shuffled = [...FLAG_POOL];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        const frame = requestAnimationFrame(() => setRows(build(shuffled)));
+        return () => cancelAnimationFrame(frame);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+    return rows;
+}
+
+function FlagRow({ countries, reverse }: { countries: Country[]; reverse?: boolean }) {
+    // Rendered twice back-to-back so the marquee loops seamlessly.
+    const flags = (copy: number) => countries.map((c, i) => (
+        <span key={`${copy}-${c.code}-${i}`}
+            className={`site-flag${c.code === HOST_COUNTRY_CODE ? ' site-flag--host' : ''}`}
+            title={c.name}
+            aria-hidden={copy === 1 ? true : undefined}>
+            <img src={`https://flagcdn.com/${c.code.toLowerCase()}.svg`} alt={copy === 0 ? c.name : ''} loading="lazy" decoding="async" />
+        </span>
+    ));
+    return (
+        <div className="site-flags__row">
+            <div className={`site-flags__track${reverse ? ' site-flags__track--reverse' : ''}`}>
+                {flags(0)}{flags(1)}
+            </div>
+        </div>
+    );
+}
+
+function RepresentedCountries() {
+    const [rowA, rowB] = useFlagRows(16);
+    return (
+        <section className="site-section site-countries">
+            <div className="site-shell">
+                <Reveal className="site-countries__card site-dark">
+                    <div className="site-countries__head">
+                        <img className="site-countries__logo" src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="MGMUN" />
+                        <h2 className="site-h3">Represented Countries</h2>
+                    </div>
+
+                    <div className="site-flags">
+                        <FlagRow countries={rowA} />
+                        <FlagRow countries={rowB} reverse />
+                    </div>
+
+                    <div className="site-countries__count">
+                        <b><CountUp value={REPRESENTED_COUNTRIES_COUNT} /></b>
+                        <span>countries</span>
+                    </div>
+                </Reveal>
+            </div>
+        </section>
+    );
+}
+
+/* ════ COUNTDOWN (site style) ════ */
+function parseTarget(target: string): number {
+    const hasTimezone = /Z$|[+-]\d{2}:\d{2}$/.test(target);
+    const hasTime = /T\d{2}:\d{2}/.test(target);
+    const withTime = hasTime ? target : `${target}T00:00`;
+    const withSeconds = /T\d{2}:\d{2}$/.test(withTime) ? `${withTime}:00` : withTime;
+    return new Date(hasTimezone ? withSeconds : `${withSeconds}+01:00`).getTime(); // Morocco time
+}
+
+function SiteCountdown({ target }: { target: string }) {
+    const [ms, setMs] = useState<number | null>(null);
+    useEffect(() => {
+        const tick = () => setMs(Math.max(0, parseTarget(target) - Date.now()));
+        tick();
+        const id = setInterval(tick, 1000);
+        return () => clearInterval(id);
+    }, [target]);
+    if (ms === null) return null;
+    if (ms <= 0) {
+        return <div className="site-countdown"><span className="site-countdown__live"><i />We&apos;re live — the conference has started!</span></div>;
+    }
+    const days = Math.floor(ms / 86400000);
+    const units = [
+        { value: days, label: days === 1 ? 'Day' : 'Days' },
+        { value: Math.floor((ms % 86400000) / 3600000), label: 'Hrs' },
+        { value: Math.floor((ms % 3600000) / 60000), label: 'Min' },
+        { value: Math.floor((ms % 60000) / 1000), label: 'Sec' },
+    ];
+    return (
+        <div className="site-countdown">
+            <p className="site-countdown__label">Conference begins in</p>
+            <div className="site-countdown__grid" role="timer">
+                {units.map(u => (
+                    <div key={u.label} className="site-countdown__cell">
+                        {/* keyed by value so the drop-in animation replays on every change */}
+                        <b key={u.value} data-tick>{String(u.value).padStart(2, '0')}</b>
+                        <span>{u.label}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function Bullets({ items }: { items: string[] }) {
+    const [ref, visible] = useInView<HTMLUListElement>();
+    return (
+        <ul ref={ref} className="site-bullets site-stagger" data-visible={visible}>
+            {items.map((item, i) => (
+                <li key={i} style={stagger(i)}><CheckCircle2 size={19} />{item}</li>
+            ))}
+        </ul>
     );
 }
 
@@ -260,44 +602,126 @@ function Partners() {
 function EventAnnouncement() {
     const { landingPage, events, isPublicLoading } = useConference();
     const a = landingPage.announcement;
-    // Countdown is tied to the actual conference start date (Admin → Events), not a
-    // separately-set value, so it's always in sync with the real schedule.
+    // Countdown is tied to the actual conference start date (Admin → Events).
     const upcomingEvent = events.find(e => e.published) ?? events[0];
-    // bullets render left-to-right in a 2-col grid; keep source order
     return (
-        <section style={{ background: C.dark, padding: '96px 64px' }} className="lp-section lp-announcement">
-            <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', gap: 48, alignItems: 'flex-start' }} className="lp-2col">
-                <div style={{ flex: '0 0 55%' }}>
-                    <Tag>{a.tag}</Tag>
-                    <h2 className="lp-announcement-title" style={{ marginTop: 24, marginBottom: 32, fontWeight: 700, fontSize: 48, lineHeight: 1.25, color: C.white }}>{a.heading}</h2>
+        <section className="site-section site-section--dark site-dark site-zellige" style={{ paddingBottom: 160 }}>
+            <div className="site-shell site-announce">
+                <Reveal>
+                    <span className="site-eyebrow">{a.tag}</span>
+                    <h2 className="site-h2" style={{ marginTop: 14 }}>{a.heading}</h2>
 
-                    {upcomingEvent?.startDate && (
-                        <div style={{ marginBottom: 32 }}>
-                            <Countdown target={upcomingEvent.startDate} variant="dark" />
-                        </div>
-                    )}
+                    {upcomingEvent?.startDate && <SiteCountdown target={upcomingEvent.startDate} />}
 
-                    <h3 className="lp-announcement-subtitle" style={{ fontWeight: 700, fontSize: 28, color: C.onDarkMuted, marginBottom: 16 }}>{a.subheading}</h3>
-
-                    {a.paragraphs.map((para, i) => (
-                        <p key={i} className="lp-announcement-copy" style={{ fontWeight: 400, fontSize: 19, lineHeight: 1.7, color: C.onDarkBody, marginBottom: 16 }}>{renderBold(para)}</p>
-                    ))}
-
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 64, rowGap: 16, marginTop: 32, marginBottom: 32 }} className="lp-bullets">
-                        {a.bullets.map((item, i) => (
-                            <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                                <ChevronRight size={18} strokeWidth={3} style={{ color: C.cyan, flexShrink: 0, marginTop: 1 }} />
-                                <span style={{ fontWeight: 600, fontSize: 20, color: C.white }}>{item}</span>
-                            </div>
-                        ))}
+                    <h3 className="site-announce__sub">{a.subheading}</h3>
+                    <div className="site-announce__copy">
+                        {a.paragraphs.map((para, i) => <p key={i}>{renderBold(para)}</p>)}
                     </div>
 
-                    <button className="lp-btn-primary" onClick={triggerRegister}>{a.cta}</button>
+                    <Bullets items={a.bullets} />
+
+                    <button type="button" className="site-btn site-btn--primary" onClick={triggerRegister}>
+                        {a.cta} <ArrowRight size={18} />
+                    </button>
+                </Reveal>
+
+                <Reveal className="site-photo site-arch site-announce__media" delay={150}>
+                    <AdminImage src={a.image} fallback={IMG.announcement} loading={isPublicLoading} alt="MGMUN conference room" />
+                </Reveal>
+            </div>
+            <Wave />
+        </section>
+    );
+}
+
+/* ════ THE STORY OF THE UNITED NATIONS ════ */
+/* UN General Assembly photo (public/assets/un-story.webp). If the file is missing, a branded placeholder shows instead. */
+const UN_STORY_IMAGE = '/assets/un-story.webp';
+
+const UN_MILESTONES = [
+    { year: '1942', title: 'A name is born', body: 'On 1 January, 26 nations sign the “Declaration by United Nations”, a name coined by U.S. President Franklin D. Roosevelt.' },
+    { year: '1945', title: 'The Charter is signed', body: 'On 26 June in San Francisco, 50 countries sign the UN Charter. The UN officially comes into existence on 24 October — celebrated every year as UN Day.' },
+    { year: '1946', title: 'The first General Assembly', body: 'On 10 January, delegates of 51 nations meet in London for the very first session of the General Assembly.' },
+    { year: '1956', title: 'Morocco joins', body: 'On 12 November, the same year it regained its independence, Morocco becomes a Member State of the United Nations.' },
+    { year: 'Today', title: 'One world, one table', body: '193 Member States work together on peace and security, human rights, development and climate — from UN Headquarters in New York.' },
+];
+
+const UN_FACTS = [
+    { value: '1945', label: 'Founded' },
+    { value: '51', label: 'Founding members' },
+    { value: '193', label: 'Member States' },
+    { value: '6', label: 'Principal organs' },
+];
+
+/** Shows the UN story photo if one has been added; otherwise a branded placeholder. */
+function UnStoryImage() {
+    const ref = useRef<HTMLImageElement>(null);
+    const [failed, setFailed] = useState(false);
+    useEffect(() => {
+        // Catches a missing file even if the error fired before React hydrated.
+        const img = ref.current;
+        if (img && img.complete && img.naturalWidth === 0) {
+            const frame = requestAnimationFrame(() => setFailed(true));
+            return () => cancelAnimationFrame(frame);
+        }
+    }, []);
+    if (failed) {
+        return (
+            <div className="site-placeholder site-un__placeholder" aria-hidden="true">
+                <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" />
+            </div>
+        );
+    }
+    return <img ref={ref} src={UN_STORY_IMAGE} alt="The United Nations General Assembly" onError={() => setFailed(true)} />;
+}
+
+function UnStory() {
+    const [listRef, listVisible] = useInView<HTMLOListElement>();
+    const [factsRef, factsVisible] = useInView<HTMLDivElement>();
+    return (
+        <section className="site-section site-un">
+            <div className="site-glow" style={{ top: 40, left: -240 }} />
+            <div className="site-shell">
+                <div className="site-split site-un__intro">
+                    <Reveal className="site-photo site-arch site-un__media">
+                        <UnStoryImage />
+                        <div className="site-un__badge">
+                            <img src="/assets/un-emblem.png" alt="United Nations emblem" />
+                        </div>
+                    </Reveal>
+                    <Reveal delay={120}>
+                        <span className="site-eyebrow">The Story of the United Nations</span>
+                        <h2 className="site-h2" style={{ marginTop: 14 }}>
+                            Born from war, built for <span className="site-accent">peace</span>
+                        </h2>
+                        <p className="site-lead" style={{ marginTop: 20 }}>
+                            In 1945, after the Second World War, the nations of the world came together with one promise
+                            written into the opening line of the UN Charter: “to save succeeding generations from the scourge of war.”
+                        </p>
+                        <p className="site-lead" style={{ marginTop: 14 }}>
+                            Eight decades later, the United Nations is where countries negotiate, compromise and act together.
+                            At MGMUN, you step into those same seats — and learn how diplomacy really works.
+                        </p>
+                        <div ref={factsRef} className="site-un__facts site-stagger" data-visible={factsVisible}>
+                            {UN_FACTS.map((f, i) => (
+                                <div key={f.label} className="site-un__fact" style={stagger(i)}>
+                                    <b>{f.value === '1945' ? f.value : <CountUp value={f.value} />}</b>
+                                    <span>{f.label}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </Reveal>
                 </div>
 
-                <div style={{ flex: '0 0 45%' }} className="lp-2col-img">
-                    <AdminImage src={a.image} fallback={IMG.announcement} loading={isPublicLoading} alt="MYIMUN conference room" style={{ width: '100%', objectFit: 'cover', borderRadius: '0 0 32px 0', aspectRatio: '4 / 5' }} />
-                </div>
+                <ol ref={listRef} className="site-un__timeline site-stagger" data-visible={listVisible}>
+                    {UN_MILESTONES.map((m, i) => (
+                        <li key={m.year} className={`site-un__step${m.year === '1956' ? ' site-un__step--morocco' : ''}`} style={stagger(i)}>
+                            <span className="site-un__year">{m.year}</span>
+                            <h3>{m.title}</h3>
+                            <p>{m.body}</p>
+                        </li>
+                    ))}
+                </ol>
             </div>
         </section>
     );
@@ -308,144 +732,219 @@ function GetStarted() {
     const { landingPage, isPublicLoading, conferenceSettings } = useConference();
     const g = landingPage.getStarted;
     const whatsappPhone = conferenceSettings.whatsappSupportPhone;
-    const waLink = whatsappHref(whatsappPhone, 'Hello MYIMUN Secretariat, I would like more information about registration.');
+    const waLink = whatsappHref(whatsappPhone, 'Hello MGMUN Secretariat, I would like more information about registration.');
     return (
-        <section style={{ background: C.white, padding: '96px 64px' }} className="lp-section">
-            <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', gap: 64, alignItems: 'center' }} className="lp-2col">
-                <div style={{ flex: '0 0 42%' }} className="lp-2col-img">
-                    <AdminImage src={g.image} fallback={IMG.getStarted} loading={isPublicLoading} alt="MYIMUN delegates with country flags" className="img-corner-cut" style={{ aspectRatio: '4 / 3' }} />
-                </div>
-                <div style={{ flex: '0 0 58%' }}>
-                    <Tag>{g.tag}</Tag>
-                    <h2 className="lp-section-title" style={{ marginTop: 20, marginBottom: 28, fontWeight: 700, fontSize: 35, lineHeight: 1.4, color: C.heading }}>{g.heading}</h2>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-                        <button className="lp-btn-primary" onClick={triggerRegister}>{g.cta}</button>
-                        {conferenceSettings.whatsappSupportEnabled && phoneDigits(whatsappPhone) && (
-                            <a href={waLink} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, textDecoration: 'none' }}>
-                                <span style={{ fontWeight: 600, fontSize: 19, color: C.blue }}>{g.contactLabel}</span>
-                                <span style={{ fontWeight: 600, fontSize: 19, color: C.heading }}>{whatsappPhone}</span>
-                            </a>
-                        )}
+        <section className="site-section site-section--tint" style={{ paddingTop: 72 }}>
+            <Reveal className="site-shell">
+                <div className="site-cta">
+                    <div className="site-cta__media">
+                        <AdminImage src={g.image} fallback={IMG.getStarted} loading={isPublicLoading} alt="MGMUN delegates with country flags" />
+                    </div>
+                    <div className="site-cta__body">
+                        <img className="site-cta__emblem" src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" aria-hidden="true" />
+                        <span className="site-eyebrow">{g.tag}</span>
+                        <h2 className="site-h2">{g.heading}</h2>
+                        <div className="site-cta__actions">
+                            <button type="button" className="site-btn site-btn--primary" onClick={triggerRegister}>
+                                {g.cta} <ArrowRight size={18} />
+                            </button>
+                            {conferenceSettings.whatsappSupportEnabled && phoneDigits(whatsappPhone) && (
+                                <a className="site-cta__contact" href={waLink} target="_blank" rel="noopener noreferrer">
+                                    <span>{g.contactLabel}</span>
+                                    <span>{whatsappPhone}</span>
+                                </a>
+                            )}
+                        </div>
                     </div>
                 </div>
-            </div>
+            </Reveal>
         </section>
     );
 }
 
-/* ════ GALLERY (3D coverflow carousel) ════ */
+/* ════ GALLERY (bento grid + full-screen viewer) ════ */
+const GALLERY_TITLE = 'Where It All Began';
+/** One large feature photo + a 2×2 block; a bottom row of four once there are 9+ photos.
+    When there are more photos than tiles, one tile at a time cross-fades to an unseen photo. */
 function GallerySection() {
-    const { landingPage, isPublicLoading } = useConference();
+    const { landingPage, events, isPublicLoading } = useConference();
     const g = landingPage.gallery;
+    const w = landingPage.whoWeAre;
     const images = (g.images && g.images.length > 0) ? g.images : (isPublicLoading ? [] : DEFAULT_GALLERY);
     const N = images.length;
-    const [active, setActive] = useState(0);
+    const slots = N >= 9 ? 9 : Math.min(N, 5);
+    const [swapped, setSwapped] = useState<Record<number, number>>({});
+    const [viewer, setViewer] = useState<number | null>(null);
     const [paused, setPaused] = useState(false);
-    const autoplay = useAutoplayEnabled();
-    const currentActive = N > 0 ? active % N : 0;
+    const tick = useRef(0);
+    const [ref, visible] = useInView<HTMLDivElement>();
 
+    const imageFor = (slot: number) => (swapped[slot] ?? slot) % Math.max(N, 1);
+
+    // Rotate photos through the tiles (only when there are spare photos, and not for reduced motion).
     useEffect(() => {
-        if (!autoplay || paused || N < 2) return;
-        const id = setInterval(() => setActive(a => (a + 1) % N), 4500);
+        if (!visible || paused || viewer !== null || N <= slots) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const id = setInterval(() => {
+            setSwapped(current => {
+                const slot = tick.current++ % slots;
+                const onScreen = new Set(Array.from({ length: slots }, (_, s) => (current[s] ?? s) % N));
+                let next = ((current[slot] ?? slot) + 1) % N;
+                for (let tries = 0; tries < N && onScreen.has(next); tries++) next = (next + 1) % N;
+                return { ...current, [slot]: next };
+            });
+        }, 3200);
         return () => clearInterval(id);
-    }, [autoplay, paused, N]);
+    }, [visible, paused, viewer, N, slots]);
 
-    const go = (dir: number) => setActive(a => (a + dir + N) % N);
+    const event = events.find(e => e.published) ?? events[0];
+    const pill = event ? [[event.city, event.country].filter(Boolean).join(', '), event.edition].filter(Boolean).join(' · ') : '';
 
-    const slideStyle = (i: number): React.CSSProperties => {
-        let off = i - currentActive;
-        if (off > N / 2) off -= N;
-        if (off < -N / 2) off += N;
-        const abs = Math.abs(off);
-        if (abs > 2) {
-            return { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0, zIndex: 0, pointerEvents: 'none' };
-        }
-        const translateX = off * 250;
-        const scale = abs === 0 ? 1 : abs === 1 ? 0.82 : 0.66;
-        const rotateY = off === 0 ? 0 : (off > 0 ? -26 : 26);
-        return {
-            transform: `translate(-50%, -50%) translateX(${translateX}px) scale(${scale}) rotateY(${rotateY}deg)`,
-            opacity: abs === 0 ? 1 : abs === 1 ? 0.95 : 0.6,
-            zIndex: 30 - abs * 10,
-            filter: abs === 0 ? 'none' : 'brightness(0.82)',
-            cursor: abs === 0 ? 'default' : 'pointer',
-        };
+    const tile = (slot: number, variant: 'feature' | 'small' | 'bottom') => {
+        const index = imageFor(slot);
+        return (
+            <button key={slot} type="button"
+                className={`site-bento__tile site-bento__tile--${variant}`}
+                style={stagger(slot)}
+                onClick={() => setViewer(index)}
+                aria-label={`Open photo ${index + 1} of ${N}`}>
+                {/* keyed by image so a swapped photo fades in */}
+                <img key={index} src={images[index]} alt="" loading="lazy" decoding="async" />
+                {variant === 'feature' && (
+                    <span className="site-bento__overlay">
+                        <span className="site-bento__pill">
+                            <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" />
+                            {pill || 'MGMUN'}
+                        </span>
+                        <span className="site-bento__title">
+                            <span className="site-accent">{w.headingAccent}</span> {w.heading}
+                        </span>
+                    </span>
+                )}
+            </button>
+        );
     };
 
     return (
-        <section style={{ background: C.white, padding: '88px 64px 96px', overflow: 'hidden' }} className="lp-section">
-            {(g.eyebrow || g.title) && (
-                <div style={{ textAlign: 'center', marginBottom: 44 }}>
-                    {g.eyebrow && <Tag>{g.eyebrow}</Tag>}
-                    {g.title && <h2 style={{ marginTop: 18, fontWeight: 700, fontSize: 35, color: C.heading }}>{g.title}</h2>}
-                </div>
-            )}
+        <section className="site-section site-section--dark site-dark site-zellige site-gallery" style={{ paddingBottom: 150 }}>
+                <Reveal className="site-shell site-head site-head--center">
+                    {g.eyebrow && <span className="site-eyebrow">{g.eyebrow}</span>}
+                    <h2 className="site-h2">{accentLastWord(GALLERY_TITLE)}</h2>
+                    <span className="site-ornament" aria-hidden="true"><i /></span>
+                </Reveal>
 
-            {/* Coverflow stage */}
-            <div
-                onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-                style={{ position: 'relative', height: 470, maxWidth: 1100, margin: '0 auto', perspective: '1600px' }}
-            >
-                {images.length === 0 ? (
-                    <ImagePlaceholder style={{ height: 440, maxWidth: 340, margin: '15px auto 0', borderRadius: 18, boxShadow: '0 24px 60px rgba(11,18,32,0.18)' }} />
-                ) : images.map((src, i) => (
-                    <div key={i} onClick={() => setActive(i)}
-                        style={{
-                            position: 'absolute', left: '50%', top: '50%',
-                            width: 340, height: 440, borderRadius: 18, overflow: 'hidden',
-                            boxShadow: '0 24px 60px rgba(11,18,32,0.28)',
-                            transition: 'transform 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.6s ease, filter 0.6s ease',
-                            transformStyle: 'preserve-3d', willChange: 'transform',
-                            ...slideStyle(i),
-                        }}>
-                        <img src={src} alt={`Gallery ${i + 1}`} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <div className="site-shell">
+                {N === 0 ? (
+                    <div className="site-bento__empty"><Placeholder style={{ height: 420, borderRadius: 24 }} /></div>
+                ) : (
+                    <div ref={ref} className="site-bento site-stagger" data-visible={visible}
+                        onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+                        <div className="site-bento__top">
+                            {tile(0, 'feature')}
+                            {Array.from({ length: Math.max(0, Math.min(slots, 5) - 1) }, (_, i) => tile(i + 1, 'small'))}
+                        </div>
+                        {slots === 9 && (
+                            <div className="site-bento__bottom">
+                                {[5, 6, 7, 8].map(s => tile(s, 'bottom'))}
+                            </div>
+                        )}
                     </div>
-                ))}
+                )}
             </div>
 
-            {/* Nav arrows */}
-            {images.length > 0 && <div style={{ display: 'flex', justifyContent: 'center', gap: 14, marginTop: 36 }}>
-                {[{ Icon: ArrowLeft, dir: -1, label: 'Previous' }, { Icon: ArrowRight, dir: 1, label: 'Next' }].map(({ Icon, dir, label }) => (
-                    <button key={label} onClick={() => go(dir)} aria-label={label}
-                        style={{ width: 48, height: 48, borderRadius: '50%', border: `1.5px solid ${C.border}`, background: C.white, color: C.heading, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.18s ease' }}
-                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = C.blue; (e.currentTarget as HTMLElement).style.color = C.blue; }}
-                        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = C.border; (e.currentTarget as HTMLElement).style.color = C.heading; }}>
-                        <Icon size={18} />
-                    </button>
-                ))}
-            </div>}
+            {viewer !== null && N > 0 && (
+                <GalleryViewer images={images} index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />
+            )}
+            <Wave tint />
         </section>
+    );
+}
+
+/** Full-screen photo viewer: arrows, keyboard (← → Esc) and swipe. */
+function GalleryViewer({ images, index, onIndex, onClose }: {
+    images: string[]; index: number; onIndex: (i: number) => void; onClose: () => void;
+}) {
+    const N = images.length;
+    const go = (dir: number) => onIndex((index + dir + N) % N);
+    const touchX = useRef<number | null>(null);
+
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+            if (e.key === 'ArrowRight') onIndex((index + 1) % N);
+            if (e.key === 'ArrowLeft') onIndex((index - 1 + N) % N);
+        };
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('keydown', onKey);
+        return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = previous; };
+    }, [index, N, onClose, onIndex]);
+
+    return (
+        <div className="site-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={onClose}
+            onTouchStart={e => { touchX.current = e.touches[0].clientX; }}
+            onTouchEnd={e => {
+                const start = touchX.current; touchX.current = null;
+                if (start === null) return;
+                const dx = e.changedTouches[0].clientX - start;
+                if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+            }}>
+            <img key={index} className="site-viewer__img" src={images[index]} alt={`Photo ${index + 1} of ${N}`} onClick={e => e.stopPropagation()} />
+            <button type="button" className="site-viewer__close" onClick={onClose} aria-label="Close"><Plus size={22} style={{ transform: 'rotate(45deg)' }} /></button>
+            {N > 1 && (
+                <>
+                    <button type="button" className="site-viewer__nav site-viewer__nav--prev" onClick={e => { e.stopPropagation(); go(-1); }} aria-label="Previous photo"><ArrowLeft size={20} /></button>
+                    <button type="button" className="site-viewer__nav site-viewer__nav--next" onClick={e => { e.stopPropagation(); go(1); }} aria-label="Next photo"><ArrowRight size={20} /></button>
+                </>
+            )}
+            <span className="site-viewer__count">{String(index + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}</span>
+        </div>
     );
 }
 
 /* ════ FAQ ════ */
-function FAQItem({ question, answer }: { question: string; answer: string }) {
+function FAQItem({ question, answer, style }: { question: string; answer: string; style?: React.CSSProperties }) {
     const [open, setOpen] = useState(false);
     return (
-        <div style={{ borderBottom: `1px solid ${C.border}`, padding: '22px 0', cursor: 'pointer' }} onClick={() => setOpen(o => !o)}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-                <span style={{ fontWeight: 500, fontSize: 21, color: C.heading }}>{question}</span>
-                <Plus size={20} strokeWidth={1.5} color={C.heading} style={{ flexShrink: 0, transform: open ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s ease' }} />
+        <div className="site-faq__item" data-open={open} style={style}>
+            <button type="button" className="site-faq__q" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+                {question}
+                <span className="site-faq__icon"><Plus size={18} /></span>
+            </button>
+            {/* Always rendered so the height can animate; hidden from assistive tech while closed. */}
+            <div className="site-faq__panel" aria-hidden={!open} inert={!open}>
+                <div><p className="site-faq__a">{answer}</p></div>
             </div>
-            {open && <p style={{ marginTop: 12, fontWeight: 400, fontSize: 19, color: C.body, lineHeight: 1.6 }}>{answer}</p>}
         </div>
     );
 }
+
+function FAQColumn({ items, offset }: { items: { question: string; answer: string }[]; offset: number }) {
+    const [ref, visible] = useInView<HTMLDivElement>();
+    return (
+        <div ref={ref} className="site-faq__col site-stagger" data-visible={visible}>
+            {items.map((it, i) => <FAQItem key={i} question={it.question} answer={it.answer} style={stagger(i + offset)} />)}
+        </div>
+    );
+}
+
 function FAQ() {
     const { landingPage } = useConference();
     const f = landingPage.faq;
-    const items = f.items;
-    const mid = Math.ceil(items.length / 2);
-    const left = items.slice(0, mid);
-    const right = items.slice(mid);
+    const mid = Math.ceil(f.items.length / 2);
+    const columns = [f.items.slice(0, mid), f.items.slice(mid)];
     return (
-        <section style={{ background: C.white, padding: '96px 64px' }} className="lp-section">
-            <div style={{ textAlign: 'center', marginBottom: 48 }}>
-                <Tag>{f.tag}</Tag>
-            </div>
-            <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 64 }} className="lp-faq-grid">
-                <div>{left.map((it, i) => <FAQItem key={i} question={it.question} answer={it.answer} />)}</div>
-                <div>{right.map((it, i) => <FAQItem key={i} question={it.question} answer={it.answer} />)}</div>
+        <section className="site-section site-section--tint site-zellige site-zellige--light">
+            <div className="site-glow" style={{ bottom: -200, left: -220 }} />
+            <div className="site-shell">
+                <Reveal className="site-head site-head--center">
+                    <span className="site-eyebrow">FAQ</span>
+                    <h2 className="site-h2">{accentLastWord(titleCase(f.tag))}</h2>
+                    <span className="site-ornament" aria-hidden="true"><i /></span>
+                </Reveal>
+                <div className="site-faq">
+                    {columns.map((items, c) => <FAQColumn key={c} items={items} offset={c} />)}
+                </div>
             </div>
         </section>
     );
@@ -461,9 +960,8 @@ function ScrollToTop() {
     }, []);
     if (!visible) return null;
     return (
-        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top"
-            style={{ position: 'fixed', bottom: 24, right: 28, width: 48, height: 48, borderRadius: '50%', background: C.white, border: 'none', boxShadow: '0 2px 12px rgba(0,0,0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 90 }}>
-            <ChevronUp size={20} color={C.blue} />
+        <button type="button" className="site-top-btn" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top">
+            <ChevronUp size={20} />
         </button>
     );
 }

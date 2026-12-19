@@ -9,10 +9,10 @@ import { formatMoney } from '@/lib/currency';
 import { formatRefundDate } from '@/lib/refundDates';
 
 const C = {
-    surface: '#FFFFFF', border: '#E4E8EF', bg: '#F4F5F7',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    surface: '#FFFFFF', border: '#E3E8F2', bg: '#F3F6FB',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const MIN_REASON = 10;
@@ -20,7 +20,7 @@ const MAX_REASON = 2000;
 
 function IconBox({ color, children }: { color: string; children: React.ReactNode }) {
     return (
-        <div style={{ width: 44, height: 44, borderRadius: 12, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow, color }}>
+        <div style={{ width: 44, height: 44, borderRadius: 16, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow, color }}>
             {children}
         </div>
     );

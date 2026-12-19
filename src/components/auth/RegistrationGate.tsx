@@ -7,9 +7,9 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Lock, ArrowRight, ClipboardList, CreditCard } from 'lucide-react';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#9CA3AF',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B',
     shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
 };
 
@@ -97,7 +97,7 @@ export const RegistrationGate: React.FC<{ children: React.ReactNode }> = ({ chil
                 <div style={{ width: 64, height: 64, borderRadius: 18, background: `${cfg.color}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
                     <cfg.Icon size={30} style={{ color: cfg.color }} />
                 </div>
-                <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 21, fontWeight: 700, color: C.text, marginBottom: 10 }}>{cfg.title}</h2>
+                <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 21, fontWeight: 700, color: C.text, marginBottom: 10 }}>{cfg.title}</h2>
                 <p style={{ fontSize: 14, color: C.textSec, lineHeight: 1.6, marginBottom: 26 }}>{cfg.desc}</p>
                 <button onClick={() => router.push(cfg.to)} style={{
                     display: 'inline-flex', alignItems: 'center', gap: 8,

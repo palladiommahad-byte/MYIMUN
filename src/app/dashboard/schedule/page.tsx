@@ -6,25 +6,25 @@ import { Clock, MapPin, List, LayoutList, Calendar } from 'lucide-react';
 import { useConference, ScheduleEvent } from '@/context/ConferenceContext';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const TYPE_COLOR: Record<string, { bg: string; color: string; border: string }> = {
     Logistics: { bg: `${C.accent}12`,    color: C.accent,   border: `${C.accent}30`   },
-    Keynote:   { bg: '#7C5FFF14',        color: '#7C5FFF',  border: '#7C5FFF30'        },
+    Keynote:   { bg: '#B8923F14',        color: '#B8923F',  border: '#B8923F30'        },
     Break:     { bg: `${C.textMuted}12`, color: C.textSec,  border: `${C.textMuted}30` },
     Session:   { bg: `${C.green}12`,     color: C.green,    border: `${C.green}30`     },
-    Special:   { bg: '#7C5FFF14',        color: '#7C5FFF',  border: '#7C5FFF30'        },
+    Special:   { bg: '#B8923F14',        color: '#B8923F',  border: '#B8923F30'        },
     Social:    { bg: '#EC489912',        color: '#EC4899',  border: '#EC489930'        },
     Excursion: { bg: `${C.amber}14`,     color: C.amber,    border: `${C.amber}30`     },
     'Free Time':         { bg: '#14B8A612',        color: '#0F766E',  border: '#14B8A630'        },
     Lunch:               { bg: `${C.amber}14`,     color: C.amber,    border: `${C.amber}30`     },
     Dinner:              { bg: '#EF444412',        color: '#EF4444',  border: '#EF444430'        },
     'Committee Session': { bg: `${C.green}12`,     color: C.green,    border: `${C.green}30`     },
-    'Opening Ceremony':  { bg: '#7C5FFF14',        color: '#7C5FFF',  border: '#7C5FFF30'        },
+    'Opening Ceremony':  { bg: '#B8923F14',        color: '#B8923F',  border: '#B8923F30'        },
     'General Assembly':  { bg: `${C.accent}12`,    color: C.accent,   border: `${C.accent}30`   },
     'Check-in':          { bg: '#2563EB12',        color: '#2563EB',  border: '#2563EB30'        },
     'Check-out':         { bg: '#DB277712',        color: '#DB2777',  border: '#DB277730'        },
@@ -65,7 +65,7 @@ export default function DashboardSchedulePage() {
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                         Conference Schedule
                     </h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Keep track of your sessions and events.</p>
@@ -90,7 +90,7 @@ export default function DashboardSchedulePage() {
 
             {/* Empty state */}
             {days.length === 0 && (
-                <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: '56px 24px', textAlign: 'center', boxShadow: C.shadow }}>
+                <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: '56px 24px', textAlign: 'center', boxShadow: C.shadow }}>
                     <Calendar size={40} style={{ color: C.border, margin: '0 auto 12px' }} />
                     <p style={{ fontSize: 15, fontWeight: 500, color: C.textMuted }}>No schedule published yet.</p>
                     <p style={{ fontSize: 13, color: C.textMuted, marginTop: 4 }}>Check back soon — the admin team will update the itinerary shortly.</p>
@@ -109,7 +109,7 @@ export default function DashboardSchedulePage() {
                     }}>
                         <div style={{
                             width: 38, height: 38, borderRadius: 10, flexShrink: 0,
-                            background: 'linear-gradient(135deg, #1A3A8F, #3B7FFF)',
+                            background: 'linear-gradient(135deg, #0B1B3D, #1B57E8)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                         }}>
                             <span style={{ fontSize: 14, fontWeight: 700, color: 'white' }}>{di + 1}</span>
@@ -167,7 +167,7 @@ export default function DashboardSchedulePage() {
                             <div key={`tb-${dayGroup.day}`} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 10, overflow: 'hidden', boxShadow: C.shadow }}>
                                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                                     <thead>
-                                        <tr style={{ background: '#FAFBFC', borderBottom: `1px solid ${C.border}` }}>
+                                        <tr style={{ background: '#F7F9FD', borderBottom: `1px solid ${C.border}` }}>
                                             {['Time', 'Event Details', 'Type'].map((h, i) => (
                                                 <th key={h} style={{
                                                     padding: '10px 18px', fontSize: 11, fontWeight: 600, color: C.textMuted,
@@ -184,7 +184,7 @@ export default function DashboardSchedulePage() {
                                             return (
                                                 <tr key={event.id}
                                                     style={{ borderBottom: i < dayGroup.events.length - 1 ? `1px solid ${C.border}` : 'none', verticalAlign: 'top' }}
-                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#FAFBFC'}
+                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#F7F9FD'}
                                                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}
                                                 >
                                                     <td style={{ padding: '13px 18px' }}>

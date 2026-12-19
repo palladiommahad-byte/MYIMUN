@@ -11,11 +11,11 @@ import { CommitteePageEditor } from '@/components/admin/CommitteePageEditor';
 import { ContactPageEditor } from '@/components/admin/ContactPageEditor';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444', purple: '#7C5FFF',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
-    shadowModal: '0 20px 60px rgba(0,0,0,0.18)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444', purple: '#B8923F',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
+    shadowModal: '0 30px 70px -20px rgba(11,27,61,0.45)',
 };
 
 const AGENDA_TYPE_META: Record<string, { color: string; label: string }> = {
@@ -199,7 +199,7 @@ export default function AdminEventsPage() {
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Events</h1>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Events</h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Create and manage conference events visible to delegates.</p>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -214,7 +214,7 @@ export default function AdminEventsPage() {
                     ><BookOpen size={15} /> About & History</button>
                     <button onClick={openCreate}
                         style={{ display: 'flex', alignItems: 'center', gap: 7, background: C.accent, color: 'white', padding: '10px 20px', borderRadius: 8, border: 'none', fontWeight: 600, fontSize: 13, cursor: 'pointer', boxShadow: `0 2px 8px ${C.accent}40` }}
-                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#2C6FEF'}
+                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
                         onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                     ><Plus size={15} /> New Event</button>
                 </div>
@@ -295,7 +295,7 @@ export default function AdminEventsPage() {
 
                         {/* Modal header */}
                         <div style={{ padding: '22px 28px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text }}>
+                            <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text }}>
                                 {modal.event ? 'Edit Event' : 'New Event'}
                             </h3>
                             <button onClick={closeModal} style={{ padding: 6, borderRadius: 7, border: 'none', background: 'transparent', cursor: 'pointer', color: C.textMuted }}
@@ -320,7 +320,7 @@ export default function AdminEventsPage() {
                             {section === 'basic' && (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 200px', gap: 12 }}>
-                                        <Inp label="Event Title" value={form.title} onChange={v => set('title', v)} placeholder="MYIMUN 2026" required />
+                                        <Inp label="Event Title" value={form.title} onChange={v => set('title', v)} placeholder="MGMUN 2026" required />
                                         <Inp label="Edition" value={form.edition} onChange={v => set('edition', v)} placeholder="12th Annual" />
                                     </div>
                                     <Inp label="Subtitle" value={form.subtitle} onChange={v => set('subtitle', v)} placeholder="Model United Nations Conference" />
@@ -345,7 +345,7 @@ export default function AdminEventsPage() {
                                             <p style={{ fontSize: 12, color: C.textMuted }}>Published events are visible to all delegates</p>
                                         </div>
                                         <button onClick={() => set('published', !form.published)}
-                                            style={{ width: 44, height: 24, borderRadius: 12, border: 'none', cursor: 'pointer', background: form.published ? C.green : '#D1D5DB', position: 'relative', transition: 'background .2s' }}>
+                                            style={{ width: 44, height: 24, borderRadius: 16, border: 'none', cursor: 'pointer', background: form.published ? C.green : '#D1D5DB', position: 'relative', transition: 'background .2s' }}>
                                             <span style={{ position: 'absolute', top: 2, left: form.published ? 22 : 2, width: 20, height: 20, borderRadius: '50%', background: 'white', transition: 'left .2s', boxShadow: '0 1px 3px rgba(0,0,0,0.2)' }} />
                                         </button>
                                     </div>
@@ -417,7 +417,7 @@ export default function AdminEventsPage() {
                                             <p style={{ fontSize: 12, color: C.textMuted }}>Show hotel details to delegates on the events page</p>
                                         </div>
                                         <button onClick={() => { setHasHotel(!hasHotel); if (!hasHotel) set('hotel', { ...EMPTY_HOTEL }); }}
-                                            style={{ width: 44, height: 24, borderRadius: 12, border: 'none', cursor: 'pointer', background: hasHotel ? C.green : '#D1D5DB', position: 'relative', transition: 'background .2s' }}>
+                                            style={{ width: 44, height: 24, borderRadius: 16, border: 'none', cursor: 'pointer', background: hasHotel ? C.green : '#D1D5DB', position: 'relative', transition: 'background .2s' }}>
                                             <span style={{ position: 'absolute', top: 2, left: hasHotel ? 22 : 2, width: 20, height: 20, borderRadius: '50%', background: 'white', transition: 'left .2s', boxShadow: '0 1px 3px rgba(0,0,0,0.2)' }} />
                                         </button>
                                     </div>
@@ -491,7 +491,7 @@ export default function AdminEventsPage() {
                                     )}
                                     {form.agenda.map(day => (
                                         <div key={day.id} style={{ border: `1px solid ${C.border}`, borderRadius: 10, overflow: 'hidden' }}>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 16px', background: '#FAFBFC', cursor: 'pointer' }}
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 16px', background: '#F7F9FD', cursor: 'pointer' }}
                                                 onClick={() => setExpandedDay(expandedDay === day.id ? null : day.id)}>
                                                 <button style={{ padding: 4, borderRadius: 5, border: 'none', background: 'transparent', cursor: 'pointer', color: C.textMuted }}>{expandedDay === day.id ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</button>
                                                 <div style={{ flex: 1, display: 'flex', gap: 10, alignItems: 'center' }}>
@@ -602,7 +602,7 @@ export default function AdminEventsPage() {
                                         <div style={{ marginBottom: 14 }}>
                                             <Inp label="Edition / Year" value={form.letterEditionYear ?? ''} onChange={v => set('letterEditionYear', v)} placeholder="8th Annual Edition 2026" />
                                             <p style={{ fontSize: 11, color: C.textMuted, marginTop: 5 }}>
-                                                Shown as &quot;MYIMUN [Edition/Year]&quot; in the letter. Start &amp; end dates come from the Basic Info tab.
+                                                Shown as &quot;MGMUN [Edition/Year]&quot; in the letter. Start &amp; end dates come from the Basic Info tab.
                                             </p>
                                         </div>
                                         <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 10 }}>Letter Preview</label>
@@ -628,7 +628,7 @@ export default function AdminEventsPage() {
                                     {/* Banner */}
                                     <div>
                                         <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 8 }}>Banner / Hero Image</label>
-                                        <div style={{ borderRadius: 12, overflow: 'hidden', border: `2px dashed ${C.border}`, background: C.bg, position: 'relative', height: 160, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                                        <div style={{ borderRadius: 16, overflow: 'hidden', border: `2px dashed ${C.border}`, background: C.bg, position: 'relative', height: 160, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                                             onClick={() => bannerRef.current?.click()}>
                                             {form.bannerUrl
                                                 ? <img src={form.bannerUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }} />
@@ -676,7 +676,7 @@ export default function AdminEventsPage() {
                             >Cancel</button>
                             <button onClick={handleSave}
                                 style={{ padding: '10px 24px', borderRadius: 8, border: 'none', background: C.accent, color: 'white', fontSize: 14, fontWeight: 600, cursor: 'pointer', boxShadow: `0 2px 8px ${C.accent}40` }}
-                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#2C6FEF'}
+                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
                                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                             >{modal.event ? 'Save Changes' : 'Create Event'}</button>
                         </div>

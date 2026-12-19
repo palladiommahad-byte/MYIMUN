@@ -9,10 +9,10 @@ import { useToast } from '@/components/ui/Toast';
 import { getFlagUrl } from '@/lib/countries';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const APP_META = {
@@ -129,25 +129,25 @@ export default function CommitteePage() {
 
                     {/* Banner */}
                     <div className="committee-hero" style={{
-                        borderRadius: 12, padding: '28px 32px',
-                        background: 'linear-gradient(135deg, #0055FF 0%, #3B7FFF 55%, #00D4FF 100%)',
+                        borderRadius: 16, padding: '28px 32px',
+                        background: 'linear-gradient(135deg, #0055FF 0%, #1B57E8 55%, #38BDF8 100%)',
                         position: 'relative', overflow: 'hidden',
                     }}>
                         <div style={{ position: 'absolute', top: 0, right: 0, width: 200, height: 200, background: 'rgba(255,255,255,0.10)', borderRadius: '50%', filter: 'blur(50px)', transform: 'translate(30%,-30%)' }} />
                         <div className="committee-hero-content" style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20 }}>
                             <div className="committee-hero-main" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                                 {approvedCommittee.logoUrl
-                                    ? <img className="committee-hero-logo" src={approvedCommittee.logoUrl} alt="" style={{ width: 52, height: 52, borderRadius: 12, objectFit: 'contain', background: 'rgba(255,255,255,0.15)', padding: 4 }} />
-                                    : <div className="committee-hero-logo" style={{ padding: 12, background: 'rgba(255,255,255,0.15)', borderRadius: 12 }}><Gavel size={28} style={{ color: 'white' }} /></div>
+                                    ? <img className="committee-hero-logo" src={approvedCommittee.logoUrl} alt="" style={{ width: 52, height: 52, borderRadius: 16, objectFit: 'contain', background: 'rgba(255,255,255,0.15)', padding: 4 }} />
+                                    : <div className="committee-hero-logo" style={{ padding: 12, background: 'rgba(255,255,255,0.15)', borderRadius: 16 }}><Gavel size={28} style={{ color: 'white' }} /></div>
                                 }
                                 <div className="committee-hero-copy">
                                     <p style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.65)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 4 }}>{approvedCommittee.abbr}</p>
                                     <h2 className="committee-hero-title" style={{ fontSize: 20, fontWeight: 700, color: 'white', marginBottom: 4 }}>{approvedCommittee.name}</h2>
                                     <div className="committee-hero-country" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 2 }}>
                                         <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>Representing:</span>
-                                        <img src={(application?.assignedCountry && getFlag(application.assignedCountry)) || '/assets/010-un.png'}
-                                            alt={application?.assignedCountry || 'United Nations'}
-                                            style={{ width: 26, height: 26, borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(255,255,255,0.4)', flexShrink: 0 }} />
+                                        <img src={(application?.assignedCountry && getFlag(application.assignedCountry)) || '/assets/MYIMUN-EMBLEM-WHITE.png'}
+                                            alt={application?.assignedCountry || 'MGMUN'}
+                                            style={{ width: 26, height: 26, borderRadius: '50%', objectFit: application?.assignedCountry ? 'cover' : 'contain', border: '2px solid rgba(255,255,255,0.4)', flexShrink: 0 }} />
                                         <strong style={{ color: application?.assignedCountry ? 'white' : 'rgba(255,255,255,0.6)', fontSize: 13, fontStyle: application?.assignedCountry ? 'normal' : 'italic' }}>
                                             {application?.assignedCountry || 'Country assignment pending'}
                                         </strong>
@@ -175,7 +175,7 @@ export default function CommitteePage() {
                     </div>
 
                     {/* ── Delegate progress bar ── */}
-                    <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: '18px 22px', boxShadow: C.shadow }}>
+                    <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: '18px 22px', boxShadow: C.shadow }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                 <Users size={15} style={{ color: C.accent }} />
@@ -242,7 +242,7 @@ export default function CommitteePage() {
 
                     {/* Topics */}
                     {approvedCommittee.topicList.filter(t => t).length > 0 && (
-                        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
+                        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
                             <div style={{ padding: '14px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: 8 }}>
                                 <BookOpen size={15} style={{ color: C.accent }} />
                                 <p style={{ fontWeight: 600, fontSize: 14, color: C.text }}>Topics on Agenda</p>
@@ -275,7 +275,7 @@ export default function CommitteePage() {
                         </div>
 
                         {visibleRosterMembers.length === 0 ? (
-                            <div style={{ padding: 36, textAlign: 'center', background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12 }}>
+                            <div style={{ padding: 36, textAlign: 'center', background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16 }}>
                                 <Users size={28} style={{ color: C.border, margin: '0 auto 10px' }} />
                                 <p style={{ fontSize: 14, color: C.textMuted }}>Your delegate details will appear here.</p>
                             </div>
@@ -340,7 +340,7 @@ export default function CommitteePage() {
             {/* ── ALL COMMITTEES GRID — always visible ── */}
             <div>
                 <div style={{ marginBottom: 16 }}>
-                    <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: approvedCommittee ? 18 : 26, color: C.text, marginBottom: 4 }}>
+                    <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: approvedCommittee ? 18 : 26, color: C.text, marginBottom: 4 }}>
                         {approvedCommittee ? 'All Committees' : 'Apply to a Committee'}
                     </h2>
                     {!approvedCommittee && (
@@ -355,7 +355,7 @@ export default function CommitteePage() {
                 </div>
 
                 {committees.length === 0 ? (
-                    <div style={{ padding: 56, textAlign: 'center', background: C.surface, borderRadius: 12, border: `1px solid ${C.border}` }}>
+                    <div style={{ padding: 56, textAlign: 'center', background: C.surface, borderRadius: 16, border: `1px solid ${C.border}` }}>
                         <Shield size={36} style={{ color: C.border, margin: '0 auto 12px' }} />
                         <p style={{ fontSize: 15, fontWeight: 500, color: C.textMuted }}>No committees available yet.</p>
                     </div>
@@ -407,7 +407,7 @@ export default function CommitteePage() {
                                         </div>
 
                                         {/* Stats */}
-                                        <div style={{ padding: '0 20px', display: 'flex', gap: 18, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, background: '#FAFBFC' }}>
+                                        <div style={{ padding: '0 20px', display: 'flex', gap: 18, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, background: '#F7F9FD' }}>
                                             {[
                                                 { label: 'Capacity', val: c.delegates },
                                                 { label: 'Topics',   val: c.topicList.filter(t => t).length },
@@ -481,13 +481,13 @@ export default function CommitteePage() {
                                             ) : isApplied && appStatus === 'Rejected' ? (
                                                 <button onClick={() => handleApply(c.abbr)}
                                                     style={{ width: '100%', padding: '9px 0', borderRadius: 8, border: 'none', background: C.accent, color: '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
-                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#2C6FEF'}
+                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
                                                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                                                 ><UserPlus size={13} style={{ display: 'inline', marginRight: 6, verticalAlign: 'middle' }} />Reapply to {c.abbr}</button>
                                             ) : canApply ? (
                                                 <button onClick={() => handleApply(c.abbr)}
                                                     style={{ width: '100%', padding: '9px 0', borderRadius: 8, border: 'none', background: C.accent, color: '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
-                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#2C6FEF'}
+                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
                                                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                                                 ><UserPlus size={13} style={{ display: 'inline', marginRight: 6, verticalAlign: 'middle' }} />Apply to {c.abbr}</button>
                                             ) : (
@@ -508,7 +508,7 @@ export default function CommitteePage() {
             {applyModal.open && (
                 <div style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)' }}>
                     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.18 }}
-                        style={{ background: C.surface, borderRadius: 16, padding: 32, width: '100%', maxWidth: 580, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
+                        style={{ background: C.surface, borderRadius: 16, padding: 32, width: '100%', maxWidth: 580, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)' }}>
 
                         {/* Header */}
                         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 24 }}>
@@ -593,7 +593,7 @@ export default function CommitteePage() {
                             >Cancel</button>
                             <button onClick={handleSubmitApplication}
                                 style={{ flex: 2, padding: '11px 0', borderRadius: 8, border: 'none', background: C.accent, color: 'white', fontSize: 14, fontWeight: 600, cursor: 'pointer', boxShadow: `0 2px 8px ${C.accent}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7 }}
-                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#2C6FEF'}
+                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
                                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                             >
                                 <UserPlus size={15} /> Submit Application
@@ -612,7 +612,7 @@ function ApplicationBanner({ application, onWithdraw }: { application: Committee
     const meta = APP_META[application.status];
     const Icon = meta.Icon;
     return (
-        <div style={{ background: meta.bg, border: `1px solid ${meta.color}28`, borderRadius: 12, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div style={{ background: meta.bg, border: `1px solid ${meta.color}28`, borderRadius: 16, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14 }}>
             <Icon size={20} style={{ color: meta.color, flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
                 <p style={{ fontWeight: 700, fontSize: 14, color: meta.color }}>

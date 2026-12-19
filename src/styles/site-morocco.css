@@ -1,0 +1,191 @@
+/* ════════════════════════════════════════════════════════════
+   MOROCCAN TOUCH — loaded after site.css
+   Motifs: the 8-point zellige star (khatam), a zellige lattice,
+   the Moroccan arch, and a brass accent colour. Kept subtle so
+   they read as craft rather than decoration.
+   ════════════════════════════════════════════════════════════ */
+:root {
+    --site-brass: #c9a24f;
+    /* 8-point star, used as a mask so it takes the element's colour */
+    --site-khatam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l3.5 3.5h5v5L24 12l-3.5 3.5v5h-5L12 24l-3.5-3.5h-5v-5L0 12l3.5-3.5v-5h5z'/%3E%3C/svg%3E");
+    /* Zellige lattice tile — white lines, for dark sections */
+    --site-zellige-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='32' y='32' width='32' height='32'/%3E%3Crect x='32' y='32' width='32' height='32' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='80' y='-16' width='32' height='32'/%3E%3Crect x='80' y='-16' width='32' height='32' transform='rotate(45 96 0)'/%3E%3Crect x='-16' y='80' width='32' height='32'/%3E%3Crect x='-16' y='80' width='32' height='32' transform='rotate(45 0 96)'/%3E%3Crect x='80' y='80' width='32' height='32'/%3E%3Crect x='80' y='80' width='32' height='32' transform='rotate(45 96 96)'/%3E%3Cpath d='M22.6 22.6L36.7 36.7M73.4 22.6L59.3 36.7M22.6 73.4L36.7 59.3M73.4 73.4L59.3 59.3M48 25.4V0M48 70.6V96M25.4 48H0M70.6 48H96'/%3E%3C/g%3E%3C/svg%3E");
+    /* Same tile in brand blue, for light sections */
+    --site-zellige-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231b57e8' stroke-width='1'%3E%3Crect x='32' y='32' width='32' height='32'/%3E%3Crect x='32' y='32' width='32' height='32' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='80' y='-16' width='32' height='32'/%3E%3Crect x='80' y='-16' width='32' height='32' transform='rotate(45 96 0)'/%3E%3Crect x='-16' y='80' width='32' height='32'/%3E%3Crect x='-16' y='80' width='32' height='32' transform='rotate(45 0 96)'/%3E%3Crect x='80' y='80' width='32' height='32'/%3E%3Crect x='80' y='80' width='32' height='32' transform='rotate(45 96 96)'/%3E%3Cpath d='M22.6 22.6L36.7 36.7M73.4 22.6L59.3 36.7M22.6 73.4L36.7 59.3M73.4 73.4L59.3 59.3M48 25.4V0M48 70.6V96M25.4 48H0M70.6 48H96'/%3E%3C/g%3E%3C/svg%3E");
+    /* Moroccan arch (pointed horseshoe), used as an image mask */
+    --site-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V46C0 30 6 18 16 10C26 3 38 0 50 0C62 0 74 3 84 10C94 18 100 30 100 46V120Z'/%3E%3C/svg%3E");
+}
+
+/* Reusable 8-point star glyph */
+.site-star {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    background: currentColor;
+    -webkit-mask: var(--site-khatam) center / contain no-repeat;
+    mask: var(--site-khatam) center / contain no-repeat;
+}
+
+/* Eyebrows carry a brass star (both sides when centred) */
+.site-eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.site-eyebrow::before,
+.site-head--center .site-eyebrow::after {
+    content: "";
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    background: var(--site-brass);
+    -webkit-mask: var(--site-khatam) center / contain no-repeat;
+    mask: var(--site-khatam) center / contain no-repeat;
+}
+
+/* Zellige lattice laid faintly over a section, fading downwards */
+.site-zellige { isolation: isolate; }
+.site-zellige::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--site-zellige-light);
+    background-size: 96px 96px;
+    opacity: 0.06;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
+}
+.site-zellige--light::before { background-image: var(--site-zellige-blue); opacity: 0.07; }
+
+/* Moroccan arch frame for photos, with a brass arch offset behind */
+.site-arch { isolation: isolate; }
+.site-arch > img,
+.site-arch > .site-placeholder {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-mask: var(--site-arch) center / 100% 100% no-repeat;
+    mask: var(--site-arch) center / 100% 100% no-repeat;
+}
+.site-arch::before {
+    content: "";
+    position: absolute;
+    inset: -14px -14px 14px 14px;
+    z-index: -1;
+    background: linear-gradient(160deg, var(--site-brass), rgba(201, 162, 79, 0.2));
+    -webkit-mask: var(--site-arch) center / 100% 100% no-repeat;
+    mask: var(--site-arch) center / 100% 100% no-repeat;
+}
+/* The arch replaces the inset-clip photo reveal with a simple zoom-out */
+.site-reveal.site-arch > img,
+.site-reveal.site-arch > .site-placeholder { clip-path: none !important; }
+@media (max-width: 767px) { .site-arch::before { inset: -8px -8px 8px 8px; } }
+
+/* Zellige border strip between the ticker and the page */
+.site-zellige-strip {
+    height: 16px;
+    background-color: var(--site-ink);
+    background-image: var(--site-zellige-light);
+    background-size: 32px 32px;
+    background-position: center;
+    box-shadow: inset 0 1px 0 rgba(201, 162, 79, 0.6), inset 0 -1px 0 rgba(201, 162, 79, 0.6);
+}
+
+/* Hero orbit: the Moroccan star (green interlaced pentagram) behind the emblem, point up */
+.site-orbit__mstar {
+    position: absolute;
+    inset: 13% 13% 15% 13%;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(34, 168, 95, 0.45));
+}
+.site-orbit__mstar svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.site-orbit__mstar-band { stroke: #1f9d57; stroke-width: 3.4; opacity: 0.9; }
+.site-orbit__mstar-line { stroke: var(--site-ink); stroke-width: 1.1; }
+
+/* Ticker separators become brass stars */
+.site-ticker__item .site-star { width: 14px; height: 14px; color: #f3d48a; }
+
+/* Small star ornament in the CTA card corner */
+.site-cta__body::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-mask: var(--site-khatam) center / contain no-repeat;
+    mask: var(--site-khatam) center / contain no-repeat;
+}
+
+/* Footer: zellige over the dark gradient */
+.site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--site-zellige-light);
+    background-size: 96px 96px;
+    opacity: 0.04;
+}
+
+/* Announcement bullets: brass check marks */
+.site-bullets li svg { color: var(--site-brass); }
+
+/* FAQ open icon gets a brass ring */
+.site-faq__item[data-open="true"] .site-faq__icon { box-shadow: 0 0 0 3px rgba(201, 162, 79, 0.35); }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Moroccan star draws itself in, then breathes gently */
+    .site-orbit__mstar-band,
+    .site-orbit__mstar-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: site-mstar-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) .5s forwards; }
+    .site-orbit__mstar { animation: site-mstar-glow 4s ease-in-out 2.3s infinite; }
+    .site-eyebrow::before,
+    .site-head--center .site-eyebrow::after { transition: transform .8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .site-reveal[data-visible="true"] .site-eyebrow::before,
+    .site-reveal[data-visible="true"] .site-eyebrow::after { transform: rotate(45deg); }
+    .site-cta__body::after { animation: site-spin 24s linear infinite; }
+    .site-reveal.site-arch > img { transform: scale(1.06); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .site-reveal.site-arch[data-visible="true"] > img { transform: none; }
+}
+
+/* Heading ornament: brass rule - zellige star - brass rule */
+.site-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+.site-ornament::before,
+.site-ornament::after {
+    content: "";
+    width: 56px;
+    height: 1.5px;
+    border-radius: 2px;
+}
+.site-ornament::before { background: linear-gradient(90deg, transparent, var(--site-brass)); }
+.site-ornament::after { background: linear-gradient(90deg, var(--site-brass), transparent); }
+.site-ornament i {
+    width: 16px;
+    height: 16px;
+    background: var(--site-brass);
+    -webkit-mask: var(--site-khatam) center / contain no-repeat;
+    mask: var(--site-khatam) center / contain no-repeat;
+}
+.site-dark .site-ornament i { background: #f3d48a; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-ornament::before,
+    .site-ornament::after { transform: scaleX(0); transition: transform .9s cubic-bezier(0.22, 1, 0.36, 1) .2s; }
+    .site-ornament::before { transform-origin: right; }
+    .site-ornament::after { transform-origin: left; }
+    .site-ornament i { transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) .1s; }
+    .site-reveal[data-visible="true"] .site-ornament::before,
+    .site-reveal[data-visible="true"] .site-ornament::after { transform: scaleX(1); }
+    .site-reveal[data-visible="true"] .site-ornament i { transform: rotate(180deg); }
+}
+
+@keyframes site-mstar-draw { to { stroke-dashoffset: 0; } }
+@keyframes site-mstar-glow {
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(34, 168, 95, 0.35)); }
+    50%      { filter: drop-shadow(0 0 18px rgba(34, 168, 95, 0.7)); }
+}

@@ -7,10 +7,10 @@ import { useAuth } from '@/auth/AuthContext';
 import { useConference, Conversation } from '@/context/ConferenceContext';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', purple: '#7C5FFF',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', purple: '#B8923F',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const AVATAR_COLORS = [C.accent, C.purple, '#10B981', '#EC4899', '#F59E0B'];
@@ -166,7 +166,7 @@ export default function DelegateMessagesPage() {
             {/* ── Sidebar ── */}
             <div className="delegate-messages-sidebar" style={{ width: 280, display: 'flex', flexDirection: 'column', gap: 12, flexShrink: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 22, color: C.text }}>Messages</h1>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 22, color: C.text }}>Messages</h1>
                     {totalUnread > 0 && (
                         <span style={{ background: C.accent, color: 'white', fontSize: 11, fontWeight: 700, padding: '2px 7px', borderRadius: 999 }}>{totalUnread}</span>
                     )}
@@ -183,7 +183,7 @@ export default function DelegateMessagesPage() {
                 </div>
 
                 {/* Chat list */}
-                <div style={{ flex: 1, minHeight: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: C.shadow }}>
+                <div style={{ flex: 1, minHeight: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: C.shadow }}>
                     <div style={{ flex: 1, overflowY: 'auto' }}>
                         {showDirect && listItem('direct', directChat, 'Secretariat', <Shield size={17} />, C.accent, 'Message the organizing team')}
                         {visibleGroups.length > 0 && (
@@ -195,16 +195,16 @@ export default function DelegateMessagesPage() {
             </div>
 
             {/* ── Chat pane ── */}
-            <div className="delegate-messages-pane" style={{ flex: 1, minHeight: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: C.shadow }}>
+            <div className="delegate-messages-pane" style={{ flex: 1, minHeight: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: C.shadow }}>
                 {/* Header */}
-                <div style={{ padding: '14px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: 12, background: '#FAFBFC' }}>
+                <div style={{ padding: '14px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: 12, background: '#F7F9FD' }}>
                     <button className="delegate-mobile-back" onClick={() => setMobilePane('list')} title="Back to messages"
                         style={{ width: 34, height: 34, alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, cursor: 'pointer', flexShrink: 0 }}>
                         <ArrowLeft size={16} />
                     </button>
                     {selectedGroup ? (
                         <>
-                            <div style={{ width: 42, height: 42, borderRadius: 12, flexShrink: 0, background: `${avatarColor(selectedGroup.id)}20`, color: avatarColor(selectedGroup.id), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <div style={{ width: 42, height: 42, borderRadius: 16, flexShrink: 0, background: `${avatarColor(selectedGroup.id)}20`, color: avatarColor(selectedGroup.id), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <Users size={19} />
                             </div>
                             <div style={{ minWidth: 0 }}>
@@ -221,7 +221,7 @@ export default function DelegateMessagesPage() {
                             </div>
                             <div>
                                 <p style={{ fontSize: 15, fontWeight: 600, color: C.text }}>Secretariat</p>
-                                <p style={{ fontSize: 12, color: C.textSec }}>MYIMUN organizing team</p>
+                                <p style={{ fontSize: 12, color: C.textSec }}>MGMUN organizing team</p>
                             </div>
                         </>
                     )}
@@ -267,7 +267,7 @@ export default function DelegateMessagesPage() {
                 </div>
 
                 {/* Composer */}
-                <div style={{ padding: '12px 16px', borderTop: `1px solid ${C.border}`, background: '#FAFBFC' }}>
+                <div style={{ padding: '12px 16px', borderTop: `1px solid ${C.border}`, background: '#F7F9FD' }}>
                     <form onSubmit={handleSend} style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
                         <div style={{ flex: 1, border: `1px solid ${C.border}`, borderRadius: 10, overflow: 'hidden', background: C.surface }}>
                             <textarea value={replyText} onChange={e => setReplyText(e.target.value)} onKeyDown={handleKeyDown}

@@ -10,11 +10,11 @@ import { generateCertificatePDF, bulkDownloadCertificates } from '@/lib/generate
 import { CertificatePreview } from '@/components/CertificateDownloadButton';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', purple: '#7C5FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
-    overlay: 'rgba(17,24,39,0.35)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', purple: '#B8923F', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
+    overlay: 'rgba(6,14,34,0.55)',
 };
 
 type FilterKey = 'All' | 'Paid' | 'Unpaid';
@@ -98,7 +98,7 @@ export default function AdminCertificatesPage() {
             {/* Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                         Certificates
                     </h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Issue and download participation certificates for accepted delegates.</p>
@@ -107,8 +107,8 @@ export default function AdminCertificatesPage() {
                     style={{
                         display: 'flex', alignItems: 'center', gap: 8, padding: '10px 20px', borderRadius: 10,
                         border: 'none', cursor: bulkBusy || filtered.length === 0 ? 'not-allowed' : 'pointer',
-                        background: bulkBusy || filtered.length === 0 ? '#9CA3AF' : 'linear-gradient(135deg,#3B7FFF,#7C5FFF)',
-                        color: 'white', fontSize: 14, fontWeight: 600, boxShadow: bulkBusy ? 'none' : '0 4px 14px rgba(59,127,255,0.35)',
+                        background: bulkBusy || filtered.length === 0 ? '#8A96AD' : 'linear-gradient(135deg,#0B1B3D,#1B57E8)',
+                        color: 'white', fontSize: 14, fontWeight: 600, boxShadow: bulkBusy ? 'none' : '0 4px 14px rgba(27, 87, 232,0.35)',
                     }}>
                     {bulkBusy
                         ? <><Loader2 size={15} className="cert-spin" /> Generating {bulkProg.done}/{bulkProg.total}…</>
@@ -145,11 +145,11 @@ export default function AdminCertificatesPage() {
             </div>
 
             {/* Table */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
                 <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 720 }}>
                         <thead>
-                            <tr style={{ background: '#FAFBFC', borderBottom: `1px solid ${C.border}` }}>
+                            <tr style={{ background: '#F7F9FD', borderBottom: `1px solid ${C.border}` }}>
                                 {['Delegate', 'Country', 'Payment', 'Certificate', 'Actions'].map((h, i) => (
                                     <th key={h} style={{ padding: '11px 16px', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: i >= 3 ? 'right' : 'left', whiteSpace: 'nowrap' }}>
                                         {h}
@@ -171,7 +171,7 @@ export default function AdminCertificatesPage() {
                             ) : filtered.map((reg, idx) => (
                                 <tr key={reg.id}
                                     style={{ borderBottom: idx < filtered.length - 1 ? `1px solid ${C.border}` : 'none' }}
-                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#FAFBFC'}
+                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#F7F9FD'}
                                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}>
                                     {/* Delegate */}
                                     <td style={{ padding: '13px 16px' }}>
@@ -211,7 +211,7 @@ export default function AdminCertificatesPage() {
                                                 <Eye size={14} />
                                             </button>
                                             <button onClick={() => downloadOne(reg.id, reg.fullName)} disabled={rowBusy === reg.id}
-                                                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 8, border: 'none', background: rowBusy === reg.id ? '#9CA3AF' : C.accent, color: 'white', fontSize: 12.5, fontWeight: 600, cursor: rowBusy === reg.id ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap' }}>
+                                                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 8, border: 'none', background: rowBusy === reg.id ? '#8A96AD' : C.accent, color: 'white', fontSize: 12.5, fontWeight: 600, cursor: rowBusy === reg.id ? 'not-allowed' : 'pointer', whiteSpace: 'nowrap' }}>
                                                 {rowBusy === reg.id ? <><Loader2 size={13} className="cert-spin" /> …</> : <><Download size={13} /> PDF</>}
                                             </button>
                                         </div>
@@ -242,7 +242,7 @@ export default function AdminCertificatesPage() {
                         <CertificatePreview delegateName={preview} eventDate={eventDate} location={certLocation} signatory={certSignatory} edition={certEdition} scale={0.62} />
                         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 18 }}>
                             <button onClick={() => downloadOne(-1, preview)}
-                                style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 22px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#3B7FFF,#7C5FFF)', color: 'white', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
+                                style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 22px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#0B1B3D,#1B57E8)', color: 'white', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>
                                 <Download size={15} /> Download PDF
                             </button>
                         </div>

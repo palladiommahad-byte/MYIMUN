@@ -8,9 +8,9 @@ import { formatMoney } from '@/lib/currency';
 import { formatRefundDate } from '@/lib/refundDates';
 
 const C = {
-    surface: '#FFFFFF', border: '#E4E8EF', bg: '#F4F5F7',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    surface: '#FFFFFF', border: '#E3E8F2', bg: '#F3F6FB',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
 };
 
 export const REFUND_STATUS_STYLE: Record<string, { bg: string; color: string; label: string }> = {
@@ -73,12 +73,12 @@ export function RefundReviewModal({ refund, onClose }: { refund: RefundRequest; 
 
     return (
         <div role="dialog" aria-modal="true" aria-label={`Refund request from ${refund.delegateName}`}
-            style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(17,24,39,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
+            style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(6,14,34,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
             onClick={e => { if (e.target === e.currentTarget && !busy) onClose(); }}>
-            <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 520, maxHeight: 'calc(100vh - 32px)', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.18)', padding: 24 }}>
+            <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 520, maxHeight: 'calc(100vh - 32px)', overflowY: 'auto', boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)', padding: 24 }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 16 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <div style={{ width: 42, height: 42, borderRadius: 12, background: style.bg, color: style.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <div style={{ width: 42, height: 42, borderRadius: 16, background: style.bg, color: style.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <RotateCcw size={19} />
                         </div>
                         <div>

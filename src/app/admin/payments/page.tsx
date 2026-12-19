@@ -15,14 +15,14 @@ import { currencyOptionsWithCurrent, formatMoney, normalizeCurrency } from '@/li
 import { Donut, BarRow, StatPanel } from '@/components/admin/StatWidgets';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
     overlay: 'rgba(17,24,39,0.45)',
 };
 
-const PRESET_COLORS = ['#3B7FFF','#7C5FFF','#10B981','#F59E0B','#EF4444','#EC4899','#06B6D4','#8B5CF6'];
+const PRESET_COLORS = ['#1B57E8','#B8923F','#10B981','#F59E0B','#EF4444','#EC4899','#06B6D4','#8B5CF6'];
 const PRESET_EMOJIS = ['📋','🏨','⭐','🌍','🎓','🏆','💎','🚀','🎯','🌟','🎪','✈️'];
 
 const STATUS_STYLE: Record<string, { bg: string; color: string; border: string }> = {
@@ -36,7 +36,7 @@ type PaymentSetupField = Exclude<keyof PaymentSettings, 'banks'>;
 
 const BLANK_PKG: Omit<ConferencePackage, 'id'> = {
     name: '', price: 0, currency: 'USD', description: '',
-    features: [], emoji: '📋', logoUrl: '', badge: '', hidden: false, color: '#3B7FFF',
+    features: [], emoji: '📋', logoUrl: '', badge: '', hidden: false, color: '#1B57E8',
 };
 
 export default function AdminPaymentsPage() {
@@ -204,12 +204,12 @@ export default function AdminPaymentsPage() {
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Payments</h1>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Payments</h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Receive delegate fee receipts, verify them, and approve payments.</p>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                     <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 2 }}>Total Revenue</p>
-                    <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: C.text }}>{formatMoney(totalRevenue, paymentSettings.currency)}</p>
+                    <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: C.text }}>{formatMoney(totalRevenue, paymentSettings.currency)}</p>
                 </div>
             </div>
 
@@ -226,11 +226,11 @@ export default function AdminPaymentsPage() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingTop: 4 }}>
                         <div>
                             <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 2 }}>Confirmed</p>
-                            <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 800, fontSize: 26, color: C.green }}>{formatMoney(totalRevenue, paymentSettings.currency)}</p>
+                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 26, color: C.green }}>{formatMoney(totalRevenue, paymentSettings.currency)}</p>
                         </div>
                         <div>
                             <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 2 }}>Pending Verification</p>
-                            <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 800, fontSize: 26, color: C.amber }}>{formatMoney(pendingAmount, paymentSettings.currency)}</p>
+                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 26, color: C.amber }}>{formatMoney(pendingAmount, paymentSettings.currency)}</p>
                         </div>
                     </div>
                 </StatPanel>
@@ -246,7 +246,7 @@ export default function AdminPaymentsPage() {
             </div>
 
             {/* ── Payment details setup ── */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, boxShadow: C.shadow, overflow: 'hidden' }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, boxShadow: C.shadow, overflow: 'hidden' }}>
                 <button onClick={openSetup} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                         <div style={{ width: 38, height: 38, borderRadius: 10, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -298,7 +298,7 @@ export default function AdminPaymentsPage() {
                             ) : (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                                     {setupForm.banks.map((bank, index) => (
-                                        <div key={bank.id} style={{ border: `1px solid ${C.border}`, background: '#FAFBFC', borderRadius: 10, padding: 14 }}>
+                                        <div key={bank.id} style={{ border: `1px solid ${C.border}`, background: '#F7F9FD', borderRadius: 10, padding: 14 }}>
                                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                                                     <button type="button" title="Upload bank logo" onClick={() => { setLogoBankId(bank.id); bankLogoInputRef.current?.click(); }} style={{ width: 42, height: 42, borderRadius: 8, border: `1px solid ${C.border}`, overflow: 'hidden', background: C.surface, color: C.textMuted, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -344,7 +344,7 @@ export default function AdminPaymentsPage() {
             </div>
 
             {/* ── Registration Packages ── */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, boxShadow: C.shadow, overflow: 'hidden' }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, boxShadow: C.shadow, overflow: 'hidden' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', borderBottom: pkgsOpen ? `1px solid ${C.border}` : 'none' }}>
                     <button onClick={() => setPkgsOpen(o => !o)} style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'transparent', border: 'none', cursor: 'pointer', flex: 1, textAlign: 'left' }}>
                         <div style={{ width: 38, height: 38, borderRadius: 10, background: `${C.amber}15`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -410,7 +410,7 @@ export default function AdminPaymentsPage() {
                                             </ul>
                                         </div>
                                         {/* Actions */}
-                                        <div style={{ padding: '10px 16px', borderTop: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FAFBFC' }}>
+                                        <div style={{ padding: '10px 16px', borderTop: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F7F9FD' }}>
                                             <button
                                                 onClick={() => updatePackage(pkg.id, { hidden: !pkg.hidden })}
                                                 style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 7, border: `1px solid ${C.border}`, background: 'transparent', cursor: 'pointer', fontSize: 12, fontWeight: 600, color: pkg.hidden ? C.amber : C.green }}
@@ -463,11 +463,11 @@ export default function AdminPaymentsPage() {
             </div>
 
             {/* Submissions table */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
                 <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: isAdmin ? 980 : 900 }}>
                         <thead>
-                            <tr style={{ background: '#FAFBFC', borderBottom: `1px solid ${C.border}` }}>
+                            <tr style={{ background: '#F7F9FD', borderBottom: `1px solid ${C.border}` }}>
                                 {[
                                     'Sender', 'Participant', 'Package', 'Amount', 'Method', 'Bank', 'Receipt', 'Date', 'Status',
                                     ...(isAdmin ? ['Staff'] : []),
@@ -492,7 +492,7 @@ export default function AdminPaymentsPage() {
                                 const pkg = packages.find(pk => pk.id === p.packageId);
                                 return (
                                     <tr key={p.id} style={{ borderBottom: idx < filtered.length - 1 ? `1px solid ${C.border}` : 'none' }}
-                                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#FAFBFC'}
+                                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#F7F9FD'}
                                         onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}>
                                         <td style={{ padding: '13px 14px' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
@@ -574,8 +574,8 @@ export default function AdminPaymentsPage() {
             {viewPay && (
                 <div style={{ position: 'fixed', inset: 0, zIndex: 1000, background: C.overlay, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
                     onClick={e => { if (e.target === e.currentTarget) setViewPay(null); }}>
-                    <div style={{ background: C.surface, borderRadius: 16, width: '100%', maxWidth: 500, boxShadow: '0 20px 60px rgba(0,0,0,0.18)', overflow: 'hidden', maxHeight: '90vh', display: 'flex', flexDirection: 'column' }}>
-                        <div style={{ padding: '18px 24px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FAFBFC' }}>
+                    <div style={{ background: C.surface, borderRadius: 16, width: '100%', maxWidth: 500, boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)', overflow: 'hidden', maxHeight: '90vh', display: 'flex', flexDirection: 'column' }}>
+                        <div style={{ padding: '18px 24px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F7F9FD' }}>
                             <p style={{ fontSize: 16, fontWeight: 700, color: C.text }}>Payment Details</p>
                             <button onClick={() => setViewPay(null)} style={{ padding: 6, borderRadius: 6, border: 'none', background: 'transparent', cursor: 'pointer', color: C.textMuted }}><X size={18} /></button>
                         </div>
@@ -630,7 +630,7 @@ export default function AdminPaymentsPage() {
                                 </div>
                             )}
                         </div>
-                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#FAFBFC' }}>
+                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#F7F9FD' }}>
                             <button onClick={() => openDecline(viewPay)} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, border: `1px solid ${C.red}40`, background: C.surface, fontSize: 13, fontWeight: 600, color: C.red, cursor: 'pointer' }}>
                                 <XCircle size={15} /> Decline
                             </button>
@@ -648,8 +648,8 @@ export default function AdminPaymentsPage() {
             {declineFor && (
                 <div style={{ position: 'fixed', inset: 0, zIndex: 1100, background: C.overlay, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
                     onClick={e => { if (e.target === e.currentTarget) setDeclineFor(null); }}>
-                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 440, boxShadow: '0 20px 60px rgba(0,0,0,0.18)', padding: 26 }}>
-                        <div style={{ width: 44, height: 44, borderRadius: 12, background: `${C.red}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 440, boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)', padding: 26 }}>
+                        <div style={{ width: 44, height: 44, borderRadius: 16, background: `${C.red}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                             <XCircle size={20} style={{ color: C.red }} />
                         </div>
                         <p style={{ fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 6 }}>Decline payment from {declineFor.senderName}?</p>
@@ -675,14 +675,14 @@ export default function AdminPaymentsPage() {
                     onClick={e => { if (e.target === e.currentTarget) setPkgModal(false); }}>
                     <div style={{ background: C.surface, borderRadius: 16, width: '100%', maxWidth: 580, maxHeight: '92vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 60px rgba(0,0,0,0.2)', overflow: 'hidden' }}>
                         {/* Modal header */}
-                        <div style={{ padding: '18px 24px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FAFBFC' }}>
+                        <div style={{ padding: '18px 24px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F7F9FD' }}>
                             <p style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{pkgEditing ? 'Edit Package' : 'Add New Package'}</p>
                             <button onClick={() => setPkgModal(false)} style={{ padding: 6, borderRadius: 6, border: 'none', background: 'transparent', cursor: 'pointer', color: C.textMuted }}><X size={18} /></button>
                         </div>
 
                         {/* Preview banner */}
                         <div style={{ background: pkgForm.color, padding: '16px 24px', display: 'flex', alignItems: 'center', gap: 14 }}>
-                            <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, overflow: 'hidden' }}>
+                            <div style={{ width: 48, height: 48, borderRadius: 16, background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, overflow: 'hidden' }}>
                                 {pkgForm.logoUrl
                                     ? <img src={pkgForm.logoUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                     : (pkgForm.emoji || '📋')}
@@ -835,7 +835,7 @@ export default function AdminPaymentsPage() {
                             </div>
                         </div>
 
-                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#FAFBFC' }}>
+                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#F7F9FD' }}>
                             <button onClick={() => setPkgModal(false)} style={{ padding: '9px 20px', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, fontSize: 13, fontWeight: 600, color: C.textSec, cursor: 'pointer' }}>Cancel</button>
                             <button onClick={savePkg} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 22px', borderRadius: 8, border: 'none', background: pkgForm.color, color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
                                 <Save size={14} /> {pkgEditing ? 'Save Changes' : 'Create Package'}
@@ -849,8 +849,8 @@ export default function AdminPaymentsPage() {
             {deletePkg && (
                 <div style={{ position: 'fixed', inset: 0, zIndex: 1300, background: C.overlay, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
                     onClick={e => { if (e.target === e.currentTarget) setDeletePkg(null); }}>
-                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 400, padding: 26, boxShadow: '0 20px 60px rgba(0,0,0,0.2)' }}>
-                        <div style={{ width: 48, height: 48, borderRadius: 12, background: `${C.red}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                    <div style={{ background: C.surface, borderRadius: 14, width: '100%', maxWidth: 400, padding: 26, boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)' }}>
+                        <div style={{ width: 48, height: 48, borderRadius: 16, background: `${C.red}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                             <Trash2 size={22} style={{ color: C.red }} />
                         </div>
                         <p style={{ fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 6 }}>Delete &quot;{deletePkg.name}&quot;?</p>

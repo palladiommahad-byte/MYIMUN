@@ -7,13 +7,13 @@ import { useConference, Conversation, Registration } from '@/context/ConferenceC
 import { DEFAULT_DELEGATE_SUPPORT, DelegateSupportData, resolveDelegateSupport } from '@/lib/delegateSupport';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', purple: '#7C5FFF', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', purple: '#B8923F', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
-const AVATAR_COLORS = ['#3B7FFF', '#7C5FFF', '#10B981', '#EC4899', '#F59E0B'];
+const AVATAR_COLORS = ['#1B57E8', '#B8923F', '#10B981', '#EC4899', '#F59E0B'];
 function avatarColor(id: number) { return AVATAR_COLORS[id % AVATAR_COLORS.length]; }
 
 const SUPPORT_FIELDS: Array<{ key: keyof DelegateSupportData; label: string; placeholder: string; type?: string }> = [
@@ -333,7 +333,7 @@ export default function AdminMessagesPage() {
             {/* ── Sidebar ── */}
             <div className="admin-messages-sidebar" style={{ width: 300, display: 'flex', flexDirection: 'column', gap: 12, flexShrink: 0, minHeight: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 22, color: C.text }}>Inbox</h1>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 22, color: C.text }}>Inbox</h1>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         {totalUnread > 0 && (
                             <span style={{ background: C.accent, color: 'white', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999 }}>
@@ -358,7 +358,7 @@ export default function AdminMessagesPage() {
                 </div>
 
                 {/* Chat list */}
-                <div style={{ flex: 1, minHeight: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: C.shadow }}>
+                <div style={{ flex: 1, minHeight: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: C.shadow }}>
                     <div style={{ padding: '8px 10px', borderBottom: `1px solid ${C.border}`, display: 'flex', gap: 4 }}>
                         {([['all', 'All'], ['direct', 'Delegates'], ['group', 'Groups']] as const).map(([value, label]) => {
                             const active = listFilter === value;
@@ -424,16 +424,16 @@ export default function AdminMessagesPage() {
             </div>
 
             {/* ── Detail pane ── */}
-            <div className="admin-messages-pane" style={{ flex: 1, minHeight: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: C.shadow }}>
+            <div className="admin-messages-pane" style={{ flex: 1, minHeight: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, display: 'flex', flexDirection: 'column', overflow: 'hidden', boxShadow: C.shadow }}>
                 {composeOpen ? (
                     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: C.surface }}>
-                        <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FAFBFC' }}>
+                        <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F7F9FD' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                                 <button className="admin-mobile-back" onClick={() => setMobilePane('list')} title="Back to inbox"
                                     style={{ width: 34, height: 34, alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, cursor: 'pointer', flexShrink: 0 }}>
                                     <ArrowLeft size={16} />
                                 </button>
-                                <div style={{ width: 42, height: 42, borderRadius: 12, background: `${C.accent}12`, color: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                <div style={{ width: 42, height: 42, borderRadius: 16, background: `${C.accent}12`, color: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                                     <MessageSquare size={20} />
                                 </div>
                                 <div>
@@ -523,7 +523,7 @@ export default function AdminMessagesPage() {
                 ) : selected ? (
                     <>
                         {/* Header */}
-                        <div style={{ padding: '14px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FAFBFC', gap: 12 }}>
+                        <div style={{ padding: '14px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#F7F9FD', gap: 12 }}>
                             <div className="admin-message-header" style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                                 <button className="admin-mobile-back" onClick={() => setMobilePane('list')} title="Back to inbox"
                                     style={{ width: 34, height: 34, alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, cursor: 'pointer', flexShrink: 0 }}>
@@ -609,7 +609,7 @@ export default function AdminMessagesPage() {
                                 </div>
 
                                 {/* Reply box */}
-                                <div style={{ padding: '12px 16px', borderTop: `1px solid ${C.border}`, background: '#FAFBFC', flexShrink: 0 }}>
+                                <div style={{ padding: '12px 16px', borderTop: `1px solid ${C.border}`, background: '#F7F9FD', flexShrink: 0 }}>
                                     <form onSubmit={handleSend} style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
                                         <div style={{ flex: 1, border: `1px solid ${C.border}`, borderRadius: 10, overflow: 'hidden', background: C.surface }}>
                                             <textarea value={replyText} onChange={e => setReplyText(e.target.value)} onKeyDown={handleKeyDown}
@@ -694,7 +694,7 @@ export default function AdminMessagesPage() {
             </div>
             {supportOpen && (
                 <div role="dialog" aria-modal="true" aria-label="Delegate support contact details" style={{ position: 'fixed', inset: 0, zIndex: 120, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, background: 'rgba(17,24,39,0.42)' }}>
-                    <div style={{ width: '100%', maxWidth: 620, background: C.surface, borderRadius: 12, boxShadow: '0 20px 60px rgba(0,0,0,0.22)', overflow: 'hidden' }}>
+                    <div style={{ width: '100%', maxWidth: 620, background: C.surface, borderRadius: 16, boxShadow: '0 20px 60px rgba(0,0,0,0.22)', overflow: 'hidden' }}>
                         <div style={{ padding: '18px 20px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 }}>
                             <div><p style={{ fontSize: 16, fontWeight: 700, color: C.text }}>Delegate Support Contact Details</p><p style={{ fontSize: 12.5, color: C.textSec, marginTop: 3 }}>Shown on the delegate Contact Support page. WhatsApp is managed in Settings.</p></div>
                             <button type="button" onClick={() => setSupportOpen(false)} title="Close" style={{ width: 30, height: 30, borderRadius: 7, border: 'none', background: 'transparent', color: C.textMuted, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><X size={18} /></button>
@@ -706,7 +706,7 @@ export default function AdminMessagesPage() {
                                     style={{ width: '100%', padding: '9px 11px', boxSizing: 'border-box', borderRadius: 8, border: `1px solid ${C.border}`, color: C.text, fontSize: 13, outline: 'none' }} />
                             </label>)}
                         </div>
-                        <div style={{ padding: '14px 20px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#FAFBFC' }}>
+                        <div style={{ padding: '14px 20px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#F7F9FD' }}>
                             <button type="button" onClick={() => setSupportOpen(false)} disabled={supportSaving} style={{ padding: '9px 16px', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
                             <button type="button" onClick={saveSupport} disabled={supportSaving} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 8, border: 'none', background: C.accent, color: 'white', fontSize: 13, fontWeight: 700, cursor: supportSaving ? 'wait' : 'pointer' }}><Save size={14} /> {supportSaving ? 'Saving...' : 'Save Details'}</button>
                         </div>

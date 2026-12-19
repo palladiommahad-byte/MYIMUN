@@ -76,7 +76,7 @@ export default function ContactPage() {
                         </motion.div>
                         {conferenceSettings.whatsappSupportEnabled && phoneDigits(whatsappPhone) && (
                             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                                <a href={whatsappHref(whatsappPhone, 'Hello MYIMUN Secretariat, I would like more information.')} target="_blank" rel="noopener noreferrer">
+                                <a href={whatsappHref(whatsappPhone, 'Hello MGMUN Secretariat, I would like more information.')} target="_blank" rel="noopener noreferrer">
                                     <MessageCircle size={18} /> WhatsApp: {whatsappPhone}
                                 </a>
                                 <p>{content.whatsappNote}</p>

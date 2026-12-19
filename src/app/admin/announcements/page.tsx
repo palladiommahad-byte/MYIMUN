@@ -6,10 +6,10 @@ import { useToast } from '@/components/ui/Toast';
 import { useConference } from '@/context/ConferenceContext';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', amber: '#F59E0B', green: '#10B981', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', amber: '#F59E0B', green: '#10B981', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const AUDIENCES = [
@@ -58,14 +58,14 @@ export default function AdminAnnouncementsPage() {
 
             {/* Header */}
             <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Broadcasts
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Send targeted announcements that appear on delegates&apos; dashboards instantly.</p>
             </div>
 
             {/* Compose card */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24, boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 24, boxShadow: C.shadow }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
                     <div style={{ width: 32, height: 32, borderRadius: 8, background: `${C.accent}15`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <Megaphone size={15} style={{ color: C.accent }} />
@@ -132,7 +132,7 @@ export default function AdminAnnouncementsPage() {
                         disabled={sending}
                         className="flex items-center gap-2 font-semibold text-sm text-white"
                         style={{ background: C.accent, padding: '10px 22px', borderRadius: 8, boxShadow: `0 2px 8px ${C.accent}40`, opacity: sending ? 0.7 : 1, cursor: sending ? 'default' : 'pointer', border: 'none' }}
-                        onMouseEnter={e => { if (!sending) (e.currentTarget as HTMLElement).style.background = '#2C6FEF'; }}
+                        onMouseEnter={e => { if (!sending) (e.currentTarget as HTMLElement).style.background = '#1447C9'; }}
                         onMouseLeave={e => { if (!sending) (e.currentTarget as HTMLElement).style.background = C.accent; }}
                     >
                         {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} {sending ? 'Sending…' : 'Broadcast Now'}

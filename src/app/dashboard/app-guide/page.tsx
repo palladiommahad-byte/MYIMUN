@@ -24,19 +24,19 @@ import { useAuth } from '@/auth/AuthContext';
 import { useConference } from '@/context/ConferenceContext';
 
 const C = {
-    bg: '#F4F5F7',
+    bg: '#F3F6FB',
     surface: '#FFFFFF',
-    border: '#E4E8EF',
-    text: '#111827',
-    textSec: '#6B7280',
-    textMuted: '#9CA3AF',
-    accent: '#3B7FFF',
+    border: '#E3E8F2',
+    text: '#0B1B3D',
+    textSec: '#5D6A82',
+    textMuted: '#8A96AD',
+    accent: '#1B57E8',
     green: '#10B981',
     amber: '#F59E0B',
-    purple: '#7C5FFF',
+    purple: '#B8923F',
     cyan: '#06B6D4',
     red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 type GuideStep = {
@@ -64,14 +64,14 @@ function ScreenPreview({ type, title, accent }: { type: GuideStep['preview']; ti
 
     return (
         <div className="guide-screen" style={{ border: `1px solid ${C.border}`, borderRadius: 8, overflow: 'hidden', background: C.surface, boxShadow: `inset 0 0 0 1px ${accent}08` }}>
-            <div style={{ height: 22, background: '#FAFBFC', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: 5, padding: '0 9px' }}>
+            <div style={{ height: 22, background: '#F7F9FD', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: 5, padding: '0 9px' }}>
                 {[C.red, C.amber, C.green].map(color => <span key={color} style={{ width: 6, height: 6, borderRadius: '50%', background: color }} />)}
                 <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 800, color: C.textMuted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{title}</span>
             </div>
             <div style={{ minHeight: 250, background: C.bg, padding: 12, display: 'grid', gap: 10 }}>
                 {type === 'overview' && (
                     <>
-                        <div style={{ borderRadius: 8, padding: 12, background: 'linear-gradient(135deg,#1A3A8F,#3B7FFF)', color: '#fff', position: 'relative', overflow: 'hidden' }}>
+                        <div style={{ borderRadius: 8, padding: 12, background: 'linear-gradient(135deg,#0B1B3D,#1B57E8)', color: '#fff', position: 'relative', overflow: 'hidden' }}>
                             <span style={{ fontSize: 9, fontWeight: 900, background: 'rgba(255,255,255,0.18)', padding: '3px 7px', borderRadius: 999 }}>Overview</span>
                             <p style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15, marginTop: 8 }}>Welcome, Delegate</p>
                             <p style={{ fontSize: 10, opacity: 0.8, marginTop: 5 }}>Status, country assignment, tasks, announcements</p>
@@ -91,8 +91,8 @@ function ScreenPreview({ type, title, accent }: { type: GuideStep['preview']; ti
                 {type === 'events' && (
                     <>
                         <div style={{ borderRadius: 8, background: C.surface, border: `1px solid ${C.border}`, overflow: 'hidden' }}>
-                            <div style={{ height: 58, background: `linear-gradient(135deg, ${accent}, #3B7FFF)`, padding: 10, color: '#fff' }}>
-                                <p style={{ fontSize: 15, fontWeight: 900 }}>MYIMUN Conference</p>
+                            <div style={{ height: 58, background: `linear-gradient(135deg, ${accent}, #1B57E8)`, padding: 10, color: '#fff' }}>
+                                <p style={{ fontSize: 15, fontWeight: 900 }}>MGMUN Conference</p>
                                 <p style={{ fontSize: 10, opacity: 0.82, marginTop: 3 }}>Dates, venue, guide and agenda</p>
                             </div>
                             <div style={{ padding: 9, display: 'grid', gap: 6 }}>{bar(92)}{bar(64)}{bar(38, accent)}</div>
@@ -145,7 +145,7 @@ function ScreenPreview({ type, title, accent }: { type: GuideStep['preview']; ti
                 {type === 'committee' && (
                     <>
                         <div style={{ borderRadius: 8, background: C.surface, border: `1px solid ${C.border}`, padding: 10, display: 'grid', gridTemplateColumns: '44px 1fr', gap: 10, alignItems: 'center' }}>
-                            <span style={{ width: 42, height: 42, borderRadius: 12, background: `${accent}18` }} />
+                            <span style={{ width: 42, height: 42, borderRadius: 16, background: `${accent}18` }} />
                             <div style={{ display: 'grid', gap: 6 }}>
                                 <p style={{ fontSize: 12, fontWeight: 900, color: C.text }}>Committee Application</p>
                                 {bar(84)}{bar(56)}
@@ -363,13 +363,13 @@ export default function AppGuidePage() {
             `}</style>
 
             <section className="guide-hero">
-                <div className="guide-hero-copy" style={{ position: 'relative', overflow: 'hidden', borderRadius: 12, padding: '28px 26px', color: '#fff', background: 'linear-gradient(135deg, #1A3A8F 0%, #3B7FFF 58%, #06B6D4 100%)', boxShadow: C.shadow }}>
-                    <Image src="/assets/MYIMUN-BLUE-LOGO-VERTICAL.png" alt="" width={150} height={150} style={{ position: 'absolute', right: 24, bottom: -18, width: 150, height: 'auto', opacity: 0.16, filter: 'brightness(0) invert(1)', pointerEvents: 'none' }} />
+                <div className="guide-hero-copy app-hero" style={{ position: 'relative', overflow: 'hidden', borderRadius: 16, padding: '28px 26px', color: '#fff', background: 'linear-gradient(135deg, #0B1B3D 0%, #1B57E8 58%, #06B6D4 100%)', boxShadow: C.shadow }}>
+                    <Image src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" width={150} height={150} style={{ position: 'absolute', right: 24, bottom: -18, width: 150, height: 'auto', opacity: 0.16, pointerEvents: 'none' }} />
                     <div style={{ position: 'relative', zIndex: 1, maxWidth: 620 }}>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 10px', borderRadius: 999, background: 'rgba(255,255,255,0.16)', fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
                             <BookOpen size={14} /> Delegate App Guide
                         </span>
-                        <h1 className="guide-title" style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 32, lineHeight: 1.18, fontWeight: 800, marginBottom: 10 }}>
+                        <h1 className="guide-title app-hero-title" style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 32, lineHeight: 1.18, fontWeight: 800, marginBottom: 10 }}>
                             Know what to do next, before messaging the secretariat.
                         </h1>
                         <p style={{ fontSize: 14.5, lineHeight: 1.65, color: 'rgba(255,255,255,0.84)', maxWidth: 560 }}>
@@ -378,9 +378,9 @@ export default function AppGuidePage() {
                     </div>
                 </div>
 
-                <div style={{ borderRadius: 12, background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow, padding: 18, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
+                <div style={{ borderRadius: 16, background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow, padding: 18, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <div style={{ width: 44, height: 44, borderRadius: 12, background: `${C.green}16`, color: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        <div style={{ width: 44, height: 44, borderRadius: 16, background: `${C.green}16`, color: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                             <ShieldCheck size={22} />
                         </div>
                         <div>
@@ -411,7 +411,7 @@ export default function AppGuidePage() {
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
                     <div>
                         <p style={{ fontSize: 12, fontWeight: 800, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em' }}>Step By Step</p>
-                        <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 22, fontWeight: 800, color: C.text, marginTop: 3 }}>Platform Flow</h2>
+                        <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 22, fontWeight: 800, color: C.text, marginTop: 3 }}>Platform Flow</h2>
                     </div>
                     <Link href="/dashboard/events" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 14px', borderRadius: 8, background: C.surface, border: `1px solid ${C.border}`, color: C.accent, fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>
                         Start With Events <ArrowRight size={14} />
@@ -422,7 +422,7 @@ export default function AppGuidePage() {
                     {steps.map(step => {
                         const status = statusLabel(step.status);
                         return (
-                            <article key={step.number} className="guide-step-card" style={{ borderRadius: 12, background: C.surface, border: `1px solid ${step.status === 'current' ? step.accent : C.border}`, boxShadow: C.shadow, padding: 16, display: 'grid', gap: 13 }}>
+                            <article key={step.number} className="guide-step-card" style={{ borderRadius: 16, background: C.surface, border: `1px solid ${step.status === 'current' ? step.accent : C.border}`, boxShadow: C.shadow, padding: 16, display: 'grid', gap: 13 }}>
                                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                                         <div style={{ width: 40, height: 40, borderRadius: 11, background: `${step.accent}14`, color: step.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -430,7 +430,7 @@ export default function AppGuidePage() {
                                         </div>
                                         <div style={{ minWidth: 0 }}>
                                             <p style={{ fontSize: 11, fontWeight: 800, color: step.accent, letterSpacing: '0.06em' }}>{step.number}</p>
-                                            <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 16, fontWeight: 800, color: C.text }}>{step.title}</h3>
+                                            <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 16, fontWeight: 800, color: C.text }}>{step.title}</h3>
                                         </div>
                                     </div>
                                     <span style={{ fontSize: 11, fontWeight: 800, color: step.status === 'done' ? C.green : step.status === 'locked' ? C.textMuted : step.accent, background: step.status === 'done' ? `${C.green}12` : step.status === 'locked' ? C.bg : `${step.accent}12`, padding: '4px 9px', borderRadius: 999, whiteSpace: 'nowrap' }}>
@@ -448,19 +448,19 @@ export default function AppGuidePage() {
                 </div>
             </section>
 
-            <section style={{ borderRadius: 12, background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow, padding: 18 }}>
+            <section style={{ borderRadius: 16, background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow, padding: 18 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
                     <div style={{ width: 42, height: 42, borderRadius: 11, background: `${C.amber}16`, color: C.amber, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <HelpCircle size={21} />
                     </div>
                     <div>
-                        <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 18, fontWeight: 800, color: C.text }}>Before Sending A Message</h2>
+                        <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 800, color: C.text }}>Before Sending A Message</h2>
                         <p style={{ fontSize: 12.5, color: C.textSec, marginTop: 2 }}>Use this checklist to reduce repeated support requests.</p>
                     </div>
                 </div>
                 <div className="guide-support">
                     {supportChecks.map(item => (
-                        <div key={item.title} style={{ borderRadius: 10, border: `1px solid ${C.border}`, padding: 13, background: '#FAFBFC', minWidth: 0 }}>
+                        <div key={item.title} style={{ borderRadius: 10, border: `1px solid ${C.border}`, padding: 13, background: '#F7F9FD', minWidth: 0 }}>
                             <item.Icon size={18} style={{ color: C.accent, marginBottom: 10 }} />
                             <p style={{ fontSize: 13.5, fontWeight: 800, color: C.text, marginBottom: 4 }}>{item.title}</p>
                             <p style={{ fontSize: 12.5, lineHeight: 1.5, color: C.textSec }}>{item.text}</p>
@@ -469,12 +469,12 @@ export default function AppGuidePage() {
                 </div>
             </section>
 
-            <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: 14, alignItems: 'center', borderRadius: 12, background: '#111827', color: '#fff', padding: '18px 20px', overflow: 'hidden' }}>
+            <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: 14, alignItems: 'center', borderRadius: 16, background: '#0B1B3D', color: '#fff', padding: '18px 20px', overflow: 'hidden' }}>
                 <div style={{ minWidth: 0 }}>
                     <p style={{ fontSize: 15, fontWeight: 800, marginBottom: 4 }}>Still stuck?</p>
                     <p style={{ fontSize: 13, lineHeight: 1.55, color: 'rgba(255,255,255,0.72)' }}>Send one message with your full name, topic, and the exact page where you need help.</p>
                 </div>
-                <Link href="/dashboard/messages" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '10px 14px', borderRadius: 8, background: '#fff', color: '#111827', textDecoration: 'none', fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap' }}>
+                <Link href="/dashboard/messages" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '10px 14px', borderRadius: 8, background: '#fff', color: '#0B1B3D', textDecoration: 'none', fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap' }}>
                     Message Support <MessageSquare size={14} />
                 </Link>
             </section>

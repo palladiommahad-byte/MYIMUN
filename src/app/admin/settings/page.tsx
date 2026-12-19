@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Save, Plus, Trash2, Mail, User, Shield, Edit2, Loader2, KeyRound, MessageCircle } from 'lucide-react';
+import { Save, Plus, Trash2, Mail, User, Shield, Edit2, Loader2, KeyRound, MessageCircle, Wrench, ExternalLink, X } from 'lucide-react';
+import { moroccoNowInputValue, parseMoroccoDateTime, siteMaintenanceState } from '@/lib/siteMaintenance';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/auth/AuthContext';
 import { useConference, ConferenceSettings } from '@/context/ConferenceContext';
@@ -9,11 +10,11 @@ import { ADMIN_PAGES } from '@/lib/adminPages';
 import { phoneDigits } from '@/lib/contactLinks';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    purple: '#7C5FFF',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    purple: '#B8923F',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 interface StaffMember {
@@ -48,7 +49,7 @@ async function send(method: string, url: string, body?: unknown) {
 function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
     return (
         <button type="button" onClick={onClick} role="switch" aria-checked={on} style={{
-            width: 44, height: 24, borderRadius: 12, position: 'relative', cursor: 'pointer', flexShrink: 0,
+            width: 44, height: 24, borderRadius: 16, position: 'relative', cursor: 'pointer', flexShrink: 0,
             background: on ? C.green : C.border, transition: 'background .2s', border: 'none', padding: 0,
         }}>
             <div style={{
@@ -76,7 +77,7 @@ function StaffTable({ members, onEdit, onDelete }: { members: StaffMember[]; onE
         <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                    <tr style={{ background: '#FAFBFC', borderBottom: `1px solid ${C.border}` }}>
+                    <tr style={{ background: '#F7F9FD', borderBottom: `1px solid ${C.border}` }}>
                         {['Name', 'Access', 'Status', 'Action'].map((h, i) => (
                             <th key={h} style={{
                                 padding: '9px 16px', fontSize: 11, fontWeight: 600, color: C.textMuted,
@@ -90,7 +91,7 @@ function StaffTable({ members, onEdit, onDelete }: { members: StaffMember[]; onE
                     {members.map((m, idx) => (
                         <tr key={m.id}
                             style={{ borderBottom: idx < members.length - 1 ? `1px solid ${C.border}` : 'none' }}
-                            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#FAFBFC'}
+                            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#F7F9FD'}
                             onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}
                         >
                             <td style={{ padding: '12px 16px' }}>
@@ -203,7 +204,21 @@ export default function AdminSettingsPage() {
             showToast('Enter a valid WhatsApp number or disable WhatsApp support.', 'error');
             return;
         }
+        const returnAt = parseMoroccoDateTime(settingsForm.siteMaintenanceUntil);
+        if (settingsForm.siteMaintenance && returnAt === null) {
+            showToast('Choose when the website will be back online — visitors see a countdown to that time.', 'error');
+            return;
+        }
+        if (settingsForm.siteMaintenance && returnAt !== null && returnAt <= Date.now()) {
+            showToast('The "back online" time has already passed. Pick a future date and time.', 'error');
+            return;
+        }
         updateConferenceSettings(settingsForm);
+        if (settingsForm.siteMaintenance !== conferenceSettings.siteMaintenance) {
+            showToast(settingsForm.siteMaintenance
+                ? 'Website Maintenance is on. Visitors now see the maintenance page.'
+                : 'Website Maintenance is off. The website is public again.', 'info');
+        }
         if (settingsForm.registrationOpen !== conferenceSettings.registrationOpen) {
             showToast(settingsForm.registrationOpen
                 ? 'Registration is now open. Delegates can submit new registrations.'
@@ -322,7 +337,7 @@ export default function AdminSettingsPage() {
 
             {/* Header */}
             <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Conference Settings
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>General configuration and master switches.</p>
@@ -408,7 +423,7 @@ export default function AdminSettingsPage() {
             )}
 
             {/* Config card */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 24, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 20 }}>
 
                 {/* Registration status */}
                 <div>
@@ -440,7 +455,7 @@ export default function AdminSettingsPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     <SettingRow title="Allow Position Paper Uploads" sub="Delegates can submit their papers." on={settingsForm.allowPaperUploads} onToggle={() => toggleSetting('allowPaperUploads')} />
                     <SettingRow title="Public Schedule" sub="Visible to non-logged in users." on={settingsForm.publicSchedule} onToggle={() => toggleSetting('publicSchedule')} />
-                    <SettingRow title="System Maintenance Mode" sub="Disable access for standard users." on={settingsForm.maintenanceMode} onToggle={() => toggleSetting('maintenanceMode')} />
+                    <SettingRow title="Dashboard Maintenance Mode" sub="Block the delegate dashboard for delegates (the public website is controlled below)." on={settingsForm.maintenanceMode} onToggle={() => toggleSetting('maintenanceMode')} />
                 </div>
 
                 <div style={{ height: 1, background: C.border }} />
@@ -454,14 +469,103 @@ export default function AdminSettingsPage() {
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                         boxShadow: `0 2px 8px ${C.accent}40`, opacity: isDirty ? 1 : 0.5,
                     }}
-                    onMouseEnter={e => { if (isDirty) (e.currentTarget as HTMLElement).style.background = '#2C6FEF'; }}
+                    onMouseEnter={e => { if (isDirty) (e.currentTarget as HTMLElement).style.background = '#1447C9'; }}
                     onMouseLeave={e => { if (isDirty) (e.currentTarget as HTMLElement).style.background = C.accent; }}
                 >
                     <Save size={15} /> Save Configuration
                 </button>
             </div>
 
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 18 }}>
+            {/* ── Website Maintenance ── */}
+            {(() => {
+                const state = siteMaintenanceState(settingsForm);
+                const status = !settingsForm.siteMaintenance
+                    ? { label: 'Off — website is public', color: C.green }
+                    : state.active
+                        ? { label: 'On — visitors see the maintenance page', color: '#B8923F' }
+                        : { label: 'Return time passed — website is public', color: C.red };
+                return (
+                    <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 24, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 18 }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
+                            <div style={{ width: 36, height: 36, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#B8923F1A', color: '#B8923F', flexShrink: 0 }}>
+                                <Wrench size={18} />
+                            </div>
+                            <div style={{ flex: 1, minWidth: 220 }}>
+                                <h2 style={{ fontSize: 16, fontWeight: 700, color: C.text }}>Website Maintenance</h2>
+                                <p style={{ fontSize: 12.5, color: C.textSec, marginTop: 2 }}>
+                                    Replace the public website with a branded “We&apos;re updating our website” page and a countdown to when it&apos;s back. Staff can still sign in and see the site.
+                                </p>
+                            </div>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, fontSize: 12, fontWeight: 600, color: status.color, background: `${status.color}14`, whiteSpace: 'nowrap' }}>
+                                <span style={{ width: 7, height: 7, borderRadius: '50%', background: status.color }} />
+                                {status.label}
+                            </span>
+                        </div>
+
+                        <div style={{ padding: 14, background: C.bg, borderRadius: 8, border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', gap: 16 }}>
+                            <SettingRow title="Put website in maintenance" sub="Visitors see the maintenance page on every public page (login stays available)." on={settingsForm.siteMaintenance} onToggle={() => toggleSetting('siteMaintenance')} />
+
+                            <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                                <span style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em' }}>Back online on (Morocco time) <span style={{ color: C.red }}>*</span></span>
+                                <div style={{ display: 'flex', gap: 8 }}>
+                                    <input
+                                        type="datetime-local"
+                                        value={settingsForm.siteMaintenanceUntil}
+                                        min={moroccoNowInputValue()}
+                                        onChange={e => setSetting('siteMaintenanceUntil', e.target.value)}
+                                        style={{ flex: 1, minWidth: 0, padding: '10px 12px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 13, color: C.text, background: C.surface, outline: 'none', boxSizing: 'border-box' }}
+                                    />
+                                    {settingsForm.siteMaintenanceUntil && (
+                                        <button type="button" onClick={() => setSetting('siteMaintenanceUntil', '')} title="Clear date" aria-label="Clear the return date"
+                                            style={{ width: 40, flexShrink: 0, border: `1px solid ${C.border}`, borderRadius: 8, background: C.surface, color: C.textSec, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                            <X size={15} />
+                                        </button>
+                                    )}
+                                </div>
+                                <span style={{ fontSize: 11.5, color: C.textMuted }}>
+                                    {settingsForm.siteMaintenanceUntil
+                                        ? 'The page counts down to this time, then the website reopens automatically.'
+                                        : 'Required while maintenance is on — visitors see a countdown to this time.'}
+                                </span>
+                            </label>
+
+                            <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                                <span style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em' }}>Message to visitors (optional)</span>
+                                <textarea
+                                    rows={3}
+                                    maxLength={400}
+                                    value={settingsForm.siteMaintenanceMessage}
+                                    onChange={e => setSetting('siteMaintenanceMessage', e.target.value)}
+                                    placeholder="Please check back later. Thank you for using MGMUN."
+                                    style={{ width: '100%', padding: '10px 12px', border: `1px solid ${C.border}`, borderRadius: 8, fontSize: 13, color: C.text, background: C.surface, outline: 'none', boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }}
+                                />
+                                <span style={{ fontSize: 11.5, color: C.textMuted }}>Leave empty to use the default: “Please check back later. Thank you for using MGMUN.”</span>
+                            </label>
+                        </div>
+
+                        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                            <button
+                                onClick={saveSettings}
+                                disabled={!isDirty}
+                                style={{
+                                    flex: '1 1 200px', padding: '11px 0', borderRadius: 8, border: 'none', cursor: isDirty ? 'pointer' : 'default',
+                                    background: C.accent, color: 'white', fontSize: 14, fontWeight: 600,
+                                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, opacity: isDirty ? 1 : 0.5,
+                                }}
+                            >
+                                <Save size={15} /> Save Maintenance Settings
+                            </button>
+                            <a href="/maintenance" target="_blank" rel="noopener noreferrer"
+                                title={isDirty ? 'Save first to preview your latest changes' : 'Open the maintenance page in a new tab'}
+                                style={{ flex: '0 0 auto', padding: '11px 18px', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.text, fontSize: 14, fontWeight: 600, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, textDecoration: 'none' }}>
+                                <ExternalLink size={15} /> Preview page
+                            </a>
+                        </div>
+                    </div>
+                );
+            })()}
+
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 24, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 18 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div style={{ width: 36, height: 36, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${C.green}12`, color: C.green }}>
                         <MessageCircle size={18} />
@@ -512,7 +616,7 @@ export default function AdminSettingsPage() {
                 <>
                     <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                         <div>
-                            <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 20, color: C.text, marginBottom: 4 }}>
+                            <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 20, color: C.text, marginBottom: 4 }}>
                                 Staff Management
                             </h2>
                             <p style={{ fontSize: 14, color: C.textSec }}>Create staff accounts and choose exactly which admin pages each person can access.</p>
@@ -534,8 +638,8 @@ export default function AdminSettingsPage() {
                     ) : (
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                             {/* Secretaries */}
-                            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
-                                <div style={{ padding: '14px 16px', borderBottom: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
+                                <div style={{ padding: '14px 16px', borderBottom: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', alignItems: 'center', gap: 8 }}>
                                     <User size={15} style={{ color: C.accent }} />
                                     <span style={{ fontSize: 14, fontWeight: 600, color: C.text }}>Secretaries</span>
                                 </div>
@@ -546,8 +650,8 @@ export default function AdminSettingsPage() {
                             </div>
 
                             {/* Managers */}
-                            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
-                                <div style={{ padding: '14px 16px', borderBottom: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
+                                <div style={{ padding: '14px 16px', borderBottom: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', alignItems: 'center', gap: 8 }}>
                                     <Shield size={15} style={{ color: C.purple }} />
                                     <span style={{ fontSize: 14, fontWeight: 600, color: C.text }}>Managers</span>
                                 </div>
@@ -687,7 +791,7 @@ export default function AdminSettingsPage() {
                             >Cancel</button>
                             <button onClick={handleSaveMember} disabled={saving}
                                 style={{ flex: 1, padding: '10px 0', borderRadius: 8, border: 'none', background: C.accent, color: 'white', fontSize: 14, fontWeight: 600, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1, boxShadow: `0 2px 8px ${C.accent}40` }}
-                                onMouseEnter={e => { if (!saving) (e.currentTarget as HTMLElement).style.background = '#2C6FEF'; }}
+                                onMouseEnter={e => { if (!saving) (e.currentTarget as HTMLElement).style.background = '#1447C9'; }}
                                 onMouseLeave={e => { if (!saving) (e.currentTarget as HTMLElement).style.background = C.accent; }}
                             >{saving ? 'Saving…' : editingMember ? 'Save Changes' : 'Add Member'}</button>
                         </div>

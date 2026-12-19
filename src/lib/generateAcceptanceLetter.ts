@@ -32,5 +32,5 @@ export async function generateAcceptanceLetterPDF(data: LetterData & { filename?
     const imgData = canvas.toDataURL('image/jpeg', 0.98);
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     pdf.addImage(imgData, 'JPEG', 0, 0, pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight());
-    pdf.save(data.filename || `MYIMUN-Acceptance-${data.delegateName.replace(/\s+/g, '-')}.pdf`);
+    pdf.save(data.filename || `MGMUN-Acceptance-${data.delegateName.replace(/\s+/g, '-')}.pdf`);
 }

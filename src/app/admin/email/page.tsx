@@ -11,10 +11,10 @@ import { useToast } from '@/components/ui/Toast';
 import { EMAIL_UPDATED_EVENT } from '@/context/ConferenceContext';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', orange: '#F59E0B', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', orange: '#F59E0B', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 type Recipient = { name?: string; email: string; delivery?: 'to' | 'bcc'; delegateId?: string };
@@ -576,7 +576,7 @@ export default function AdminEmailPage() {
             <aside className="admin-email-sidebar" style={{ width: 330, display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                     <div>
-                        <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 800, fontSize: 23, color: C.text }}>Email</h1>
+                        <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 23, color: C.text }}>Email</h1>
                         <p style={{ fontSize: 12.5, color: C.textSec, marginTop: 2 }}>{fromAddress}</p>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -655,7 +655,7 @@ export default function AdminEmailPage() {
             <section className="admin-email-pane" style={{ minWidth: 0, background: C.surface, border: `1px solid ${C.border}`, borderRadius: 10, boxShadow: C.shadow, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 {composeOpen ? (
                     <form onSubmit={sendCompose} style={{ height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-                        <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                        <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                                 <button type="button" className="admin-email-mobile-back" onClick={() => setMobilePane('list')} title="Back to email"
                                     style={{ width: 34, height: 34, alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, cursor: 'pointer', flexShrink: 0 }}>
@@ -716,8 +716,8 @@ export default function AdminEmailPage() {
                                 <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setBulkPickerOpen(false); }}
                                     style={{ position: 'fixed', inset: 0, zIndex: 1200, padding: 16, background: 'rgba(17,24,39,0.38)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                     <section role="dialog" aria-modal="true" aria-labelledby="bulk-picker-title"
-                                        style={{ width: '100%', maxWidth: 680, maxHeight: 'min(720px, calc(100vh - 32px))', border: `1px solid ${C.border}`, borderRadius: 10, overflow: 'hidden', background: C.surface, boxShadow: '0 24px 70px rgba(17,24,39,0.22)', display: 'flex', flexDirection: 'column' }}>
-                                        <div className="admin-email-batch-toolbar" style={{ padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottom: `1px solid ${C.border}`, background: '#FAFBFC' }}>
+                                        style={{ width: '100%', maxWidth: 680, maxHeight: 'min(720px, calc(100vh - 32px))', border: `1px solid ${C.border}`, borderRadius: 10, overflow: 'hidden', background: C.surface, boxShadow: '0 30px 70px -20px rgba(11,27,61,0.45)', display: 'flex', flexDirection: 'column' }}>
+                                        <div className="admin-email-batch-toolbar" style={{ padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottom: `1px solid ${C.border}`, background: '#F7F9FD' }}>
                                             <div>
                                                 <p id="bulk-picker-title" style={{ fontSize: 14, fontWeight: 800, color: C.text }}>Choose registered delegates</p>
                                                 <p style={{ fontSize: 11.5, color: C.textSec, marginTop: 2 }}>
@@ -790,7 +790,7 @@ export default function AdminEmailPage() {
                                                 );
                                             })}
                                         </div>
-                                        <div style={{ padding: '12px 16px', borderTop: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                                        <div style={{ padding: '12px 16px', borderTop: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                                             <span style={{ fontSize: 12, color: C.textSec }}>{selectedBulkIds.size} delegate{selectedBulkIds.size === 1 ? '' : 's'} ready as BCC</span>
                                             <button type="button" onClick={() => setBulkPickerOpen(false)}
                                                 style={{ minHeight: 36, padding: '8px 16px', borderRadius: 8, border: 'none', background: C.accent, color: '#fff', fontSize: 12.5, fontWeight: 800, cursor: 'pointer' }}>
@@ -845,7 +845,7 @@ export default function AdminEmailPage() {
                                 </div>
                             </div>
 
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 9, padding: 12, borderRadius: 8, border: `1px solid ${C.border}`, background: '#FAFBFC' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 9, padding: 12, borderRadius: 8, border: `1px solid ${C.border}`, background: '#F7F9FD' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                                     <span style={{ fontSize: 11, fontWeight: 800, color: C.textMuted, textTransform: 'uppercase' }}>Email Media</span>
                                     <label title="Upload email image"
@@ -928,7 +928,7 @@ export default function AdminEmailPage() {
                             </div>
                         </div>
 
-                        <div style={{ padding: '14px 20px', borderTop: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
+                        <div style={{ padding: '14px 20px', borderTop: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
                             <button type="button" onClick={() => setComposeOpen(false)} disabled={composeSaving}
                                 style={{ padding: '10px 16px', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Cancel</button>
                             <button type="submit" disabled={composeSaving || configured === false}
@@ -940,7 +940,7 @@ export default function AdminEmailPage() {
                     </form>
                 ) : selected ? (
                     <>
-                        <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                        <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                                 <button type="button" className="admin-email-mobile-back" onClick={() => setMobilePane('list')} title="Back to email"
                                     style={{ width: 34, height: 34, alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, cursor: 'pointer', flexShrink: 0 }}>
@@ -966,7 +966,7 @@ export default function AdminEmailPage() {
                                 const outbound = message.direction === 'outbound';
                                 return (
                                     <div key={message.id} style={{ display: 'flex', justifyContent: outbound ? 'flex-end' : 'flex-start' }}>
-                                        <div className="admin-email-message" style={{ maxWidth: '76%', padding: '12px 14px', borderRadius: 12, borderTopRightRadius: outbound ? 3 : 12, borderTopLeftRadius: outbound ? 12 : 3, background: outbound ? C.accent : C.bg, color: outbound ? '#fff' : C.text, border: outbound ? 'none' : `1px solid ${C.border}` }}>
+                                        <div className="admin-email-message" style={{ maxWidth: '76%', padding: '12px 14px', borderRadius: 16, borderTopRightRadius: outbound ? 3 : 12, borderTopLeftRadius: outbound ? 12 : 3, background: outbound ? C.accent : C.bg, color: outbound ? '#fff' : C.text, border: outbound ? 'none' : `1px solid ${C.border}` }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 18, marginBottom: 7, alignItems: 'center' }}>
                                                 <span style={{ fontSize: 11.5, fontWeight: 800, opacity: 0.78 }}>{outbound ? `You to ${message.to.length > 0 ? message.to.map(recipientLabel).join(', ') : `BCC: ${message.bcc.map(recipientLabel).join(', ')}`}` : `${message.fromName || message.fromAddress}`}</span>
                                                 <span style={{ fontSize: 10.5, opacity: 0.65, flexShrink: 0 }}>{formatDate(message.sentAt)}</span>
@@ -987,7 +987,7 @@ export default function AdminEmailPage() {
                             })}
                         </div>
 
-                        <form onSubmit={sendReply} style={{ padding: '12px 16px', borderTop: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', gap: 10, alignItems: 'flex-end' }}>
+                        <form onSubmit={sendReply} style={{ padding: '12px 16px', borderTop: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', gap: 10, alignItems: 'flex-end' }}>
                             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
                                 {replyAttachments.length > 0 && (
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>

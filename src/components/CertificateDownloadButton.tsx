@@ -21,7 +21,7 @@ export function CertificateDownloadButton({ delegateName, eventDate, edition, si
         try {
             await generateCertificatePDF({
                 delegateName, eventDate, edition, signatory, location,
-                filename: `MYIMUN-Certificate-${delegateName.replace(/\s+/g, '-')}.pdf`,
+                filename: `MGMUN-Certificate-${delegateName.replace(/\s+/g, '-')}.pdf`,
             });
         } catch (err) {
             console.error('PDF generation failed:', err);
@@ -39,11 +39,11 @@ export function CertificateDownloadButton({ delegateName, eventDate, edition, si
                 style={{
                     display: 'inline-flex', alignItems: 'center', gap: 8,
                     padding: '11px 24px',
-                    background: loading ? '#9CA3AF' : 'linear-gradient(135deg,#3B7FFF 0%,#7C5FFF 100%)',
+                    background: loading ? '#9CA3AF' : 'linear-gradient(135deg,#0B1B3D 0%,#1B57E8 100%)',
                     color: '#FFFFFF', border: 'none', borderRadius: 10,
                     fontFamily: '"Inter",sans-serif', fontSize: 14, fontWeight: 600,
                     cursor: loading ? 'not-allowed' : 'pointer',
-                    boxShadow: loading ? 'none' : '0 4px 14px rgba(59,127,255,0.35)',
+                    boxShadow: loading ? 'none' : '0 4px 14px rgba(27, 87, 232,0.35)',
                     transition: 'all 0.2s ease',
                 }}>
                 {loading ? (
@@ -72,7 +72,7 @@ export function CertificatePreview({ delegateName, eventDate, edition, signatory
     return (
         <div style={{
             width: 1200 * scale, height: 849 * scale, overflow: 'hidden',
-            borderRadius: 12, border: '1px solid #E4E8EF', boxShadow: '0 4px 24px rgba(0,0,0,0.10)',
+            borderRadius: 12, border: '1px solid #E3E8F2', boxShadow: '0 4px 24px rgba(0,0,0,0.10)',
             background: '#fff',
         }}>
             <div ref={ref} style={{ width: 1200, height: 849, transform: `scale(${scale})`, transformOrigin: 'top left' }} />

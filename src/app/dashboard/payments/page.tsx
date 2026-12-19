@@ -15,10 +15,10 @@ import { formatMoney } from '@/lib/currency';
 import { RefundSection } from './RefundSection';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const MAX_RECEIPT_MB = 20;
@@ -119,14 +119,14 @@ export default function PaymentsPage() {
 
             {/* Header */}
             <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Payments</h1>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Payments</h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Select your registration package and submit your payment receipt.</p>
             </div>
 
             {/* ── Paid confirmation ── */}
             {paid && (
                 <div style={{ background: `${C.green}10`, border: `1px solid ${C.green}30`, borderRadius: 14, padding: '18px 22px', display: 'flex', alignItems: 'center', gap: 14 }}>
-                    <div style={{ width: 44, height: 44, borderRadius: 12, background: `${C.green}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <div style={{ width: 44, height: 44, borderRadius: 16, background: `${C.green}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <Sparkles size={20} style={{ color: C.green }} />
                     </div>
                     <div>
@@ -143,7 +143,7 @@ export default function PaymentsPage() {
             {showPending && payment && (
                 <div style={{ background: `${C.amber}0E`, border: `1px solid ${C.amber}35`, borderRadius: 14, padding: '20px 22px' }}>
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-                        <div style={{ width: 44, height: 44, borderRadius: 12, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
+                        <div style={{ width: 44, height: 44, borderRadius: 16, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
                             <Clock size={20} style={{ color: C.amber }} />
                         </div>
                         <div style={{ flex: 1 }}>
@@ -173,7 +173,7 @@ export default function PaymentsPage() {
             {/* ── Declined notice ── */}
             {accepted && !paid && payment?.status === 'Declined' && (
                 <div style={{ background: `${C.red}0A`, border: `1px solid ${C.red}30`, borderRadius: 14, padding: '18px 22px', display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-                    <div style={{ width: 44, height: 44, borderRadius: 12, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
+                    <div style={{ width: 44, height: 44, borderRadius: 16, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
                         <XCircle size={20} style={{ color: C.red }} />
                     </div>
                     <div>
@@ -232,7 +232,7 @@ export default function PaymentsPage() {
                                             )}
                                             <div style={{ fontSize: 36, lineHeight: 1, marginBottom: 10 }}>{pkg.emoji}</div>
                                             <p style={{ fontSize: 16, fontWeight: 700, color: '#fff', marginBottom: 4 }}>{pkg.name}</p>
-                                            <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 26, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+                                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 26, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
                                                 {formatMoney(Number(pkg.price), pkg.currency)}
                                                 <span style={{ fontSize: 13, fontWeight: 500, opacity: 0.85 }}> / person</span>
                                             </p>
@@ -275,7 +275,7 @@ export default function PaymentsPage() {
                     {canSubmitPayment && activePackage && (
                         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                             <button onClick={() => setShowForm(true)}
-                                style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '13px 28px', borderRadius: 12, border: 'none', background: activePackage.color, color: '#fff', fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: `0 4px 16px ${activePackage.color}45` }}>
+                                style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '13px 28px', borderRadius: 16, border: 'none', background: activePackage.color, color: '#fff', fontSize: 15, fontWeight: 700, cursor: 'pointer', boxShadow: `0 4px 16px ${activePackage.color}45` }}>
                                 Continue to Payment <ChevronRight size={18} />
                             </button>
                         </div>
@@ -287,7 +287,7 @@ export default function PaymentsPage() {
             {showSubmitForm && activePackage && (
                 <>
                     {/* Selected package summary */}
-                    <div style={{ background: 'linear-gradient(135deg, #1A3A8F, #3B7FFF)', borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', boxShadow: `0 8px 24px ${C.accent}40` }}>
+                    <div style={{ background: 'linear-gradient(135deg, #0B1B3D, #1B57E8)', borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', boxShadow: `0 8px 24px ${C.accent}40` }}>
                         <div style={{ width: 54, height: 54, borderRadius: 14, background: 'rgba(255,255,255,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, flexShrink: 0 }}>
                             {activePackage.emoji}
                         </div>
@@ -297,7 +297,7 @@ export default function PaymentsPage() {
                                 {activePackage.badge && <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'rgba(255,255,255,0.2)', color: '#fff' }}>{activePackage.badge}</span>}
                             </div>
                             <p style={{ fontSize: 16, fontWeight: 700, color: '#fff', marginBottom: 2 }}>{activePackage.name}</p>
-                            <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 28, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 28, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
                                 {formatMoney(Number(activePackage.price), activePackage.currency)}
                             </p>
                         </div>
@@ -308,7 +308,7 @@ export default function PaymentsPage() {
                     </div>
 
                     {/* Admin-configured payment details */}
-                    <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: '18px 20px', boxShadow: C.shadow }}>
+                    <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: '18px 20px', boxShadow: C.shadow }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
                             <Landmark size={15} style={{ color: C.accent }} />
                             <span style={{ fontSize: 13.5, fontWeight: 700, color: C.text }}>Payment Details</span>
@@ -319,7 +319,7 @@ export default function PaymentsPage() {
                                     const active = selectedBank?.id === bank.id;
                                     return (
                                         <button key={bank.id} type="button" onClick={() => setSelectedBankId(bank.id)} aria-checked={active} role="radio"
-                                            style={{ padding: 14, borderRadius: 10, border: `1px solid ${active ? C.accent : C.border}`, background: active ? `${C.accent}08` : '#FAFBFC', textAlign: 'left', cursor: 'pointer', boxShadow: active ? `0 0 0 2px ${C.accent}12` : 'none' }}>
+                                            style={{ padding: 14, borderRadius: 10, border: `1px solid ${active ? C.accent : C.border}`, background: active ? `${C.accent}08` : '#F7F9FD', textAlign: 'left', cursor: 'pointer', boxShadow: active ? `0 0 0 2px ${C.accent}12` : 'none' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 11 }}>
                                                 <div style={{ width: 38, height: 38, borderRadius: 8, background: C.surface, border: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
                                                     {bank.logoKey ? <img src={fileUrl(bank.logoKey)} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 4 }} /> : <Landmark size={18} style={{ color: C.accent }} />}
@@ -387,17 +387,17 @@ export default function PaymentsPage() {
                                 <div onClick={() => fileRef.current?.click()}
                                     onDragOver={e => e.preventDefault()}
                                     onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files?.[0]; if (f) pickFile(f); }}
-                                    style={{ border: `2px dashed ${C.border}`, borderRadius: 12, padding: '26px 20px', textAlign: 'center', cursor: 'pointer', background: C.bg }}
+                                    style={{ border: `2px dashed ${C.border}`, borderRadius: 16, padding: '26px 20px', textAlign: 'center', cursor: 'pointer', background: C.bg }}
                                     onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = C.accent}
                                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = C.border}>
-                                    <div style={{ width: 46, height: 46, borderRadius: 12, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
+                                    <div style={{ width: 46, height: 46, borderRadius: 16, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
                                         <Upload size={20} style={{ color: C.accent }} />
                                     </div>
                                     <p style={{ fontSize: 14, fontWeight: 600, color: C.text }}>Click to upload or drag & drop</p>
                                     <p style={{ fontSize: 12.5, color: C.textMuted, marginTop: 5 }}>PDF or image · Max {MAX_RECEIPT_MB} MB</p>
                                 </div>
                             ) : (
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', borderRadius: 12, background: `${C.green}08`, border: `1px solid ${C.green}30` }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', borderRadius: 16, background: `${C.green}08`, border: `1px solid ${C.green}30` }}>
                                     <div style={{ width: 44, height: 44, borderRadius: 10, background: C.surface, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: C.shadow }}>
                                         {receipt.type === 'application/pdf' ? <FileText size={20} style={{ color: C.red }} /> : <ImageIcon size={20} style={{ color: C.accent }} />}
                                     </div>
@@ -420,7 +420,7 @@ export default function PaymentsPage() {
                             <input type="checkbox" checked={agreedToTerms} onChange={e => setAgreedToTerms(e.target.checked)}
                                 style={{ width: 16, height: 16, marginTop: 2, flexShrink: 0, accentColor: C.accent, cursor: 'pointer' }} />
                             <span style={{ fontSize: 13, color: C.textSec, lineHeight: 1.55 }}>
-                                I have read and agree to MYIMUN&apos;s{' '}
+                                I have read and agree to MGMUN&apos;s{' '}
                                 <Link href="/dashboard/terms" target="_blank" style={{ color: C.accent, fontWeight: 600 }}>Terms &amp; Conditions</Link>.
                                 <span style={{ color: C.red }}> *</span>
                             </span>
@@ -469,7 +469,7 @@ export default function PaymentsPage() {
                                         {paidPkg?.badge && <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'rgba(255,255,255,0.25)', color: '#fff' }}>{paidPkg.badge}</span>}
                                     </div>
                                     <p style={{ fontSize: 17, fontWeight: 700, color: '#fff', marginBottom: 2 }}>{payment.packageName ?? 'Registration Package'}</p>
-                                    <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 24, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+                                    <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 24, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
                                         {formatMoney(payment.amount, paidPkg?.currency ?? paymentSettings.currency)} <span style={{ fontSize: 13, fontWeight: 500, opacity: 0.8 }}>paid</span>
                                     </p>
                                 </div>
@@ -497,7 +497,7 @@ export default function PaymentsPage() {
                             )}
 
                             {/* Payment meta */}
-                            <div style={{ padding: '14px 24px', borderTop: `1px solid ${C.border}`, background: '#FAFBFC', display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+                            <div style={{ padding: '14px 24px', borderTop: `1px solid ${C.border}`, background: '#F7F9FD', display: 'flex', gap: 20, flexWrap: 'wrap' }}>
                                 {[
                                     ['Sender', payment.senderName],
                                     ['Participant', payment.participantName],

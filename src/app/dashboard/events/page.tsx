@@ -9,9 +9,9 @@ import { Countdown } from '@/components/ui/Countdown';
 import { formatMoney } from '@/lib/currency';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444', purple: '#7C5FFF',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444', purple: '#B8923F',
     shadow: '0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06)',
 };
 
@@ -52,7 +52,7 @@ function StarRating({ count }: { count: number }) {
 
 function InfoBadge({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 20px', background: C.surface, borderRadius: 12, border: `1px solid ${C.border}`, flex: 1, minWidth: 140 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 20px', background: C.surface, borderRadius: 16, border: `1px solid ${C.border}`, flex: 1, minWidth: 140 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: C.accent }}>
                 <Icon size={15} />
                 <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: C.textMuted }}>{label}</span>
@@ -78,8 +78,8 @@ function PricingTable({ packages }: { packages: ConferencePackage[] }) {
 
     return (
         <section style={{ background: C.surface, borderRadius: 14, border: `1px solid ${C.border}`, marginBottom: 20, boxShadow: C.shadow, overflow: 'hidden' }}>
-            <div className="event-pricing-header" style={{ padding: '22px 24px 16px', borderBottom: `1px solid ${C.border}`, background: '#FAFBFC' }}>
-                <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div className="event-pricing-header" style={{ padding: '22px 24px 16px', borderBottom: `1px solid ${C.border}`, background: '#F7F9FD' }}>
+                <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
                     <CreditCard size={16} style={{ color: C.accent }} />
                     Pricing & Benefits
                 </h3>
@@ -120,7 +120,7 @@ function PricingTable({ packages }: { packages: ConferencePackage[] }) {
                                         </div>
                                     </td>
                                     <td style={{ padding: '16px 18px', verticalAlign: 'top' }}>
-                                        <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 20, fontWeight: 800, color: pkg.color }}>
+                                        <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 20, fontWeight: 800, color: pkg.color }}>
                                             {formatMoney(Number(pkg.price), pkg.currency)}
                                         </p>
                                         <p style={{ fontSize: 11.5, color: C.textMuted, marginTop: 2 }}>per delegate</p>
@@ -164,7 +164,7 @@ function PricingTable({ packages }: { packages: ConferencePackage[] }) {
                             </div>
 
                             <div className="event-pricing-mobile-price">
-                                <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 21, fontWeight: 800, color: pkg.color }}>
+                                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 21, fontWeight: 800, color: pkg.color }}>
                                     {formatMoney(Number(pkg.price), pkg.currency)}
                                 </p>
                                 <p style={{ fontSize: 11.5, color: C.textMuted }}>per delegate</p>
@@ -222,7 +222,7 @@ function EventDetail({ event }: { event: ConferenceEvent }) {
                 </div>
                 {/* Title */}
                 <div style={{ position: 'absolute', bottom: 24, left: 24, right: 24 }}>
-                    <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: 'white', marginBottom: 6, textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
+                    <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: 'white', marginBottom: 6, textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
                         {event.title}
                     </h2>
                     {event.subtitle && <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.85)' }}>{event.subtitle}</p>}
@@ -247,7 +247,7 @@ function EventDetail({ event }: { event: ConferenceEvent }) {
             {/* Description */}
             {event.description && (
                 <section style={{ background: C.surface, borderRadius: 14, padding: '24px 28px', border: `1px solid ${C.border}`, marginBottom: 20, boxShadow: C.shadow }}>
-                    <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
                         <span style={{ width: 3, height: 18, background: C.accent, borderRadius: 2, display: 'inline-block' }} />
                         About This Conference
                     </h3>
@@ -272,7 +272,7 @@ function EventDetail({ event }: { event: ConferenceEvent }) {
                                 <Hotel size={15} style={{ color: C.accent }} />
                                 <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: C.textMuted }}>Official Hotel</span>
                             </div>
-                            <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text, marginBottom: 6 }}>{event.hotel.name}</h3>
+                            <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text, marginBottom: 6 }}>{event.hotel.name}</h3>
                             <div style={{ marginBottom: 12 }}><StarRating count={event.hotel.stars} /></div>
                             {event.hotel.description && (
                                 <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.65, marginBottom: 14 }}>{event.hotel.description}</p>
@@ -306,7 +306,7 @@ function EventDetail({ event }: { event: ConferenceEvent }) {
             {/* Guidelines */}
             {event.guidelines.filter(g => g.trim()).length > 0 && (
                 <section style={{ background: C.surface, borderRadius: 14, padding: '24px 28px', border: `1px solid ${C.border}`, marginBottom: 20, boxShadow: C.shadow }}>
-                    <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
                         <BookOpen size={16} style={{ color: C.accent }} />
                         Delegate Guidelines
                     </h3>
@@ -327,7 +327,7 @@ function EventDetail({ event }: { event: ConferenceEvent }) {
             {scheduleDays.length > 0 && (
                 <section style={{ background: C.surface, borderRadius: 14, border: `1px solid ${C.border}`, marginBottom: 20, boxShadow: C.shadow, overflow: 'hidden' }}>
                     <div style={{ padding: '24px 28px 0' }}>
-                        <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
                             <Calendar size={16} style={{ color: C.accent }} />
                             Conference Agenda
                         </h3>
@@ -386,7 +386,7 @@ function EventDetail({ event }: { event: ConferenceEvent }) {
             {/* Gallery */}
             {event.galleryUrls.length > 0 && (
                 <section style={{ background: C.surface, borderRadius: 14, padding: '24px 28px', border: `1px solid ${C.border}`, boxShadow: C.shadow }}>
-                    <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
                         <ImageIcon size={16} style={{ color: C.accent }} />
                         Gallery
                     </h3>
@@ -408,7 +408,7 @@ function EventDetail({ event }: { event: ConferenceEvent }) {
             {lightbox && (
                 <div onClick={() => setLightbox(null)}
                     style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(0,0,0,0.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, cursor: 'zoom-out' }}>
-                    <img src={lightbox} alt="" style={{ maxWidth: '90vw', maxHeight: '85vh', borderRadius: 12, objectFit: 'contain', boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }} />
+                    <img src={lightbox} alt="" style={{ maxWidth: '90vw', maxHeight: '85vh', borderRadius: 16, objectFit: 'contain', boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }} />
                     <button onClick={() => setLightbox(null)}
                         style={{ position: 'absolute', top: 20, right: 20, padding: 8, borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,0.15)', color: 'white', cursor: 'pointer', fontSize: 18, lineHeight: 1 }}>✕</button>
                 </div>
@@ -465,11 +465,11 @@ function ApplyCallToAction() {
     return (
         <div style={{ marginTop: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', background: C.surface, borderRadius: 14, border: `1px solid ${C.border}`, padding: '22px 28px', boxShadow: C.shadow }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                <div style={{ width: 48, height: 48, borderRadius: 12, background: `${cfg.color}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 48, height: 48, borderRadius: 16, background: `${cfg.color}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <cfg.Icon size={22} style={{ color: cfg.color }} />
                 </div>
                 <div>
-                    <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 3 }}>{cfg.title}</p>
+                    <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 16, fontWeight: 700, color: C.text, marginBottom: 3 }}>{cfg.title}</p>
                     <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.5, maxWidth: 460 }}>{cfg.desc}</p>
                 </div>
             </div>
@@ -498,7 +498,7 @@ export default function DelegateEventsPage() {
                 <div style={{ width: 64, height: 64, borderRadius: 18, background: `${C.accent}10`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                     <Star size={28} style={{ color: C.accent }} />
                 </div>
-                <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 20, fontWeight: 700, color: C.text, marginBottom: 8 }}>Loading Events</h2>
+                <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 20, fontWeight: 700, color: C.text, marginBottom: 8 }}>Loading Events</h2>
                 <p style={{ fontSize: 14, color: C.textSec, maxWidth: 360 }}>Getting the latest conference details for you.</p>
             </div>
         );
@@ -510,7 +510,7 @@ export default function DelegateEventsPage() {
                 <div style={{ width: 64, height: 64, borderRadius: 18, background: `${C.accent}10`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                     <Star size={28} style={{ color: C.accent }} />
                 </div>
-                <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 20, fontWeight: 700, color: C.text, marginBottom: 8 }}>No Events Yet</h2>
+                <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 20, fontWeight: 700, color: C.text, marginBottom: 8 }}>No Events Yet</h2>
                 <p style={{ fontSize: 14, color: C.textSec, maxWidth: 360 }}>Conference events will appear here once the organizing team publishes them. Check back soon!</p>
             </div>
         );
@@ -521,7 +521,7 @@ export default function DelegateEventsPage() {
 
             {/* Page heading */}
             <div style={{ marginBottom: 20 }}>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 24, color: C.text, marginBottom: 4 }}>Events</h1>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 24, color: C.text, marginBottom: 4 }}>Events</h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>{published.length} conference event{published.length !== 1 ? 's' : ''} available</p>
             </div>
 

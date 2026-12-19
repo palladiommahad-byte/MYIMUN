@@ -8,12 +8,12 @@ import { COUNTRIES, getFlagUrl } from '@/lib/countries';
 import { StatCard, StatPanel, BarRow } from '@/components/admin/StatWidgets';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    purple: '#7C5FFF',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
-    shadowModal: '0 20px 60px rgba(0,0,0,0.18)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    purple: '#B8923F',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
+    shadowModal: '0 30px 70px -20px rgba(11,27,61,0.45)',
 };
 
 const EMPTY_FORM = {
@@ -191,7 +191,7 @@ function CommitteeModal({ committee, onClose, onSave }: {
             <div style={{ background: C.surface, borderRadius: 14, padding: 28, width: '100%', maxWidth: 560, maxHeight: '90vh', overflowY: 'auto', boxShadow: C.shadowModal }}>
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-                    <h3 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text }}>
+                    <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text }}>
                         {committee ? 'Edit Committee' : 'New Committee'}
                     </h3>
                     <button onClick={onClose} style={{ padding: 6, borderRadius: 7, border: 'none', background: 'transparent', cursor: 'pointer', color: C.textMuted }}
@@ -205,7 +205,7 @@ function CommitteeModal({ committee, onClose, onSave }: {
                     <div>
                         <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 8 }}>Committee Logo</label>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                            <div style={{ width: 60, height: 60, borderRadius: 12, border: `2px dashed ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, background: C.bg }}>
+                            <div style={{ width: 60, height: 60, borderRadius: 16, border: `2px dashed ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, background: C.bg }}>
                                 {form.logoUrl ? <img src={form.logoUrl} alt="logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <ImageIcon size={22} style={{ color: C.textMuted }} />}
                             </div>
                             <button type="button" onClick={() => logoInputRef.current?.click()}
@@ -230,7 +230,7 @@ function CommitteeModal({ committee, onClose, onSave }: {
                         <Input label="Committee Director" value={form.director}  onChange={v => setF('director', v)} placeholder="Dr. Jane Smith" />
                     </div>
 
-                    <div style={{ padding: '14px', borderRadius: 10, border: `1px solid ${C.border}`, background: '#FAFBFC' }}>
+                    <div style={{ padding: '14px', borderRadius: 10, border: `1px solid ${C.border}`, background: '#F7F9FD' }}>
                         <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 10 }}>Delegate Availability</p>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, alignItems: 'end' }}>
                             <div>
@@ -289,7 +289,7 @@ function CommitteeModal({ committee, onClose, onSave }: {
                     >Cancel</button>
                     <button onClick={handleSave} disabled={!form.name.trim() || !form.abbr.trim()}
                         style={{ flex: 2, padding: '10px 0', borderRadius: 8, border: 'none', background: form.name && form.abbr ? C.accent : C.border, color: form.name && form.abbr ? 'white' : C.textMuted, fontSize: 14, fontWeight: 600, cursor: form.name && form.abbr ? 'pointer' : 'not-allowed', boxShadow: form.name && form.abbr ? `0 2px 8px ${C.accent}40` : 'none' }}
-                        onMouseEnter={e => { if (form.name && form.abbr) (e.currentTarget as HTMLElement).style.background = '#2C6FEF'; }}
+                        onMouseEnter={e => { if (form.name && form.abbr) (e.currentTarget as HTMLElement).style.background = '#1447C9'; }}
                         onMouseLeave={e => { if (form.name && form.abbr) (e.currentTarget as HTMLElement).style.background = C.accent; }}
                     >{committee ? 'Save Changes' : 'Create Committee'}</button>
                 </div>
@@ -370,12 +370,12 @@ export default function AdminCommitteesPage() {
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Committees</h1>
+                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Committees</h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Manage committee details, topics, directors, and delegate applications.</p>
                 </div>
                 <button onClick={openCreate}
                     style={{ display: 'flex', alignItems: 'center', gap: 7, background: C.accent, color: 'white', padding: '9px 18px', borderRadius: 8, border: 'none', fontWeight: 600, fontSize: 13, cursor: 'pointer', boxShadow: `0 2px 8px ${C.accent}40` }}
-                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#2C6FEF'}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                 >
                     <Plus size={14} /> New Committee
@@ -403,7 +403,7 @@ export default function AdminCommitteesPage() {
             )}
 
             {/* Table card */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
                 {/* Search */}
                 <div style={{ padding: '14px 20px', borderBottom: `1px solid ${C.border}` }}>
                     <div style={{ position: 'relative', maxWidth: 380 }}>
@@ -421,7 +421,7 @@ export default function AdminCommitteesPage() {
                 <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
-                            <tr style={{ background: '#FAFBFC', borderBottom: `1px solid ${C.border}` }}>
+                            <tr style={{ background: '#F7F9FD', borderBottom: `1px solid ${C.border}` }}>
                                 {['Committee', 'Abbr', 'Delegates', 'Topics', 'Director', 'Applications', 'Actions'].map((h, i) => (
                                     <th key={h} style={{ padding: '10px 18px', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', textAlign: i === 6 ? 'right' : 'left' }}>{h}</th>
                                 ))}
@@ -439,7 +439,7 @@ export default function AdminCommitteesPage() {
                                     <React.Fragment key={c.id}>
                                         <tr
                                             style={{ borderBottom: `1px solid ${C.border}` }}
-                                            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#FAFBFC'}
+                                            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#F7F9FD'}
                                             onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}
                                         >
                                             {/* Name + logo */}
@@ -644,7 +644,7 @@ export default function AdminCommitteesPage() {
                                                                         )}
                                                                         {/* Application answers */}
                                                                         {(app.whyThisCommittee || app.preferredCountry || app.whyShouldWePickYou) && (
-                                                                            <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10, padding: '12px 14px', background: '#FAFBFC', borderRadius: 8, border: `1px solid ${C.border}` }}>
+                                                                            <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10, padding: '12px 14px', background: '#F7F9FD', borderRadius: 8, border: `1px solid ${C.border}` }}>
                                                                                 <p style={{ fontSize: 10, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 2 }}>Application Answers</p>
                                                                                 {app.whyThisCommittee && (
                                                                                     <div>

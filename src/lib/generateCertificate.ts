@@ -57,7 +57,7 @@ async function canvasToPdf(canvas: HTMLCanvasElement) {
 export async function generateCertificatePDF(data: CertificateData & { filename?: string }): Promise<void> {
     const canvas = await captureCanvas(data);
     const pdf = await canvasToPdf(canvas);
-    const filename = data.filename || `MYIMUN-Certificate-${data.delegateName.replace(/\s+/g, '-')}.pdf`;
+    const filename = data.filename || `MGMUN-Certificate-${data.delegateName.replace(/\s+/g, '-')}.pdf`;
     pdf.save(filename);
 }
 
@@ -85,16 +85,16 @@ export async function bulkDownloadCertificates(
     const { saveAs } = await import('file-saver');
 
     const zip = new JSZip();
-    const folder = zip.folder('MYIMUN-Certificates')!;
+    const folder = zip.folder('MGMUN-Certificates')!;
 
     for (let i = 0; i < entries.length; i++) {
         const entry = entries[i];
         const blob = await generateCertificatePDFBlob(entry);
-        const filename = entry.filename || `MYIMUN-${entry.delegateName.replace(/\s+/g, '-')}.pdf`;
+        const filename = entry.filename || `MGMUN-${entry.delegateName.replace(/\s+/g, '-')}.pdf`;
         folder.file(filename, blob);
         onProgress?.(i + 1, entries.length);
     }
 
     const zipBlob = await zip.generateAsync({ type: 'blob' });
-    saveAs(zipBlob, `MYIMUN-Certificates-${new Date().toISOString().split('T')[0]}.zip`);
+    saveAs(zipBlob, `MGMUN-Certificates-${new Date().toISOString().split('T')[0]}.zip`);
 }

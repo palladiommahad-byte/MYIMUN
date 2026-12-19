@@ -1,5 +1,5 @@
 /**
- * MYIMUN participation-certificate template.
+ * MGMUN participation-certificate template.
  *
  * Composites the official element PNGs (in /public/assets/certificate/) at exact
  * positions on a 1200×849 A4-landscape canvas — the same aspect ratio as the

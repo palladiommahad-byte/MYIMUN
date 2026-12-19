@@ -7,8 +7,8 @@ import { TERMS_LAST_UPDATED, TERMS_SECTIONS } from './termsContent';
 import { downloadContractPdf } from '@/lib/generateContractPdf';
 
 const C = {
-    text: '#111827', textSec: '#4B5563', textMuted: '#9CA3AF',
-    border: '#E4E8EF', accent: '#3B7FFF', navy: '#0B2A5B',
+    text: '#0B1B3D', textSec: '#4B5563', textMuted: '#8A96AD',
+    border: '#E3E8F2', accent: '#1B57E8', navy: '#0B2A5B',
 };
 
 export interface ContractParty {
@@ -20,11 +20,11 @@ export interface ContractParty {
 }
 
 export function contractFileName(name: string) {
-    return `MYIMUN-Contract-${name.trim().replace(/[^p{L}p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || 'Delegate'}.pdf`;
+    return `MGMUN-Contract-${name.trim().replace(/[^p{L}p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || 'Delegate'}.pdf`;
 }
 
 /** Popup of the Terms & Conditions laid out as a signed agreement between the delegate
-    and MYIMUN. View-only for delegates; staff can pass `allowDownload` for a PDF button,
+    and MGMUN. View-only for delegates; staff can pass `allowDownload` for a PDF button,
     and `autoDownload` to save the PDF immediately and close. */
 export function TermsContract({ delegate, onClose, allowDownload = false, autoDownload = false }: {
     delegate: ContractParty; onClose: () => void; allowDownload?: boolean; autoDownload?: boolean;
@@ -73,14 +73,14 @@ export function TermsContract({ delegate, onClose, allowDownload = false, autoDo
                     .terms-contract-modal .terms-contract-sign-grid, .terms-contract-modal .terms-contract-parties { grid-template-columns: 1fr !important; }
                     .terms-contract-modal .terms-contract-sign-grid { gap: 28px !important; }
                     .terms-contract-modal .terms-contract-title { font-size: 18px !important; }
-                    .terms-contract-modal .terms-contract-logo { height: 42px !important; }
+                    .terms-contract-modal .terms-contract-logo { height: 56px !important; }
                 }
             `}</style>
 
             <div className="terms-contract-modal"
                 style={{ width: '100%', maxWidth: 820, maxHeight: 'calc(100dvh - 48px)', background: '#fff', borderRadius: 14, boxShadow: '0 20px 60px rgba(0,0,0,0.25)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
                 {/* Modal header */}
-                <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px', borderBottom: `1px solid ${C.border}`, background: '#FAFBFC' }}>
+                <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px', borderBottom: `1px solid ${C.border}`, background: '#F7F9FD' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                         <ScrollText size={17} style={{ color: C.accent, flexShrink: 0 }} />
                         <span style={{ fontSize: 14, fontWeight: 700, color: C.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Terms &amp; Conditions Agreement</span>
@@ -106,7 +106,7 @@ export function TermsContract({ delegate, onClose, allowDownload = false, autoDo
                         style={{ padding: '40px 52px 48px', color: C.text }}>
                         <header data-pdf-block style={{ textAlign: 'center', borderBottom: `2px solid ${C.navy}`, paddingBottom: 20, marginBottom: 24 }}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/assets/MYIMUN-BLUE-LOGO.png" alt="MYIMUN" className="terms-contract-logo" style={{ height: 54, width: 'auto', maxWidth: '100%', margin: '0 auto 14px', display: 'block' }} />
+                            <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="MGMUN" className="terms-contract-logo" style={{ height: 76, width: 'auto', maxWidth: '100%', margin: '0 auto 14px', display: 'block' }} />
                             <h1 className="terms-contract-title" style={{ fontFamily: '"Cinzel",serif', fontSize: 22, fontWeight: 700, color: C.navy, letterSpacing: '0.04em', margin: 0 }}>
                                 Delegate Participation Agreement
                             </h1>
@@ -116,8 +116,8 @@ export function TermsContract({ delegate, onClose, allowDownload = false, autoDo
                         <div data-pdf-block className="terms-contract-parties" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24, fontSize: 13 }}>
                             <div style={{ border: `1px solid ${C.border}`, borderRadius: 8, padding: '12px 14px' }}>
                                 <p style={{ fontSize: 10.5, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>The Organizer</p>
-                                <p style={{ fontWeight: 700 }}>MYIMUN</p>
-                                <p style={{ color: C.textSec }}>Moroccan International Youth Model United Nations</p>
+                                <p style={{ fontWeight: 700 }}>MGMUN</p>
+                                <p style={{ color: C.textSec }}>Moroccan Global Model UN</p>
                             </div>
                             <div style={{ border: `1px solid ${C.border}`, borderRadius: 8, padding: '12px 14px' }}>
                                 <p style={{ fontSize: 10.5, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>The Delegate</p>
@@ -127,13 +127,13 @@ export function TermsContract({ delegate, onClose, allowDownload = false, autoDo
                         </div>
 
                         <p data-pdf-block style={{ fontSize: 13.5, color: C.textSec, lineHeight: 1.7, marginBottom: 22 }}>
-                            This agreement sets out the terms under which the Delegate named above participates in MYIMUN events and uses the MYIMUN platform. Both parties agree to the following:
+                            This agreement sets out the terms under which the Delegate named above participates in MGMUN events and uses the MGMUN platform. Both parties agree to the following:
                         </p>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                             {TERMS_SECTIONS.map(s => (
                                 <section key={s.title} data-pdf-block>
-                                    <h2 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 14.5, fontWeight: 700, color: C.text, marginBottom: 5 }}>{s.title}</h2>
+                                    <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 14.5, fontWeight: 700, color: C.text, marginBottom: 5 }}>{s.title}</h2>
                                     <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.7 }}>{s.body}</p>
                                 </section>
                             ))}
@@ -160,11 +160,11 @@ export function TermsContract({ delegate, onClose, allowDownload = false, autoDo
                                 <div>
                                     <div style={{ height: 120, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src="/assets/certificate/seal.png" alt="MYIMUN seal and signature" style={{ height: 118, width: 'auto', maxWidth: '100%', objectFit: 'contain' }} />
+                                        <img src="/assets/certificate/seal.png" alt="MGMUN seal and signature" style={{ height: 118, width: 'auto', maxWidth: '100%', objectFit: 'contain' }} />
                                     </div>
                                     <div style={{ borderTop: `1.5px solid ${C.text}`, paddingTop: 8 }}>
-                                        <p style={{ fontSize: 10.5, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.08em' }}>For MYIMUN</p>
-                                        <p style={{ fontSize: 13, fontWeight: 600, marginTop: 4 }}>MYIMUN Secretariat</p>
+                                        <p style={{ fontSize: 10.5, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.08em' }}>For MGMUN</p>
+                                        <p style={{ fontSize: 13, fontWeight: 600, marginTop: 4 }}>MGMUN Secretariat</p>
                                         <p style={{ fontSize: 12, color: C.textSec, marginTop: 2 }}>Official seal &amp; signature</p>
                                     </div>
                                 </div>

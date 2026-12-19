@@ -56,7 +56,7 @@ export function AcceptanceLetterPreview({ delegateName, editionYear, startDate, 
     return (
         <div style={{
             width: 794 * scale, height: 1123 * scale, overflow: 'hidden',
-            borderRadius: 12, border: '1px solid #E4E8EF',
+            borderRadius: 12, border: '1px solid #E3E8F2',
             boxShadow: '0 4px 24px rgba(0,0,0,0.10)', background: '#fff',
         }}>
             <div ref={ref} style={{ width: 794, height: 1123, transform: `scale(${scale})`, transformOrigin: 'top left' }} />

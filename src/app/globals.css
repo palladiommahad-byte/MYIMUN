@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap');
 @import "tailwindcss";
 
 @theme {
   /* Fonts */
-  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-display: "Sora", "Inter", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
@@ -41,27 +41,27 @@
 
 /* ---- Light theme tokens (dashboards) ---- */
 .light-ui {
-  --ui-bg:           #F4F5F7;
+  --ui-bg:           #F3F6FB;
   --ui-surface:      #FFFFFF;
   --ui-elevated:     #F8F9FB;
   --ui-overlay:      #EEF0F5;
   --ui-sidebar:      #FFFFFF;
-  --ui-border:       #E4E8EF;
-  --ui-border-focus: #3B7FFF;
-  --ui-text-primary: #111827;
-  --ui-text-secondary:#6B7280;
+  --ui-border:       #E3E8F2;
+  --ui-border-focus: #1B57E8;
+  --ui-text-primary: #0B1B3D;
+  --ui-text-secondary:#5D6A82;
   --ui-text-muted:   #9CA3AF;
   --ui-text-placeholder:#B0B7C3;
-  --ui-accent:       #3B7FFF;
-  --ui-accent-hover: #2C6FEF;
-  --ui-accent-purple:#7C5FFF;
+  --ui-accent:       #1B57E8;
+  --ui-accent-hover: #1447C9;
+  --ui-accent-purple:#B8923F;
   --ui-accent-green: #10B981;
   --ui-accent-orange:#F59E0B;
   --ui-accent-red:   #EF4444;
   --ui-accent-cyan:  #00D4FF;
   --ui-shadow-card:  0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
   --ui-shadow-elevated: 0 4px 20px rgba(0,0,0,0.08);
-  --ui-nav-active-bg: rgba(59,127,255,0.08);
+  --ui-nav-active-bg: rgba(27,87,232,0.08);
 }
 
 /* ---- CSS Custom Properties ---- */

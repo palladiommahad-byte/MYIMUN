@@ -5,12 +5,12 @@ import GlobalBackground from '@/components/layout/GlobalBackground';
 import { WhatsAppSupportButton } from '@/components/support/WhatsAppSupportButton';
 
 export const metadata: Metadata = {
-    title: 'MYIMUN | Moroccan Youth International Model United Nations',
+    title: 'MGMUN | Moroccan Global Model UN',
     description: 'Join delegates from around the world at Morocco\'s international Model United Nations conference.',
     icons: {
-        icon: '/assets/MYIMUN-BLUE-LOGO-VERTICAL.png',
-        shortcut: '/assets/MYIMUN-BLUE-LOGO-VERTICAL.png',
-        apple: '/assets/MYIMUN-BLUE-LOGO-VERTICAL.png',
+        icon: '/assets/MYIMUN-EMBLEM-BLUE.png',
+        shortcut: '/assets/MYIMUN-EMBLEM-BLUE.png',
+        apple: '/assets/MYIMUN-EMBLEM-BLUE.png',
     },
 };
 
@@ -24,7 +24,7 @@ export default function RootLayout({
             <head>
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-                <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+                <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
                 {/* Certificate fonts */}
                 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
             </head>

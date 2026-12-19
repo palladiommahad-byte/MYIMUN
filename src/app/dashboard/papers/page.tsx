@@ -8,10 +8,10 @@ import { useConference } from '@/context/ConferenceContext';
 import { uploadFile, fileUrl } from '@/lib/fileStore';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const STATUS_META = {
@@ -25,7 +25,7 @@ type PaperExample = { fileKey: string; name: string; type: string; size: number 
 function ReferenceExample({ example }: { example: NonNullable<PaperExample> }) {
     const isImage = example.type.startsWith('image/');
     return (
-        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 18, boxShadow: C.shadow }}>
+        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 18, boxShadow: C.shadow }}>
             <p style={{ fontSize: 12, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 12 }}>Reference Example</p>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 {isImage
@@ -105,8 +105,8 @@ export default function DelegatePapersPage() {
     if (!isApproved) {
         return (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 760 }}>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Position Paper</h1>
-                <div style={{ background: `${C.amber}10`, border: `1px solid ${C.amber}30`, borderRadius: 12, padding: '28px 24px', display: 'flex', alignItems: 'flex-start', gap: 16 }}>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Position Paper</h1>
+                <div style={{ background: `${C.amber}10`, border: `1px solid ${C.amber}30`, borderRadius: 16, padding: '28px 24px', display: 'flex', alignItems: 'flex-start', gap: 16 }}>
                     <AlertCircle size={22} style={{ color: C.amber, flexShrink: 0, marginTop: 2 }} />
                     <div>
                         <p style={{ fontWeight: 700, fontSize: 15, color: C.text, marginBottom: 6 }}>Committee Approval Required</p>
@@ -126,7 +126,7 @@ export default function DelegatePapersPage() {
 
             {/* Header */}
             <div>
-                <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Position Paper
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>
@@ -138,7 +138,7 @@ export default function DelegatePapersPage() {
 
             {/* Status banner */}
             {myPaper && sm && (
-                <div style={{ background: sm.bg, border: `1px solid ${sm.color}28`, borderRadius: 12, padding: '16px 20px', display: 'flex', alignItems: 'flex-start', gap: 14 }}>
+                <div style={{ background: sm.bg, border: `1px solid ${sm.color}28`, borderRadius: 16, padding: '16px 20px', display: 'flex', alignItems: 'flex-start', gap: 14 }}>
                     <sm.Icon size={20} style={{ color: sm.color, flexShrink: 0, marginTop: 1 }} />
                     <div style={{ flex: 1 }}>
                         <p style={{ fontWeight: 700, fontSize: 14, color: sm.color, marginBottom: 3 }}>{sm.label}</p>
@@ -150,7 +150,7 @@ export default function DelegatePapersPage() {
 
             {/* Current submission card */}
             {myPaper && sm && (
-                <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, boxShadow: C.shadow }}>
+                <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, boxShadow: C.shadow }}>
                     <p style={{ fontSize: 12, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 14 }}>Current Submission</p>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                         <div style={{ width: 44, height: 44, borderRadius: 10, background: `${C.red}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -169,7 +169,7 @@ export default function DelegatePapersPage() {
 
             {/* Upload zone */}
             {!conferenceSettings.allowPaperUploads ? (
-                <div style={{ background: `${C.amber}08`, border: `1px solid ${C.amber}30`, borderRadius: 12, padding: '24px 22px', display: 'flex', alignItems: 'flex-start', gap: 14 }}>
+                <div style={{ background: `${C.amber}08`, border: `1px solid ${C.amber}30`, borderRadius: 16, padding: '24px 22px', display: 'flex', alignItems: 'flex-start', gap: 14 }}>
                     <AlertCircle size={20} style={{ color: C.amber, flexShrink: 0, marginTop: 2 }} />
                     <div>
                         <p style={{ fontWeight: 700, fontSize: 14.5, color: C.text, marginBottom: 4 }}>Submissions Closed</p>
@@ -179,7 +179,7 @@ export default function DelegatePapersPage() {
                     </div>
                 </div>
             ) : (
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, overflow: 'hidden', boxShadow: C.shadow }}>
                 <div style={{ padding: '16px 20px', borderBottom: `1px solid ${C.border}` }}>
                     <p style={{ fontWeight: 600, fontSize: 15, color: C.text }}>
                         {myPaper ? 'Resubmit Position Paper' : 'Upload Position Paper'}
@@ -200,7 +200,7 @@ export default function DelegatePapersPage() {
                         onDrop={onDrop}
                         style={{
                             border: `2px dashed ${dragging ? C.accent : C.border}`,
-                            borderRadius: 12, padding: '44px 24px', textAlign: 'center',
+                            borderRadius: 16, padding: '44px 24px', textAlign: 'center',
                             cursor: uploading ? 'not-allowed' : 'pointer',
                             background: dragging ? `${C.accent}06` : C.bg,
                             transition: 'all .2s',
@@ -236,7 +236,7 @@ export default function DelegatePapersPage() {
             )}
 
             {/* Guidelines */}
-            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, boxShadow: C.shadow }}>
+            <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, boxShadow: C.shadow }}>
                 <p style={{ fontSize: 12, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 14 }}>Submission Guidelines</p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {[

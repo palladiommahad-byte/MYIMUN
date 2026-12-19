@@ -4,14 +4,11 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronRight, ChevronDown, UserCircle } from "lucide-react";
+import { Menu, X, ArrowUpRight, ChevronDown, UserCircle } from "lucide-react";
 import { useAuth } from '../../auth/AuthContext';
 import { AuthModal } from '../auth/AuthModal';
-
-const BLUE = '#2C74FF';
-const CYAN = '#06BAD3';
-const HEADING = '#0B1220';
-const FONT = '"Outfit", -apple-system, sans-serif';
+import { useConference } from '@/context/ConferenceContext';
+import { socialLinks } from './socialLinks';
 
 const NAV_LINKS = [
     { label: 'Home',       href: '/' },
@@ -27,17 +24,24 @@ export const Navbar: React.FC = () => {
     const [scrolled, setScrolled] = useState(false);
 
     const { user, logout } = useAuth();
+    const { landingPage } = useConference();
     const pathname = usePathname();
+    const socials = socialLinks(landingPage.footerData);
 
-    // On the homepage, the nav floats transparent over the hero photo until scrolled.
+    // On the homepage, the nav floats transparent over the hero until scrolled.
+    // While the mobile menu is open the bar sits on the dark menu, so it uses the light logo too.
     const isHome = pathname === '/';
-    const transparent = isHome && !scrolled;
-    const navTransparent = transparent && !isMobileMenuOpen;
+    const navTransparent = (isHome && !scrolled) || isMobileMenuOpen;
 
     useEffect(() => {
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = isMobileMenuOpen ? 'hidden' : previousOverflow;
-        return () => { document.body.style.overflow = previousOverflow; };
+        // Lets CSS hide the floating WhatsApp / scroll-to-top buttons while the menu covers the page.
+        document.body.classList.toggle('site-menu-open', isMobileMenuOpen);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.body.classList.remove('site-menu-open');
+        };
     }, [isMobileMenuOpen]);
     useEffect(() => {
         if (!isHome) return;
@@ -56,122 +60,105 @@ export const Navbar: React.FC = () => {
         setIsMobileMenuOpen(false);
     };
 
-    const txt = navTransparent ? '#FFFFFF' : HEADING;
+    const isActive = (href: string) => href === '/' ? pathname === '/' : pathname.startsWith(href);
+    const dashboardHref = user?.role === 'delegate' ? '/dashboard' : '/admin';
 
     return (
         <>
-            <nav
-                className="fixed top-0 left-0 w-full z-50"
-                style={{
-                    height: 80,
-                    background: navTransparent ? 'transparent' : '#FFFFFF',
-                    boxShadow: navTransparent ? 'none' : '0 2px 12px rgba(0,0,0,0.10)',
-                    fontFamily: FONT,
-                    display: 'flex',
-                    alignItems: 'center',
-                    transition: 'background .25s, box-shadow .25s',
-                }}
-            >
-                <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 64px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%' }} className="nav-inner">
-
-                    {/* Logo */}
-                    <Link href="/" onClick={() => setIsMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+            <nav className={`site-nav${navTransparent ? ' site-nav--clear' : ''}${isMobileMenuOpen ? ' site-nav--menu' : ''}`} aria-label="Main">
+                <div className="site-shell site-nav__inner">
+                    <Link href="/" className="site-nav__brand" onClick={() => setIsMobileMenuOpen(false)}>
                         <img
-                            src={navTransparent ? '/assets/MYIMUN-LOGO-WHITE-.png' : '/assets/MYIMUN-BLUE-LOGO.png'}
-                            alt="MYIMUN Logo"
-                            style={{ height: 48, width: 'auto', maxWidth: 260, objectFit: 'contain', display: 'block' }}
+                            src={navTransparent ? '/assets/MYIMUN-EMBLEM-WHITE.png' : '/assets/MYIMUN-EMBLEM-BLUE.png'}
+                            alt="MGMUN — Moroccan Global Model UN"
                         />
                     </Link>
 
-                    {/* Center nav links */}
-                    <div className="hidden md:flex" style={{ alignItems: 'center', gap: 36 }}>
-                        {NAV_LINKS.map(link => {
-                            const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
-                            return (
-                                <Link key={link.label} href={link.href}
-                                    style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 19, fontWeight: 500, textDecoration: 'none', color: isActive ? (navTransparent ? '#FFFFFF' : BLUE) : txt, paddingBottom: 6 }}
-                                >
-                                    {link.label}
-                                    {link.dropdown && <ChevronDown size={12} />}
-                                    {isActive && <span style={{ position: 'absolute', left: 0, bottom: 0, width: 36, height: 2, background: CYAN, borderRadius: 2 }} />}
-                                </Link>
-                            );
-                        })}
+                    <div className="site-nav__links">
+                        {NAV_LINKS.map(link => (
+                            <Link key={link.label} href={link.href} className="site-nav__link" aria-current={isActive(link.href) ? 'page' : undefined}>
+                                {link.label}
+                                {link.dropdown && <ChevronDown size={13} />}
+                            </Link>
+                        ))}
                     </div>
 
-                    {/* Right actions */}
-                    <div className="hidden md:flex" style={{ alignItems: 'center', gap: 14 }}>
+                    <div className="site-nav__actions">
                         {!user ? (
                             <>
-                                <button onClick={() => openAuthModal('login')}
-                                    style={{ padding: '9px 20px', borderRadius: 9999, fontSize: 16, fontWeight: 600, cursor: 'pointer', border: `1.5px solid ${navTransparent ? 'rgba(255,255,255,0.55)' : '#E5E7EB'}`, background: 'transparent', color: txt, fontFamily: FONT }}>
+                                <button type="button" className="site-btn site-btn--ghost site-btn--sm" onClick={() => openAuthModal('login')}>
                                     Log In
                                 </button>
-                                <button id="register-trigger" onClick={() => openAuthModal('register')}
-                                    style={{ padding: '9px 22px', borderRadius: 9999, fontSize: 16, fontWeight: 600, cursor: 'pointer', border: 'none', background: BLUE, color: 'white', fontFamily: FONT }}>
+                                <button type="button" id="register-trigger" className="site-btn site-btn--primary site-btn--sm" onClick={() => openAuthModal('register')}>
                                     Register
                                 </button>
                             </>
                         ) : (
-                            <Link href={user.role === 'delegate' ? '/dashboard' : '/admin'} style={{ textDecoration: 'none' }}>
-                                <button style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 20px', borderRadius: 9999, fontSize: 18, fontWeight: 600, cursor: 'pointer', border: 'none', background: BLUE, color: 'white', fontFamily: FONT }}>
-                                    <UserCircle size={15} /> Dashboard
-                                </button>
+                            <Link href={dashboardHref} className="site-btn site-btn--primary site-btn--sm">
+                                <UserCircle size={16} /> Dashboard
                             </Link>
                         )}
                     </div>
 
-                    {/* Mobile hamburger */}
                     <motion.button
-                        className="md:hidden"
+                        className="site-nav__toggle"
                         type="button"
                         aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                         aria-expanded={isMobileMenuOpen}
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        initial={false}
-                        animate={{ rotate: isMobileMenuOpen ? 180 : 0, scale: 1 }}
-                        whileTap={{ scale: 0.82 }}
-                        transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-                        style={{ width: 40, height: 40, padding: 8, borderRadius: 8, border: 'none', background: 'transparent', cursor: 'pointer', color: txt, lineHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        onClick={() => setIsMobileMenuOpen(open => !open)}
+                        whileTap={{ scale: 0.9 }}
                     >
-                        {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+                        {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
                     </motion.button>
                 </div>
             </nav>
 
             <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} initialMode={authModalMode} />
 
-            {/* Mobile menu drawer */}
             <AnimatePresence>
                 {isMobileMenuOpen && (
                     <motion.div
-                        initial={{ opacity: 0, x: '100%' }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: '100%' }}
-                        transition={{ duration: 0.25, ease: 'easeInOut' }}
-                        style={{ position: 'fixed', inset: 0, zIndex: 40, background: '#FFFFFF', display: 'flex', flexDirection: 'column', paddingTop: 80, fontFamily: FONT }}
+                        className="site-drawer"
+                        initial={{ clipPath: 'circle(0% at calc(100% - 42px) 39px)' }}
+                        animate={{ clipPath: 'circle(150% at calc(100% - 42px) 39px)' }}
+                        exit={{ clipPath: 'circle(0% at calc(100% - 42px) 39px)' }}
+                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        <div style={{ display: 'flex', flexDirection: 'column', padding: '0 24px', marginTop: 8 }}>
-                            {NAV_LINKS.map(link => (
-                                <Link key={link.label} href={link.href} onClick={() => setIsMobileMenuOpen(false)}
-                                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 0', fontSize: 21, fontWeight: 600, borderBottom: '1px solid #F3F4F6', color: HEADING, textDecoration: 'none' }}>
-                                    {link.label}
-                                    <ChevronRight size={16} style={{ color: '#9CA3AF' }} />
+                        <img className="site-drawer__emblem" src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" aria-hidden="true" />
+
+                        <nav aria-label="Mobile" className="site-drawer__nav">
+                            {NAV_LINKS.map((link, i) => (
+                                <Link key={link.label} href={link.href} className="site-drawer__link"
+                                    style={{ '--i': i } as React.CSSProperties}
+                                    aria-current={isActive(link.href) ? 'page' : undefined}
+                                    onClick={() => setIsMobileMenuOpen(false)}>
+                                    <span className="site-drawer__num">{String(i + 1).padStart(2, '0')}</span>
+                                    <span className="site-drawer__label">{link.label}</span>
+                                    <ArrowUpRight size={22} className="site-drawer__arrow" />
                                 </Link>
                             ))}
-                        </div>
-                        <div style={{ padding: '24px 24px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                        </nav>
+
+                        <div className="site-drawer__actions" style={{ '--i': 4 } as React.CSSProperties}>
                             {!user ? (
                                 <>
-                                    <button onClick={() => openAuthModal('register')} style={{ width: '100%', padding: '14px 0', borderRadius: 9999, fontWeight: 700, fontSize: 19, border: 'none', background: BLUE, color: 'white', cursor: 'pointer', fontFamily: FONT }}>Register Now</button>
-                                    <button onClick={() => openAuthModal('login')} style={{ width: '100%', padding: '14px 0', borderRadius: 9999, fontWeight: 600, fontSize: 19, border: '1px solid #E5E7EB', background: 'transparent', color: HEADING, cursor: 'pointer', fontFamily: FONT }}>Log In</button>
+                                    <button type="button" className="site-btn site-btn--primary site-btn--block" onClick={() => openAuthModal('register')}>Register Now</button>
+                                    <button type="button" className="site-btn site-btn--light site-btn--block" onClick={() => openAuthModal('login')}>Log In</button>
                                 </>
                             ) : (
                                 <>
-                                    <Link href={user.role === 'delegate' ? '/dashboard' : '/admin'} onClick={() => setIsMobileMenuOpen(false)} style={{ textDecoration: 'none' }}>
-                                        <button style={{ width: '100%', padding: '14px 0', borderRadius: 9999, fontWeight: 700, fontSize: 19, border: 'none', background: BLUE, color: 'white', cursor: 'pointer', fontFamily: FONT }}>Dashboard</button>
-                                    </Link>
-                                    <button onClick={() => { logout(); setIsMobileMenuOpen(false); }} style={{ width: '100%', padding: '14px 0', borderRadius: 9999, fontWeight: 600, fontSize: 19, border: '1px solid #E5E7EB', background: 'transparent', color: '#6B7280', cursor: 'pointer', fontFamily: FONT }}>Sign Out</button>
+                                    <Link href={dashboardHref} className="site-btn site-btn--primary site-btn--block" onClick={() => setIsMobileMenuOpen(false)}>Dashboard</Link>
+                                    <button type="button" className="site-btn site-btn--light site-btn--block" onClick={() => { logout(); setIsMobileMenuOpen(false); }}>Sign Out</button>
                                 </>
                             )}
+                        </div>
+
+                        <div className="site-drawer__social" style={{ '--i': 5 } as React.CSSProperties}>
+                            {socials.map(({ label, href, platform, Icon }) => (
+                                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-platform={platform}>
+                                    <Icon size={20} />
+                                </a>
+                            ))}
                         </div>
                     </motion.div>
                 )}

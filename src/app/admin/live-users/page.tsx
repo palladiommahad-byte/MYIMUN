@@ -8,10 +8,10 @@ import {
 import type { PresenceEntry, PresenceSnapshot } from '@/types';
 
 const C = {
-    surface: '#FFFFFF', border: '#E4E8EF', bg: '#F4F5F7',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981', purple: '#7C5FFF', amber: '#F59E0B',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    surface: '#FFFFFF', border: '#E3E8F2', bg: '#F3F6FB',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981', purple: '#B8923F', amber: '#F59E0B',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const STAFF_ROLES = new Set(['admin', 'secretary', 'manager']);
@@ -166,7 +166,7 @@ export default function LiveUsersPage() {
             <div className="live-users-titlebar">
                 <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                        <h1 style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Live Users</h1>
+                        <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Live Users</h1>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 9px', borderRadius: 999, background: `${connectionColor}12`, color: connectionColor, fontSize: 11, fontWeight: 700 }}>
                             <span className={connection === 'live' ? 'live-users-pulse' : ''} style={{ width: 7, height: 7, borderRadius: '50%', background: connectionColor }} />
                             {connection === 'live' ? 'Live' : connection === 'reconnecting' ? 'Reconnecting' : 'Connecting'}
@@ -187,7 +187,7 @@ export default function LiveUsersPage() {
                             <p style={{ fontSize: 11, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase' }}>{label}</p>
                             <div style={{ width: 32, height: 32, borderRadius: 8, background: `${color}12`, color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon size={16} /></div>
                         </div>
-                        <p style={{ marginTop: 10, fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontSize: 30, fontWeight: 800, color: C.text, lineHeight: 1 }}>{value}</p>
+                        <p style={{ marginTop: 10, fontFamily: '"Sora",Inter,sans-serif', fontSize: 30, fontWeight: 800, color: C.text, lineHeight: 1 }}>{value}</p>
                         <p style={{ marginTop: 5, fontSize: 11.5, color: C.textMuted }}>{note}</p>
                     </div>
                 ))}
@@ -291,7 +291,7 @@ export default function LiveUsersPage() {
                 .live-users-controls { display:flex; align-items:center; gap:8px; }
                 .live-users-filter { display:flex; align-items:center; gap:2px; padding:2px; border-radius:8px; background:${C.bg}; }
                 .live-user-table-head, .live-user-row { display:grid; grid-template-columns:minmax(170px,1.35fr) minmax(140px,1fr) 90px 110px; gap:14px; align-items:center; }
-                .live-user-table-head { padding:9px 18px; border-bottom:1px solid ${C.border}; background:#FAFBFC; color:${C.textMuted}; font-size:10px; font-weight:700; text-transform:uppercase; }
+                .live-user-table-head { padding:9px 18px; border-bottom:1px solid ${C.border}; background:#F7F9FD; color:${C.textMuted}; font-size:10px; font-weight:700; text-transform:uppercase; }
                 .live-user-row { min-height:66px; padding:10px 18px; border-bottom:1px solid ${C.border}; }
                 .live-user-row:last-child { border-bottom:0; }
                 .live-users-pulse { animation:livePulse 1.8s ease-out infinite; }

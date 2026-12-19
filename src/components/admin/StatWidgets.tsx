@@ -3,15 +3,15 @@
 import React from 'react';
 
 const C = {
-    surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 /** Card wrapper used to host a Donut / BarRow group with a consistent title. */
 export function StatPanel({ title, subtitle, right, children }: { title: string; subtitle?: string; right?: React.ReactNode; children: React.ReactNode }) {
     return (
-        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
                 <div>
                     <h3 style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{title}</h3>
@@ -51,7 +51,7 @@ export function Donut({ segments, size = 116, thickness = 15, centerLabel, cente
                     position: 'absolute', inset: thickness, borderRadius: '50%', background: C.surface,
                     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                 }}>
-                    {centerLabel && <span style={{ fontSize: size * 0.19, fontWeight: 800, color: C.text, fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', lineHeight: 1 }}>{centerLabel}</span>}
+                    {centerLabel && <span style={{ fontSize: size * 0.19, fontWeight: 800, color: C.text, fontFamily: '"Sora",Inter,sans-serif', lineHeight: 1 }}>{centerLabel}</span>}
                     {centerSub && <span style={{ fontSize: size * 0.085, color: C.textMuted, marginTop: 2 }}>{centerSub}</span>}
                 </div>
             </div>
@@ -95,7 +95,7 @@ export function StatCard({ label, value, trend, iconBg, iconColor, Icon }: {
             </div>
             <div style={{ minWidth: 0 }}>
                 <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 2 }}>{label}</p>
-                <p style={{ fontFamily: '"Plus Jakarta Sans",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: C.text, lineHeight: 1 }}>{value}</p>
+                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: C.text, lineHeight: 1 }}>{value}</p>
                 {trend && <p className="mt-1" style={{ fontSize: 12, color: C.textSec, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{trend}</p>}
             </div>
         </div>

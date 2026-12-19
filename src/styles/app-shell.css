@@ -1,0 +1,401 @@
+/* ════════════════════════════════════════════════════════════
+   MGMUN app shell — delegate dashboard + admin console
+   Same brand as the public site: navy sidebar with a faint zellige
+   lattice, brand blue, brass accents, Sora headings.
+   ════════════════════════════════════════════════════════════ */
+.app-shell {
+    --app-ink: #0b1b3d;
+    --app-ink-2: #0f2552;
+    --app-brand: #1b57e8;
+    --app-brand-light: #7fa6ff;
+    --app-brass: #c9a24f;
+    --app-bg: #f3f6fb;
+    --app-line: #e3e8f2;
+    --app-muted: #5d6a82;
+    --app-on-dark: #c3cde2;
+    --app-on-dark-muted: #8b98b5;
+    --app-sidebar-w: 256px;
+    --app-topbar-h: 64px;
+    --app-zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='32' y='32' width='32' height='32'/%3E%3Crect x='32' y='32' width='32' height='32' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='80' y='-16' width='32' height='32'/%3E%3Crect x='80' y='-16' width='32' height='32' transform='rotate(45 96 0)'/%3E%3Crect x='-16' y='80' width='32' height='32'/%3E%3Crect x='-16' y='80' width='32' height='32' transform='rotate(45 0 96)'/%3E%3Crect x='80' y='80' width='32' height='32'/%3E%3Crect x='80' y='80' width='32' height='32' transform='rotate(45 96 96)'/%3E%3Cpath d='M22.6 22.6L36.7 36.7M73.4 22.6L59.3 36.7M22.6 73.4L36.7 59.3M73.4 73.4L59.3 59.3M48 25.4V0M48 70.6V96M25.4 48H0M70.6 48H96'/%3E%3C/g%3E%3C/svg%3E");
+    --app-khatam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l3.5 3.5h5v5L24 12l-3.5 3.5v5h-5L12 24l-3.5-3.5h-5v-5L0 12l3.5-3.5v-5h5z'/%3E%3C/svg%3E");
+
+    display: flex;
+    min-height: 100vh;
+    background: var(--app-bg);
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--app-ink);
+}
+
+/* Headings across dashboard pages use the brand display face */
+.app-shell main h1,
+.app-shell main h2,
+.app-shell main h3 { font-family: "Sora", "Inter", sans-serif; letter-spacing: -0.015em; }
+
+/* ════════════ SIDEBAR ════════════ */
+.app-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    width: var(--app-sidebar-w);
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    isolation: isolate;
+    color: var(--app-on-dark);
+    background:
+        radial-gradient(420px 300px at 0% 0%, rgba(27, 87, 232, 0.35), transparent 60%),
+        radial-gradient(360px 260px at 100% 100%, rgba(201, 162, 79, 0.14), transparent 60%),
+        linear-gradient(180deg, var(--app-ink) 0%, var(--app-ink-2) 100%);
+    transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--app-zellige);
+    background-size: 96px 96px;
+    opacity: 0.045;
+    pointer-events: none;
+}
+.app-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 76px;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.app-sidebar__brand img { width: 44px; height: 44px; flex-shrink: 0; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35)); }
+.app-sidebar__brand b { display: block; font-family: "Sora", sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; color: #ffffff; line-height: 1.1; }
+.app-sidebar__brand small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--app-brass);
+}
+.app-sidebar__brand small::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    background: var(--app-brass);
+    -webkit-mask: var(--app-khatam) center / contain no-repeat;
+    mask: var(--app-khatam) center / contain no-repeat;
+}
+
+.app-nav { flex: 1; overflow-y: auto; padding: 14px 12px 18px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; }
+.app-nav::-webkit-scrollbar { width: 4px; }
+.app-nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
+.app-nav::-webkit-scrollbar-track { background: transparent; }
+.app-nav__group + .app-nav__group { margin-top: 16px; }
+.app-nav__label {
+    margin: 0 0 6px;
+    padding: 0 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--app-on-dark-muted);
+}
+.app-nav__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 40px;
+    margin: 1px 0;
+    padding: 0 10px;
+    border-radius: 11px;
+    color: var(--app-on-dark);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+.app-nav__item:hover { background: rgba(255, 255, 255, 0.06); color: #ffffff; }
+.app-nav__item:focus-visible { outline: 2px solid var(--app-brass); outline-offset: -2px; }
+.app-nav__icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--app-on-dark);
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.app-nav__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-nav__item[aria-current="page"] {
+    background: linear-gradient(90deg, rgba(27, 87, 232, 0.35), rgba(27, 87, 232, 0.12));
+    color: #ffffff;
+    font-weight: 600;
+}
+/* brass bar on the active item */
+.app-nav__item[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 9px;
+    bottom: 9px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--app-brass);
+}
+.app-nav__item[aria-current="page"] .app-nav__icon {
+    background: var(--app-brand);
+    color: #ffffff;
+    box-shadow: 0 6px 14px -6px rgba(27, 87, 232, 0.9);
+}
+.app-nav__badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.app-sidebar__footer { flex-shrink: 0; padding: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.app-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+}
+.app-user__avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: clip;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--app-brand), #38bdf8);
+    box-shadow: 0 0 0 2px rgba(201, 162, 79, 0.7);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+.app-user__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.app-user__meta { flex: 1; min-width: 0; }
+.app-user__meta b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; color: #ffffff; }
+.app-user__meta span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: var(--app-on-dark-muted); text-transform: capitalize; }
+.app-user__logout {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9px;
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.app-user__logout:hover { background: #ef4444; color: #ffffff; }
+.app-sidebar__links { display: flex; justify-content: center; gap: 12px; margin-top: 10px; font-size: 11.5px; }
+.app-sidebar__links a { color: var(--app-on-dark-muted); text-decoration: none; }
+.app-sidebar__links a:hover { color: #ffffff; text-decoration: underline; }
+
+/* ════════════ TOP BAR ════════════ */
+.app-main { flex: 1; min-width: 0; margin-left: var(--app-sidebar-w); }
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--app-topbar-h);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 28px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--app-line);
+}
+.app-topbar__menu {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    border: 1px solid var(--app-line);
+    border-radius: 11px;
+    background: #ffffff;
+    color: var(--app-ink);
+    cursor: pointer;
+}
+.app-topbar__menu .app-topbar__dot { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; border: 2px solid #ffffff; }
+.app-topbar__logo { display: none; width: 36px; height: 36px; flex-shrink: 0; }
+.app-topbar__title { flex: 1; min-width: 0; }
+.app-topbar__crumb { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--app-muted); }
+.app-topbar__crumb i { font-style: normal; color: var(--app-brass); }
+.app-topbar__heading {
+    margin: 1px 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: "Sora", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--app-ink);
+}
+.app-topbar__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.app-topbar__profile {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: clip;
+    padding: 0;
+    border: 1px solid var(--app-line);
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--app-brand);
+    cursor: pointer;
+}
+.app-topbar__profile img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Page area */
+.app-content { padding: 28px; }
+.app-content__inner { margin: 0 auto; }
+
+/* Mobile overlay */
+.app-overlay { position: fixed; inset: 0; z-index: 55; background: rgba(6, 14, 34, 0.5); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+
+@media (max-width: 767px) {
+    .app-sidebar { transform: translateX(-100%); box-shadow: 20px 0 60px rgba(0, 0, 0, 0.35); }
+    .app-sidebar[data-open="true"] { transform: none; }
+    .app-main { margin-left: 0; }
+    .app-topbar { padding: 0 14px; gap: 10px; }
+    .app-topbar__menu { display: inline-flex; }
+    .app-topbar__logo { display: block; }
+    .app-topbar__crumb { display: none; }
+    .app-topbar__heading { font-size: 16px; }
+    .app-content { padding: 18px 14px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .app-content__inner { animation: app-page-in .45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+@keyframes app-page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ════════════ PAGE CONTENT POLISH (applies to every dashboard/admin page) ════════════ */
+.app-shell ::selection { background: rgba(27, 87, 232, 0.18); }
+
+/* Light, thin scrollbars (the global theme defaults to a dark track) */
+.app-shell { scrollbar-color: #c9d2e3 transparent; }
+.app-shell ::-webkit-scrollbar { width: 8px; height: 8px; }
+.app-shell ::-webkit-scrollbar-track { background: transparent; }
+.app-shell ::-webkit-scrollbar-thumb { background: #c9d2e3; border-radius: 8px; border: 2px solid var(--app-bg); }
+.app-shell ::-webkit-scrollbar-thumb:hover { background: #a9b5cc; }
+.app-sidebar ::-webkit-scrollbar-thumb { border-color: transparent; }
+
+/* Page titles carry the brass zellige star, like the website's section labels */
+.app-content__inner h1:not(.app-hero-title)::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 12px;
+    vertical-align: 0.05em;
+    background: var(--app-brass);
+    -webkit-mask: var(--app-khatam) center / contain no-repeat;
+    mask: var(--app-khatam) center / contain no-repeat;
+}
+
+/* Tables: tinted header, row hover */
+.app-content thead tr { background: #f7f9fd; }
+.app-content thead th { color: #7a87a0; }
+.app-content tbody tr { transition: background-color .15s ease; }
+.app-content tbody tr:hover { background: #f7f9fd; }
+
+/* Form fields: consistent brand focus ring */
+.app-content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.app-content select,
+.app-content textarea { transition: border-color .15s ease, box-shadow .15s ease; }
+.app-content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
+.app-content select:focus,
+.app-content textarea:focus {
+    border-color: var(--app-brand) !important;
+    box-shadow: 0 0 0 4px rgba(27, 87, 232, 0.12) !important;
+    outline: none !important;
+}
+.app-content input[type="checkbox"],
+.app-content input[type="radio"] { accent-color: var(--app-brand); }
+
+/* Buttons and links feel responsive */
+.app-content button,
+.app-content a { transition: background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease, opacity .15s ease, transform .15s ease; }
+.app-content button:not(:disabled):active { transform: translateY(1px); }
+.app-content button:focus-visible,
+.app-content a:focus-visible { outline: 2px solid var(--app-brand); outline-offset: 2px; }
+
+/* Modal backdrops (pages use fixed full-screen overlays) get a soft blur */
+.app-shell [style*="position: fixed"][style*="inset: 0"][style*="rgba(6, 14, 34"],
+.app-shell [style*="position: fixed"][style*="inset: 0px"][style*="rgba(6, 14, 34"] {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+/* ════════════ HERO BANNERS (delegate overview, app guide) ════════════ */
+.app-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    border-radius: 22px !important;
+    background:
+        radial-gradient(520px 300px at 100% 0%, rgba(56, 189, 248, 0.28), transparent 60%),
+        radial-gradient(420px 260px at 0% 100%, rgba(201, 162, 79, 0.18), transparent 60%),
+        linear-gradient(135deg, var(--app-ink) 0%, #12306e 55%, var(--app-brand) 100%) !important;
+    box-shadow: 0 30px 60px -30px rgba(11, 27, 61, 0.6);
+}
+.app-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--app-zellige);
+    background-size: 96px 96px;
+    opacity: 0.07;
+    pointer-events: none;
+}
+/* brass line along the bottom edge */
+.app-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--app-brass), transparent);
+    pointer-events: none;
+}
+.app-hero > * { position: relative; z-index: 1; }

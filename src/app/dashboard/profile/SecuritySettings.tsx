@@ -9,10 +9,10 @@ import { TermsContract } from '@/components/legal/TermsContract';
 import { TERMS_LAST_UPDATED } from '@/components/legal/termsContent';
 
 const C = {
-    bg: '#F4F5F7', surface: '#FFFFFF', border: '#E4E8EF',
-    text: '#111827', textSec: '#6B7280', textMuted: '#9CA3AF',
-    accent: '#3B7FFF', green: '#10B981',
-    shadow: '0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)',
+    bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
+    text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
+    accent: '#1B57E8', green: '#10B981',
+    shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
 const inputStyle = (focused?: boolean): React.CSSProperties => ({
@@ -66,7 +66,7 @@ export function SecuritySettings({ user }: SecuritySettingsProps) {
     const sectionStyle: React.CSSProperties = {
         background: C.surface,
         border: `1px solid ${C.border}`,
-        borderRadius: 12,
+        borderRadius: 16,
         padding: '24px clamp(16px, 4vw, 28px)',
         boxShadow: C.shadow,
     };
@@ -119,7 +119,7 @@ export function SecuritySettings({ user }: SecuritySettingsProps) {
                             <button
                                 onClick={() => setIsEmailEditing(true)}
                                 style={{ padding: '9px 18px', borderRadius: 8, border: 'none', cursor: 'pointer', background: C.accent, color: 'white', fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap' }}
-                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#2C6FEF'}
+                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
                                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                             >Edit</button>
                         )}
@@ -170,7 +170,7 @@ export function SecuritySettings({ user }: SecuritySettingsProps) {
                 {sectionTitle(<ScrollText size={18} />, 'Terms & Conditions Agreement')}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
                     <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.6, maxWidth: 560, margin: 0 }}>
-                        Your participation agreement with MYIMUN, signed in your name and stamped with the official MYIMUN seal. Last updated {TERMS_LAST_UPDATED}.
+                        Your participation agreement with MGMUN, signed in your name and stamped with the official MGMUN seal. Last updated {TERMS_LAST_UPDATED}.
                     </p>
                     <button
                         onClick={() => setContractOpen(true)}
