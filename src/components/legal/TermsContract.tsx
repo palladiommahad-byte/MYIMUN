@@ -8,7 +8,7 @@ import { downloadContractPdf } from '@/lib/generateContractPdf';
 
 const C = {
     text: '#0B1B3D', textSec: '#4B5563', textMuted: '#8A96AD',
-    border: '#E3E8F2', accent: '#1B57E8', navy: '#0B2A5B',
+    border: '#E3E8F2', accent: '#0f5eff', navy: '#0B2A5B',
 };
 
 export interface ContractParty {
@@ -62,7 +62,7 @@ export function TermsContract({ delegate, onClose, allowDownload = false, autoDo
 
     return createPortal(
         <div className="terms-contract-overlay" role="dialog" aria-modal="true" aria-label="Terms and Conditions contract"
-            style={{ position: 'fixed', inset: 0, zIndex: 1200, background: 'rgba(17,24,39,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, fontFamily: '"Inter",system-ui,sans-serif' }}
+            style={{ position: 'fixed', inset: 0, zIndex: 1200, background: 'rgba(17,24,39,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}
             onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
             <style>{`
                 .terms-contract-body { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
@@ -133,7 +133,7 @@ export function TermsContract({ delegate, onClose, allowDownload = false, autoDo
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                             {TERMS_SECTIONS.map(s => (
                                 <section key={s.title} data-pdf-block>
-                                    <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 14.5, fontWeight: 700, color: C.text, marginBottom: 5 }}>{s.title}</h2>
+                                    <h2 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 14.5, fontWeight: 700, color: C.text, marginBottom: 5 }}>{s.title}</h2>
                                     <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.7 }}>{s.body}</p>
                                 </section>
                             ))}

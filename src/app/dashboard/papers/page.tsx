@@ -10,7 +10,7 @@ import { uploadFile, fileUrl } from '@/lib/fileStore';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    accent: '#0f5eff', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -104,8 +104,8 @@ export default function DelegatePapersPage() {
 
     if (!isApproved) {
         return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 760 }}>
-                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Position Paper</h1>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif', maxWidth: 760 }}>
+                <div className="page-banner"><h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Position Paper</h1></div>
                 <div style={{ background: `${C.amber}10`, border: `1px solid ${C.amber}30`, borderRadius: 16, padding: '28px 24px', display: 'flex', alignItems: 'flex-start', gap: 16 }}>
                     <AlertCircle size={22} style={{ color: C.amber, flexShrink: 0, marginTop: 2 }} />
                     <div>
@@ -122,11 +122,11 @@ export default function DelegatePapersPage() {
     }
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 760 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif', maxWidth: 760 }}>
 
             {/* Header */}
-            <div>
-                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+            <div className="page-banner">
+                <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Position Paper
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>

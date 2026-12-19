@@ -13,5 +13,6 @@ export function escapeHtml(s: string): string {
 export function toTitleCase(name: string): string {
     return String(name || '')
         .toLowerCase()
-        .replace(/\b[\p{L}]/gu, ch => ch.toUpperCase());
+        // Not \b: it treats accented letters as word breaks ("AméLie").
+        .replace(/(^|[^\p{L}\p{M}\p{N}_])(\p{L})/gu, (_, before: string, ch: string) => before + ch.toUpperCase());
 }

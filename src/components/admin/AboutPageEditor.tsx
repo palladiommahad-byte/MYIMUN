@@ -15,7 +15,7 @@ import {
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', red: '#EF4444',
+    accent: '#0f5eff', green: '#10B981', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -57,7 +57,9 @@ async function compressImage(file: File, maxWidth = 1400, quality = 0.8): Promis
             canvas.width = Math.round(image.width * scale);
             canvas.height = Math.round(image.height * scale);
             canvas.getContext('2d')?.drawImage(image, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+            // Small PNGs (logos) stay PNG so their transparent background survives.
+            const type = file.type === 'image/png' && file.size < 500_000 ? 'image/png' : 'image/jpeg';
+            resolve(canvas.toDataURL(type, quality));
         };
         image.onerror = reject;
         image.src = source;
@@ -183,12 +185,12 @@ export function AboutPageEditor({ onBack }: { onBack: () => void }) {
     if (loading) return <div style={{ minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, color: C.textMuted }}><Loader2 size={18} className="animate-spin" /> Loading About page...</div>;
 
     return (
-        <div style={{ maxWidth: 1000, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20, paddingBottom: 48, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ maxWidth: 1000, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20, paddingBottom: 48, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <button type="button" title="Back to events" onClick={onBack} style={{ width: 38, height: 38, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, cursor: 'pointer' }}><ArrowLeft size={17} /></button>
                     <div>
-                        <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>About & History</h1>
+                        <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>About & History</h1>
                         <p style={{ marginTop: 4, fontSize: 14, color: C.textSec }}>Manage the public story, partnerships, benefits, and conference timeline.</p>
                     </div>
                 </div>

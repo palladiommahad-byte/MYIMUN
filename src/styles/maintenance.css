@@ -17,9 +17,9 @@
     color: #ffffff;
     font-family: var(--site-sans, "Inter", sans-serif);
     background:
-        radial-gradient(900px 520px at 85% 0%, rgba(27, 87, 232, 0.4), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(15, 94, 255, 0.4), transparent 60%),
         radial-gradient(700px 420px at 0% 100%, rgba(201, 162, 79, 0.16), transparent 60%),
-        linear-gradient(180deg, var(--site-ink, #0b1b3d) 0%, var(--site-ink-2, #0f2552) 100%);
+        var(--site-gradient, linear-gradient(170deg, #0f5eff 0%, #051c56 100%));
 }
 .mnt::before {
     content: "";

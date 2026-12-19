@@ -9,11 +9,11 @@ import { DEFAULT_DELEGATE_SUPPORT, DelegateSupportData, resolveDelegateSupport }
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', purple: '#B8923F', red: '#EF4444',
+    accent: '#0f5eff', green: '#10B981', purple: '#B8923F', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
-const AVATAR_COLORS = ['#1B57E8', '#B8923F', '#10B981', '#EC4899', '#F59E0B'];
+const AVATAR_COLORS = ['#0f5eff', '#B8923F', '#10B981', '#EC4899', '#F59E0B'];
 function avatarColor(id: number) { return AVATAR_COLORS[id % AVATAR_COLORS.length]; }
 
 const SUPPORT_FIELDS: Array<{ key: keyof DelegateSupportData; label: string; placeholder: string; type?: string }> = [
@@ -328,12 +328,12 @@ export default function AdminMessagesPage() {
                 }
             }
         `}</style>
-        <div className="admin-messages-shell" data-mobile-pane={mobilePane} style={{ fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div className="admin-messages-shell" data-mobile-pane={mobilePane} style={{ fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* ── Sidebar ── */}
             <div className="admin-messages-sidebar" style={{ width: 300, display: 'flex', flexDirection: 'column', gap: 12, flexShrink: 0, minHeight: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 22, color: C.text }}>Inbox</h1>
+                    <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 22, color: C.text }}>Inbox</h1>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         {totalUnread > 0 && (
                             <span style={{ background: C.accent, color: 'white', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999 }}>

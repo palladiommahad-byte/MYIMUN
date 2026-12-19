@@ -18,7 +18,7 @@ import { phoneDigits, whatsappHref } from '@/lib/contactLinks';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', purple: '#B8923F', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    accent: '#0f5eff', purple: '#B8923F', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
     overlay: 'rgba(6,14,34,0.55)',
 };
@@ -101,11 +101,11 @@ export default function AdminRegistrationPage() {
         .sort((a, b) => b.id - a.id);
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* Header */}
-            <div>
-                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+            <div className="page-banner">
+                <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Registrations
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Review and approve delegates applying to participate in MYIMUN.</p>
@@ -395,7 +395,7 @@ export default function AdminRegistrationPage() {
                             )}
                         </div>
                         {/* Footer actions */}
-                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#F7F9FD' }}>
+                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap', background: '#F7F9FD' }}>
                             {phoneDigits(viewReg.phone) && (
                                 <a
                                     href={whatsappHref(viewReg.phone, registrationWhatsappMessage(viewReg))}

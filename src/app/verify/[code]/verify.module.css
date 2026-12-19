@@ -1,0 +1,14 @@
+.page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: #eef3fc; font-family: 'Dubai', 'Inter', system-ui, sans-serif; }
+.card { width: 100%; max-width: 440px; overflow: hidden; border-radius: 20px; background: #ffffff; text-align: center; box-shadow: 0 24px 60px -30px rgba(11, 42, 107, 0.45); padding-bottom: 24px; }
+.head { padding: 24px 20px; background: linear-gradient(165deg, #1b4fe0, #0b2a6b); border-bottom: 5px solid #e8a91f; color: #ffffff; font-weight: 700; }
+.head img { width: 72px; height: 72px; margin: 0 auto 8px; }
+.ok, .bad { display: inline-block; margin: 22px 0 8px; padding: 8px 20px; border-radius: 999px; font-weight: 800; font-size: 17px; }
+.ok { background: #e3f8ee; color: #067a4d; }
+.bad { background: #fdeaea; color: #b42318; }
+.lead { padding: 0 24px; color: #5d6a82; font-size: 14px; }
+.card h1 { padding: 4px 24px 0; color: #0b2a6b; font-size: 24px; font-weight: 800; overflow-wrap: anywhere; }
+.card dl { margin: 18px 24px 0; text-align: left; }
+.card dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #e8edf7; font-size: 14px; }
+.card dt { color: #7a89ad; }
+.card dd { color: #0b1b3d; font-weight: 700; text-align: right; }
+.home { display: inline-block; margin-top: 20px; color: #1b4fe0; font-weight: 700; font-size: 14px; }

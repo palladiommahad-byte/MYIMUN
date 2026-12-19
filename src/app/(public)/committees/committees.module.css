@@ -1,5 +1,5 @@
 .page {
-    --blue: var(--site-brand, #1b57e8);
+    --blue: var(--site-brand, #0f5eff);
     --ink: var(--site-ink, #0b1b3d);
     --body: var(--site-muted, #5d6a82);
     --line: var(--site-line, #e3e8f2);
@@ -8,7 +8,7 @@
     padding: 96px 0 128px;
     overflow: clip;
     background:
-        radial-gradient(700px 420px at 100% 0%, rgba(27, 87, 232, 0.12), transparent 60%),
+        radial-gradient(700px 420px at 100% 0%, rgba(15, 94, 255, 0.12), transparent 60%),
         var(--site-bg, #f3f6fb);
     color: var(--ink);
     font-family: var(--site-sans, "Inter", sans-serif);
@@ -169,26 +169,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: clip;
-    border-radius: 20px;
-    background: radial-gradient(circle at 50% 45%, #ffffff 0%, var(--site-bg, #f3f6fb) 70%);
-}
-
-/* Large zellige star behind each committee logo; it turns when the card is hovered */
-.logoWrap::before {
-    content: "";
-    position: absolute;
-    width: 82%;
-    aspect-ratio: 1;
-    z-index: -1;
-    background: linear-gradient(135deg, rgba(201, 162, 79, 0.22), rgba(27, 87, 232, 0.1));
-    -webkit-mask: var(--site-khatam) center / contain no-repeat;
-    mask: var(--site-khatam) center / contain no-repeat;
-    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.committee:hover .logoWrap::before {
-    transform: rotate(45deg);
 }
 
 .logoWrap img {

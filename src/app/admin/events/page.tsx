@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { Plus, X, Edit2, Trash2, Eye, EyeOff, Upload, ImageIcon, Star, Calendar, MapPin, Users, Clock, ChevronDown, ChevronUp, Hotel, BookOpen, Camera, Award } from 'lucide-react';
+import { certificateDate } from '@/lib/awards';
 import { useConference, ConferenceEvent, EventDay, EventAgendaItem } from '@/context/ConferenceContext';
 import { useToast } from '@/components/ui/Toast';
 import { CertificatePreview } from '@/components/CertificateDownloadButton';
@@ -13,7 +14,7 @@ import { ContactPageEditor } from '@/components/admin/ContactPageEditor';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444', purple: '#B8923F',
+    accent: '#0f5eff', green: '#10B981', amber: '#F59E0B', red: '#EF4444', purple: '#B8923F',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
     shadowModal: '0 30px 70px -20px rgba(11,27,61,0.45)',
 };
@@ -194,12 +195,12 @@ export default function AdminEventsPage() {
     if (showContactEditor) return <ContactPageEditor onBack={() => setShowContactEditor(false)} />;
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+            <div className="page-banner" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Events</h1>
+                    <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Events</h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Create and manage conference events visible to delegates.</p>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -214,7 +215,7 @@ export default function AdminEventsPage() {
                     ><BookOpen size={15} /> About & History</button>
                     <button onClick={openCreate}
                         style={{ display: 'flex', alignItems: 'center', gap: 7, background: C.accent, color: 'white', padding: '10px 20px', borderRadius: 8, border: 'none', fontWeight: 600, fontSize: 13, cursor: 'pointer', boxShadow: `0 2px 8px ${C.accent}40` }}
-                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
+                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#0a4be0'}
                         onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                     ><Plus size={15} /> New Event</button>
                 </div>
@@ -290,12 +291,12 @@ export default function AdminEventsPage() {
 
             {/* ── Create / Edit Modal ── */}
             {modal.open && (
-                <div style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '24px 20px', background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)', overflowY: 'auto' }}>
+                <div style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '24px 20px', background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)', overflowY: 'auto' }}>
                     <div style={{ background: C.surface, borderRadius: 16, width: '100%', maxWidth: 720, boxShadow: C.shadowModal, marginTop: 'auto', marginBottom: 'auto' }}>
 
                         {/* Modal header */}
                         <div style={{ padding: '22px 28px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text }}>
+                            <h3 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text }}>
                                 {modal.event ? 'Edit Event' : 'New Event'}
                             </h3>
                             <button onClick={closeModal} style={{ padding: 6, borderRadius: 7, border: 'none', background: 'transparent', cursor: 'pointer', color: C.textMuted }}
@@ -305,7 +306,7 @@ export default function AdminEventsPage() {
                         </div>
 
                         {/* Tab bar */}
-                        <div style={{ display: 'flex', borderBottom: `1px solid ${C.border}`, padding: '0 28px', gap: 0, overflowX: 'auto' }}>
+                        <div style={{ display: 'flex', borderBottom: `1px solid ${C.border}`, padding: '0 28px', gap: 0, flexWrap: 'wrap' }}>
                             {TABS.map(t => (
                                 <button key={t.key} onClick={() => setSection(t.key)}
                                     style={{ padding: '12px 16px', border: 'none', background: 'transparent', cursor: 'pointer', fontSize: 13, fontWeight: section === t.key ? 600 : 400, color: section === t.key ? C.accent : C.textSec, borderBottom: section === t.key ? `2px solid ${C.accent}` : '2px solid transparent', marginBottom: -1, whiteSpace: 'nowrap' }}
@@ -555,7 +556,11 @@ export default function AdminEventsPage() {
                                         </p>
                                     </div>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                                        <Inp label="Certificate Date" value={form.certDateDisplay ?? ''} onChange={v => set('certDateDisplay', v)} placeholder="September 15–18, 2026" />
+                                        <div>
+                                            <p style={{ display: 'block', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 5 }}>Certificate Date</p>
+                                            <p style={{ fontSize: 13, fontWeight: 600, padding: '9px 0' }}>{certificateDate(form) || 'Set the Start Date'}</p>
+                                            <p style={{ fontSize: 11, color: C.textMuted }}>Follows the Start and End Date</p>
+                                        </div>
                                         <div>
                                             <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 5 }}>Edition Number</label>
                                             <input type="number" min={1} max={99} value={form.certEditionNumber ?? ''} onChange={e => set('certEditionNumber', e.target.value ? Number(e.target.value) : undefined)}
@@ -568,7 +573,8 @@ export default function AdminEventsPage() {
                                     </div>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                                         <Inp label="Certificate Location" value={form.certLocation ?? ''} onChange={v => set('certLocation', v)} placeholder="Marrakech" />
-                                        <Inp label="Signatory Name" value={form.certSignatory ?? ''} onChange={v => set('certSignatory', v)} placeholder="Mustapha Ait Mbark" />
+                                        <Inp label="President of MYIMUN" value={form.certSignatory ?? ''} onChange={v => set('certSignatory', v)} placeholder="Mustapha Ait Mbark" />
+                                        <Inp label="Director General" value={form.certDirector ?? ''} onChange={v => set('certDirector', v)} placeholder="Amine Lbazraoui" />
                                     </div>
                                     {/* Live preview */}
                                     <div>
@@ -576,9 +582,10 @@ export default function AdminEventsPage() {
                                         <div style={{ display: 'flex', justifyContent: 'center' }}>
                                             <CertificatePreview
                                                 delegateName="Sample Delegate"
-                                                eventDate={form.certDateDisplay || form.startDate || 'September 15–18, 2026'}
+                                                eventDate={certificateDate(form) || 'September 15–18, 2026'}
                                                 location={form.certLocation || 'Marrakech'}
                                                 signatory={form.certSignatory || 'Mustapha Ait Mbark'}
+                                                director={form.certDirector}
                                                 edition={form.certEditionNumber}
                                                 scale={0.46}
                                             />
@@ -676,7 +683,7 @@ export default function AdminEventsPage() {
                             >Cancel</button>
                             <button onClick={handleSave}
                                 style={{ padding: '10px 24px', borderRadius: 8, border: 'none', background: C.accent, color: 'white', fontSize: 14, fontWeight: 600, cursor: 'pointer', boxShadow: `0 2px 8px ${C.accent}40` }}
-                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
+                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#0a4be0'}
                                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                             >{modal.event ? 'Save Changes' : 'Create Event'}</button>
                         </div>

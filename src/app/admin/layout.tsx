@@ -11,8 +11,8 @@ function AdminDataGate({ children }: { children: React.ReactNode }) {
     if (!isPublicLoading && !isUserDataLoading) return <>{children}</>;
 
     return (
-        <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, color: '#5D6A82', fontFamily: '"Inter",system-ui,sans-serif' }}>
-            <LoaderCircle size={28} style={{ color: '#1B57E8', animation: 'spin 0.9s linear infinite' }} />
+        <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, color: '#5D6A82', fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
+            <LoaderCircle size={28} style={{ color: '#0f5eff', animation: 'spin 0.9s linear infinite' }} />
             <p style={{ fontSize: 14, fontWeight: 600 }}>Loading admin data...</p>
         </div>
     );

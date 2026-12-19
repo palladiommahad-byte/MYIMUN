@@ -47,13 +47,13 @@
   --ui-overlay:      #EEF0F5;
   --ui-sidebar:      #FFFFFF;
   --ui-border:       #E3E8F2;
-  --ui-border-focus: #1B57E8;
+  --ui-border-focus: #0f5eff;
   --ui-text-primary: #0B1B3D;
   --ui-text-secondary:#5D6A82;
   --ui-text-muted:   #9CA3AF;
   --ui-text-placeholder:#B0B7C3;
-  --ui-accent:       #1B57E8;
-  --ui-accent-hover: #1447C9;
+  --ui-accent:       #0f5eff;
+  --ui-accent-hover: #0a4be0;
   --ui-accent-purple:#B8923F;
   --ui-accent-green: #10B981;
   --ui-accent-orange:#F59E0B;
@@ -61,7 +61,7 @@
   --ui-accent-cyan:  #00D4FF;
   --ui-shadow-card:  0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
   --ui-shadow-elevated: 0 4px 20px rgba(0,0,0,0.08);
-  --ui-nav-active-bg: rgba(27,87,232,0.08);
+  --ui-nav-active-bg: rgba(15,94,255,0.08);
 }
 
 /* ---- CSS Custom Properties ---- */
@@ -405,20 +405,15 @@ body {
 
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .auth-modal-backdrop,
-  .auth-modal-card,
   .mobile-no-blur {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
 
-  .auth-modal-card,
   .mobile-no-blur {
     background-color: #0A0F1E !important;
   }
 
-  .auth-modal-decoration {
-    display: none !important;
-  }
 }
 
 /* ---- Legacy support ---- */

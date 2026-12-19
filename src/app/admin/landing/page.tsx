@@ -16,7 +16,7 @@ import { fileUrl, uploadFile } from '@/lib/fileStore';
 const S = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', red: '#EF4444', amber: '#F59E0B', purple: '#B8923F',
+    accent: '#0f5eff', green: '#10B981', red: '#EF4444', amber: '#F59E0B', purple: '#B8923F',
 };
 
 type SectionKey = typeof LANDING_SECTIONS[number]['key'];
@@ -33,18 +33,21 @@ const compressImage = (file: File, maxWidth = 1400, quality = 0.78): Promise<str
             canvas.width  = Math.round(img.width  * scale);
             canvas.height = Math.round(img.height * scale);
             canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
+            // Small PNGs (logos) stay PNG so their transparent background survives.
+            const png = file.type === 'image/png' && file.size < 500_000;
+            const type = png ? 'image/png' : 'image/jpeg';
             canvas.toBlob(async blob => {
                 if (!blob) {
                     reject(new Error('Image compression failed'));
                     return;
                 }
                 try {
-                    const uploaded = await uploadFile(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg') || 'landing-image.jpg', { type: 'image/jpeg' }));
+                    const uploaded = await uploadFile(new File([blob], file.name.replace(/\.[^.]+$/, png ? '.png' : '.jpg') || 'landing-image.jpg', { type }));
                     resolve(fileUrl(uploaded.key));
                 } catch (error) {
                     reject(error);
                 }
-            }, 'image/jpeg', quality);
+            }, type, quality);
         };
         img.onerror = reject;
         img.src = url;
@@ -220,7 +223,7 @@ function Card({ title, subtitle, accent = S.accent, children }: {
 }
 
 function Grid2({ children }: { children: React.ReactNode }) {
-    return <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>{children}</div>;
+    return <div className="landing-editor__cols" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>{children}</div>;
 }
 function Grid3({ children }: { children: React.ReactNode }) {
     return <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>{children}</div>;
@@ -299,7 +302,7 @@ function LandingEditorInner() {
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: S.bg }}>
 
             {/* ── TOP BAR ── */}
-            <div style={{ background: S.surface, borderBottom: `1px solid ${S.border}`, padding: '0 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 54, flexShrink: 0, position: 'sticky', top: 0, zIndex: 10 }}>
+            <div className="landing-editor__bar" style={{ background: S.surface, borderBottom: `1px solid ${S.border}`, padding: '0 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 54, flexShrink: 0, position: 'sticky', top: 0, zIndex: 10 }}>
 
                 {/* Section breadcrumb */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -308,18 +311,18 @@ function LandingEditorInner() {
                     </div>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span style={{ fontSize: 11, color: S.textMuted }}>Landing Page</span>
-                            <span style={{ fontSize: 11, color: S.border }}>/</span>
+                            <span className="landing-editor__extra" style={{ fontSize: 11, color: S.textMuted }}>Landing Page</span>
+                            <span className="landing-editor__extra" style={{ fontSize: 11, color: S.border }}>/</span>
                             <span style={{ fontSize: 13, fontWeight: 700, color: S.text }}>{activeSection.label}</span>
                         </div>
-                        <p style={{ fontSize: 10, color: S.textMuted }}>Changes save automatically</p>
+                        <p className="landing-editor__extra" style={{ fontSize: 10, color: S.textMuted }}>Changes save automatically</p>
                     </div>
                 </div>
 
                 {/* Actions */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     {/* Section prev/next */}
-                    <div style={{ display: 'flex', gap: 4, marginRight: 8 }}>
+                    <div className="landing-editor__extra" style={{ display: 'flex', gap: 4, marginRight: 8 }}>
                         {prevSec && (
                             <button onClick={() => gotoSection(prevSec.key)}
                                 style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 6, border: `1px solid ${S.border}`, background: S.surface, color: S.textSec, fontSize: 11, cursor: 'pointer' }}>
@@ -395,8 +398,8 @@ function LandingEditorInner() {
                                 <div style={{ padding: '16px 20px', borderRadius: 10, background: '#0D1B4B', marginBottom: 16 }}>
                                     <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Headline Preview</p>
                                     <p style={{ fontWeight: 800, fontSize: 24, color: 'white', lineHeight: 1.15 }}>
-                                        <span style={{ color: '#1447C9' }}>{landingPage.hero.headlineAccent || 'MYIMUN'}</span>
-                                        {' '}<span style={{ color: '#1447C9' }}>.</span>{' '}
+                                        <span style={{ color: '#0a4be0' }}>{landingPage.hero.headlineAccent || 'MYIMUN'}</span>
+                                        {' '}<span style={{ color: '#0a4be0' }}>.</span>{' '}
                                         {landingPage.hero.headline || 'Model United Nations'}
                                     </p>
                                 </div>
@@ -435,7 +438,7 @@ function LandingEditorInner() {
                         <Field label="Ticker Text" hint="This phrase repeats and scrolls across the bar." value={landingPage.ticker.text} maxLen={120}>
                             <Input value={landingPage.ticker.text} onChange={v => setTicker({ text: v })} placeholder="Registration is Closed. We'll be back soon." maxLen={120} />
                         </Field>
-                        <div style={{ marginTop: 8, height: 40, borderRadius: 8, overflow: 'hidden', display: 'flex', alignItems: 'center', background: 'linear-gradient(90deg, #1447C9 0%, #06BAD3 100%)' }}>
+                        <div style={{ marginTop: 8, height: 40, borderRadius: 8, overflow: 'hidden', display: 'flex', alignItems: 'center', background: 'linear-gradient(90deg, #0a4be0 0%, #06BAD3 100%)' }}>
                             <span style={{ color: '#fff', fontWeight: 500, fontSize: 13, paddingLeft: 16, whiteSpace: 'nowrap' }}>
                                 {[0,1,2].map(i => `${landingPage.ticker.text || 'Ticker text…'}   /   `).join('')}
                             </span>

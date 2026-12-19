@@ -17,12 +17,12 @@ import { Donut, BarRow, StatPanel } from '@/components/admin/StatWidgets';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    accent: '#0f5eff', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
     overlay: 'rgba(17,24,39,0.45)',
 };
 
-const PRESET_COLORS = ['#1B57E8','#B8923F','#10B981','#F59E0B','#EF4444','#EC4899','#06B6D4','#8B5CF6'];
+const PRESET_COLORS = ['#0f5eff','#B8923F','#10B981','#F59E0B','#EF4444','#EC4899','#06B6D4','#8B5CF6'];
 const PRESET_EMOJIS = ['📋','🏨','⭐','🌍','🎓','🏆','💎','🚀','🎯','🌟','🎪','✈️'];
 
 const STATUS_STYLE: Record<string, { bg: string; color: string; border: string }> = {
@@ -36,7 +36,7 @@ type PaymentSetupField = Exclude<keyof PaymentSettings, 'banks'>;
 
 const BLANK_PKG: Omit<ConferencePackage, 'id'> = {
     name: '', price: 0, currency: 'USD', description: '',
-    features: [], emoji: '📋', logoUrl: '', badge: '', hidden: false, color: '#1B57E8',
+    features: [], emoji: '📋', logoUrl: '', badge: '', hidden: false, color: '#0f5eff',
 };
 
 export default function AdminPaymentsPage() {
@@ -199,17 +199,17 @@ export default function AdminPaymentsPage() {
         packages.find(pkg => pkg.name === name)?.currency ?? paymentSettings.currency;
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+            <div className="page-banner" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Payments</h1>
+                    <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Payments</h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Receive delegate fee receipts, verify them, and approve payments.</p>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                     <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 2 }}>Total Revenue</p>
-                    <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: C.text }}>{formatMoney(totalRevenue, paymentSettings.currency)}</p>
+                    <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: C.text }}>{formatMoney(totalRevenue, paymentSettings.currency)}</p>
                 </div>
             </div>
 
@@ -226,11 +226,11 @@ export default function AdminPaymentsPage() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, paddingTop: 4 }}>
                         <div>
                             <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 2 }}>Confirmed</p>
-                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 26, color: C.green }}>{formatMoney(totalRevenue, paymentSettings.currency)}</p>
+                            <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 800, fontSize: 26, color: C.green }}>{formatMoney(totalRevenue, paymentSettings.currency)}</p>
                         </div>
                         <div>
                             <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 2 }}>Pending Verification</p>
-                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 26, color: C.amber }}>{formatMoney(pendingAmount, paymentSettings.currency)}</p>
+                            <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 800, fontSize: 26, color: C.amber }}>{formatMoney(pendingAmount, paymentSettings.currency)}</p>
                         </div>
                     </div>
                 </StatPanel>
@@ -630,7 +630,7 @@ export default function AdminPaymentsPage() {
                                 </div>
                             )}
                         </div>
-                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#F7F9FD' }}>
+                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap', background: '#F7F9FD' }}>
                             <button onClick={() => openDecline(viewPay)} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, border: `1px solid ${C.red}40`, background: C.surface, fontSize: 13, fontWeight: 600, color: C.red, cursor: 'pointer' }}>
                                 <XCircle size={15} /> Decline
                             </button>
@@ -835,7 +835,7 @@ export default function AdminPaymentsPage() {
                             </div>
                         </div>
 
-                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, background: '#F7F9FD' }}>
+                        <div style={{ padding: '16px 24px', borderTop: `1px solid ${C.border}`, display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap', background: '#F7F9FD' }}>
                             <button onClick={() => setPkgModal(false)} style={{ padding: '9px 20px', borderRadius: 8, border: `1px solid ${C.border}`, background: C.surface, fontSize: 13, fontWeight: 600, color: C.textSec, cursor: 'pointer' }}>Cancel</button>
                             <button onClick={savePkg} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 22px', borderRadius: 8, border: 'none', background: pkgForm.color, color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
                                 <Save size={14} /> {pkgEditing ? 'Save Changes' : 'Create Package'}

@@ -24,7 +24,7 @@ const MAX_DOC_MB = 20;
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', purple: '#B8923F', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    accent: '#0f5eff', purple: '#B8923F', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -370,10 +370,10 @@ export default function DelegateRegistrationPage() {
 
     if (!conferenceSettings.registrationOpen) {
         return (
-            <div className="registration-page" style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 720 }}>
+            <div className="registration-page" style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif', maxWidth: 720 }}>
                 <RegistrationResponsiveStyles />
-                <div>
-                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+                <div className="page-banner">
+                    <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                         Event Registration
                     </h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Complete your registration to participate in MYIMUN events.</p>
@@ -394,12 +394,12 @@ export default function DelegateRegistrationPage() {
     }
 
     return (
-        <div className="registration-page" style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 760 }}>
+        <div className="registration-page" style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif', maxWidth: 760 }}>
             <RegistrationResponsiveStyles />
 
             {/* Header */}
-            <div>
-                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+            <div className="page-banner">
+                <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Event Registration
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>
@@ -524,7 +524,7 @@ export default function DelegateRegistrationPage() {
                                                     <p style={{ fontSize: 14, fontWeight: 800, color: selected ? '#fff' : C.text }}>{pkg.name}</p>
                                                     {pkg.badge && <span style={{ fontSize: 9.5, fontWeight: 800, padding: '2px 7px', borderRadius: 999, background: selected ? 'rgba(255,255,255,0.22)' : `${pkg.color}16`, color: selected ? '#fff' : pkg.color }}>{pkg.badge}</span>}
                                                 </div>
-                                                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 19, fontWeight: 800, color: selected ? '#fff' : pkg.color, marginTop: 3 }}>
+                                                <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 19, fontWeight: 800, color: selected ? '#fff' : pkg.color, marginTop: 3 }}>
                                                     {formatMoney(Number(pkg.price), pkg.currency)}
                                                 </p>
                                             </div>
@@ -711,7 +711,7 @@ export default function DelegateRegistrationPage() {
                         background: C.accent, color: '#fff', fontSize: 14, fontWeight: 700,
                         boxShadow: `0 4px 14px ${C.accent}45`, opacity: submitting ? 0.6 : 1,
                     }}
-                        onMouseEnter={e => { if (!submitting) (e.currentTarget as HTMLElement).style.background = '#1447C9'; }}
+                        onMouseEnter={e => { if (!submitting) (e.currentTarget as HTMLElement).style.background = '#0a4be0'; }}
                         onMouseLeave={e => { if (!submitting) (e.currentTarget as HTMLElement).style.background = C.accent; }}
                     >
                         {submitting ? 'Submitting…' : 'Submit Registration'} {!submitting && <ArrowRight size={16} />}
@@ -745,10 +745,10 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
     }[existing.status as 'Pending' | 'Accepted' | 'Declined'];
 
     return (
-        <div className="registration-status-page" style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 720 }}>
+        <div className="registration-status-page" style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif', maxWidth: 720 }}>
             <RegistrationResponsiveStyles />
-            <div>
-                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Event Registration</h1>
+            <div className="page-banner">
+                <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Event Registration</h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Your registration status and submitted details.</p>
             </div>
 
@@ -781,7 +781,7 @@ function RegistrationStatus({ existing, payment, packages, onGoToPayment, onReap
                             </div>
                             <div style={{ textAlign: 'right' }}>
                                 <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 2 }}>Amount Paid</p>
-                                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 800, color: paidPkg?.color ?? C.green }}>{formatMoney(Number(payment.amount), paidPkg?.currency)}</p>
+                                <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 18, fontWeight: 800, color: paidPkg?.color ?? C.green }}>{formatMoney(Number(payment.amount), paidPkg?.currency)}</p>
                             </div>
                         </div>
                     )}

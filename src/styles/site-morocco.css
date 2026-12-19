@@ -11,7 +11,7 @@
     /* Zellige lattice tile — white lines, for dark sections */
     --site-zellige-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='32' y='32' width='32' height='32'/%3E%3Crect x='32' y='32' width='32' height='32' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='80' y='-16' width='32' height='32'/%3E%3Crect x='80' y='-16' width='32' height='32' transform='rotate(45 96 0)'/%3E%3Crect x='-16' y='80' width='32' height='32'/%3E%3Crect x='-16' y='80' width='32' height='32' transform='rotate(45 0 96)'/%3E%3Crect x='80' y='80' width='32' height='32'/%3E%3Crect x='80' y='80' width='32' height='32' transform='rotate(45 96 96)'/%3E%3Cpath d='M22.6 22.6L36.7 36.7M73.4 22.6L59.3 36.7M22.6 73.4L36.7 59.3M73.4 73.4L59.3 59.3M48 25.4V0M48 70.6V96M25.4 48H0M70.6 48H96'/%3E%3C/g%3E%3C/svg%3E");
     /* Same tile in brand blue, for light sections */
-    --site-zellige-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231b57e8' stroke-width='1'%3E%3Crect x='32' y='32' width='32' height='32'/%3E%3Crect x='32' y='32' width='32' height='32' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='80' y='-16' width='32' height='32'/%3E%3Crect x='80' y='-16' width='32' height='32' transform='rotate(45 96 0)'/%3E%3Crect x='-16' y='80' width='32' height='32'/%3E%3Crect x='-16' y='80' width='32' height='32' transform='rotate(45 0 96)'/%3E%3Crect x='80' y='80' width='32' height='32'/%3E%3Crect x='80' y='80' width='32' height='32' transform='rotate(45 96 96)'/%3E%3Cpath d='M22.6 22.6L36.7 36.7M73.4 22.6L59.3 36.7M22.6 73.4L36.7 59.3M73.4 73.4L59.3 59.3M48 25.4V0M48 70.6V96M25.4 48H0M70.6 48H96'/%3E%3C/g%3E%3C/svg%3E");
+    --site-zellige-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230f5eff' stroke-width='1'%3E%3Crect x='32' y='32' width='32' height='32'/%3E%3Crect x='32' y='32' width='32' height='32' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='7'/%3E%3Crect x='-16' y='-16' width='32' height='32'/%3E%3Crect x='-16' y='-16' width='32' height='32' transform='rotate(45 0 0)'/%3E%3Crect x='80' y='-16' width='32' height='32'/%3E%3Crect x='80' y='-16' width='32' height='32' transform='rotate(45 96 0)'/%3E%3Crect x='-16' y='80' width='32' height='32'/%3E%3Crect x='-16' y='80' width='32' height='32' transform='rotate(45 0 96)'/%3E%3Crect x='80' y='80' width='32' height='32'/%3E%3Crect x='80' y='80' width='32' height='32' transform='rotate(45 96 96)'/%3E%3Cpath d='M22.6 22.6L36.7 36.7M73.4 22.6L59.3 36.7M22.6 73.4L36.7 59.3M73.4 73.4L59.3 59.3M48 25.4V0M48 70.6V96M25.4 48H0M70.6 48H96'/%3E%3C/g%3E%3C/svg%3E");
     /* Moroccan arch (pointed horseshoe), used as an image mask */
     --site-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V46C0 30 6 18 16 10C26 3 38 0 50 0C62 0 74 3 84 10C94 18 100 30 100 46V120Z'/%3E%3C/svg%3E");
 }
@@ -81,11 +81,9 @@
 
 /* Zellige border strip between the ticker and the page */
 .site-zellige-strip {
+    position: relative;
     height: 16px;
-    background-color: var(--site-ink);
-    background-image: var(--site-zellige-light);
-    background-size: 32px 32px;
-    background-position: center;
+    background-color: #072a7d;
     box-shadow: inset 0 1px 0 rgba(201, 162, 79, 0.6), inset 0 -1px 0 rgba(201, 162, 79, 0.6);
 }
 
@@ -189,3 +187,5 @@
     0%, 100% { filter: drop-shadow(0 0 8px rgba(34, 168, 95, 0.35)); }
     50%      { filter: drop-shadow(0 0 18px rgba(34, 168, 95, 0.7)); }
 }
+
+.site-zellige-strip::before { content: ""; position: absolute; inset: 0; background: var(--site-zellige-light) center / 32px 32px; opacity: 0.3; }

@@ -30,7 +30,7 @@ const C = {
     text: '#0B1B3D',
     textSec: '#5D6A82',
     textMuted: '#8A96AD',
-    accent: '#1B57E8',
+    accent: '#0f5eff',
     green: '#10B981',
     amber: '#F59E0B',
     purple: '#B8923F',
@@ -71,7 +71,7 @@ function ScreenPreview({ type, title, accent }: { type: GuideStep['preview']; ti
             <div style={{ minHeight: 250, background: C.bg, padding: 12, display: 'grid', gap: 10 }}>
                 {type === 'overview' && (
                     <>
-                        <div style={{ borderRadius: 8, padding: 12, background: 'linear-gradient(135deg,#0B1B3D,#1B57E8)', color: '#fff', position: 'relative', overflow: 'hidden' }}>
+                        <div style={{ borderRadius: 8, padding: 12, background: 'linear-gradient(135deg,#0B1B3D,#0f5eff)', color: '#fff', position: 'relative', overflow: 'hidden' }}>
                             <span style={{ fontSize: 9, fontWeight: 900, background: 'rgba(255,255,255,0.18)', padding: '3px 7px', borderRadius: 999 }}>Overview</span>
                             <p style={{ fontSize: 16, fontWeight: 900, lineHeight: 1.15, marginTop: 8 }}>Welcome, Delegate</p>
                             <p style={{ fontSize: 10, opacity: 0.8, marginTop: 5 }}>Status, country assignment, tasks, announcements</p>
@@ -91,7 +91,7 @@ function ScreenPreview({ type, title, accent }: { type: GuideStep['preview']; ti
                 {type === 'events' && (
                     <>
                         <div style={{ borderRadius: 8, background: C.surface, border: `1px solid ${C.border}`, overflow: 'hidden' }}>
-                            <div style={{ height: 58, background: `linear-gradient(135deg, ${accent}, #1B57E8)`, padding: 10, color: '#fff' }}>
+                            <div style={{ height: 58, background: `linear-gradient(135deg, ${accent}, #0f5eff)`, padding: 10, color: '#fff' }}>
                                 <p style={{ fontSize: 15, fontWeight: 900 }}>MYIMUN Conference</p>
                                 <p style={{ fontSize: 10, opacity: 0.82, marginTop: 3 }}>Dates, venue, guide and agenda</p>
                             </div>
@@ -313,7 +313,7 @@ export default function AppGuidePage() {
     ];
 
     return (
-        <div style={{ fontFamily: '"Inter",system-ui,sans-serif', display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div style={{ fontFamily: '"Dubai","Inter",system-ui,sans-serif', display: 'flex', flexDirection: 'column', gap: 18 }}>
             <style jsx>{`
                 .guide-hero {
                     display: grid;
@@ -363,13 +363,13 @@ export default function AppGuidePage() {
             `}</style>
 
             <section className="guide-hero">
-                <div className="guide-hero-copy app-hero" style={{ position: 'relative', overflow: 'hidden', borderRadius: 16, padding: '28px 26px', color: '#fff', background: 'linear-gradient(135deg, #0B1B3D 0%, #1B57E8 58%, #06B6D4 100%)', boxShadow: C.shadow }}>
+                <div className="guide-hero-copy app-hero" style={{ position: 'relative', overflow: 'hidden', borderRadius: 16, padding: '28px 26px', color: '#fff', background: 'linear-gradient(135deg, #0B1B3D 0%, #0f5eff 58%, #06B6D4 100%)', boxShadow: C.shadow }}>
                     <Image src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" width={150} height={150} style={{ position: 'absolute', right: 24, bottom: -18, width: 150, height: 'auto', opacity: 0.16, pointerEvents: 'none' }} />
                     <div style={{ position: 'relative', zIndex: 1, maxWidth: 620 }}>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 10px', borderRadius: 999, background: 'rgba(255,255,255,0.16)', fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
                             <BookOpen size={14} /> Delegate App Guide
                         </span>
-                        <h1 className="guide-title app-hero-title" style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 32, lineHeight: 1.18, fontWeight: 800, marginBottom: 10 }}>
+                        <h1 className="guide-title app-hero-title" style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 32, lineHeight: 1.18, fontWeight: 800, marginBottom: 10 }}>
                             Know what to do next, before messaging the secretariat.
                         </h1>
                         <p style={{ fontSize: 14.5, lineHeight: 1.65, color: 'rgba(255,255,255,0.84)', maxWidth: 560 }}>
@@ -411,7 +411,7 @@ export default function AppGuidePage() {
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
                     <div>
                         <p style={{ fontSize: 12, fontWeight: 800, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em' }}>Step By Step</p>
-                        <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 22, fontWeight: 800, color: C.text, marginTop: 3 }}>Platform Flow</h2>
+                        <h2 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 22, fontWeight: 800, color: C.text, marginTop: 3 }}>Platform Flow</h2>
                     </div>
                     <Link href="/dashboard/events" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 14px', borderRadius: 8, background: C.surface, border: `1px solid ${C.border}`, color: C.accent, fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>
                         Start With Events <ArrowRight size={14} />
@@ -430,7 +430,7 @@ export default function AppGuidePage() {
                                         </div>
                                         <div style={{ minWidth: 0 }}>
                                             <p style={{ fontSize: 11, fontWeight: 800, color: step.accent, letterSpacing: '0.06em' }}>{step.number}</p>
-                                            <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 16, fontWeight: 800, color: C.text }}>{step.title}</h3>
+                                            <h3 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 16, fontWeight: 800, color: C.text }}>{step.title}</h3>
                                         </div>
                                     </div>
                                     <span style={{ fontSize: 11, fontWeight: 800, color: step.status === 'done' ? C.green : step.status === 'locked' ? C.textMuted : step.accent, background: step.status === 'done' ? `${C.green}12` : step.status === 'locked' ? C.bg : `${step.accent}12`, padding: '4px 9px', borderRadius: 999, whiteSpace: 'nowrap' }}>
@@ -454,7 +454,7 @@ export default function AppGuidePage() {
                         <HelpCircle size={21} />
                     </div>
                     <div>
-                        <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 800, color: C.text }}>Before Sending A Message</h2>
+                        <h2 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 18, fontWeight: 800, color: C.text }}>Before Sending A Message</h2>
                         <p style={{ fontSize: 12.5, color: C.textSec, marginTop: 2 }}>Use this checklist to reduce repeated support requests.</p>
                     </div>
                 </div>

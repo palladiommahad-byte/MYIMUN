@@ -10,7 +10,7 @@ import { formatRefundDate } from '@/lib/refundDates';
 const C = {
     surface: '#FFFFFF', border: '#E3E8F2', bg: '#F3F6FB',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    accent: '#0f5eff', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
 };
 
 export const REFUND_STATUS_STYLE: Record<string, { bg: string; color: string; label: string }> = {

@@ -8,7 +8,7 @@ import { useConference, AppNotification } from '@/context/ConferenceContext';
 const C = {
     surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', red: '#EF4444', bg: '#F3F6FB',
+    accent: '#0f5eff', red: '#EF4444', bg: '#F3F6FB',
     shadow: '0 12px 32px rgba(17,24,39,0.14)',
 };
 
@@ -75,7 +75,7 @@ export function NotificationBell({ dark = false }: { dark?: boolean }) {
                 <div className="notification-panel" style={{
                     position: 'absolute', top: 'calc(100% + 10px)', right: 0, width: 360, maxWidth: '90vw',
                     background: C.surface, border: `1px solid ${C.border}`, borderRadius: 14, boxShadow: C.shadow,
-                    zIndex: 300, overflow: 'hidden', fontFamily: '"Inter",system-ui,sans-serif',
+                    zIndex: 300, overflow: 'hidden', fontFamily: '"Dubai","Inter",system-ui,sans-serif',
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: `1px solid ${C.border}` }}>
                         <p style={{ fontSize: 14, fontWeight: 700, color: C.text }}>Notifications</p>

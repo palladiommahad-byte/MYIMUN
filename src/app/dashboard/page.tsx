@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { useAuth } from '@/auth/AuthContext';
 import { useConference } from '@/context/ConferenceContext';
 import { getFlagUrl } from '@/lib/countries';
-import { FileText, Clock, CheckCircle, Download, Calendar, ArrowRight, Zap, Award, Megaphone, AlertTriangle } from 'lucide-react';
+import { FileText, Clock, CheckCircle, Download, Calendar, ArrowRight, Zap, Award, Megaphone, AlertTriangle, BadgeCheck, CalendarDays, ClipboardList, CreditCard, Hand, Mic, UserRound, Users } from 'lucide-react';
 import { CertificateDownloadButton, CertificatePreview } from '@/components/CertificateDownloadButton';
+import { AWARDS, AWARD_TYPES, AwardRecord, certificateDate, isCertificateEligible } from '@/lib/awards';
+import { BadgeDownloadButton } from '@/components/BadgeDownloadButton';
 import { AcceptanceLetterDownloadButton, AcceptanceLetterPreview } from '@/components/AcceptanceLetterButton';
 
 /* ── Light-theme constants ── */
@@ -17,7 +19,7 @@ const C = {
     text:     '#0B1B3D',
     textSec:  '#5D6A82',
     textMuted:'#8A96AD',
-    accent:   '#1B57E8',
+    accent:   '#0f5eff',
     green:    '#10B981',
     amber:    '#F59E0B',
     red:      '#EF4444',
@@ -35,7 +37,7 @@ const PSTYLE: Record<string, { iconBg: string; iconColor: string; labelColor: st
 
 export default function DashboardPage() {
     const { user } = useAuth();
-    const { committees, getApplicationForDelegate, getRegistrationForDelegate, getPapersForDelegate, openingSpeeches, landingPage, events, announcements } = useConference();
+    const { committees, getApplicationForDelegate, getRegistrationForDelegate, getPapersForDelegate, getPaymentForDelegate, openingSpeeches, landingPage, events, announcements, refunds } = useConference();
 
     const delegateId = user?.id ?? '';
     const application = getApplicationForDelegate(delegateId);
@@ -51,12 +53,22 @@ export default function DashboardPage() {
 
     const activeEvent   = events[0];
     const certName      = registration?.fullName || user?.name || 'Delegate';
-    const certDate      = activeEvent?.certDateDisplay || landingPage.conference.date || '';
+    const certDate      = certificateDate(activeEvent) || landingPage.conference.date || '';
     const certLocation  = activeEvent?.certLocation  || '';
     const certSignatory = activeEvent?.certSignatory || '';
     const certEdition   = activeEvent?.certEditionNumber;
+    const certDirector  = activeEvent?.certDirector;
 
     const isAccepted = registration?.status === 'Accepted';
+    /* Certificate and badge: accepted and paid delegates only. */
+    const isEligible = !!registration && isCertificateEligible(registration, refunds);
+    const [myAwards, setMyAwards] = React.useState<AwardRecord[]>([]);
+    React.useEffect(() => {
+        fetch('/api/awards')
+            .then(r => r.json())
+            .then(body => { if (body.ok) setMyAwards(body.data); })
+            .catch(() => {});
+    }, []);
     const [currentTime, setCurrentTime] = React.useState<number | null>(null);
 
     React.useEffect(() => {
@@ -71,6 +83,7 @@ export default function DashboardPage() {
         const available = new Date(activeEvent.endDate + 'T00:00:00+01:00');
         return now >= available.getTime();
     })();
+    const isCertOpen = isEligible && isCertAvailable;
     const fmtDate = (iso: string) => {
         if (!iso) return iso;
         try { return new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch { return iso; }
@@ -93,32 +106,52 @@ export default function DashboardPage() {
 
     const TASKS = [
         {
-            id: 1, title: 'Submit Position Paper', href: '/dashboard/papers',
+            id: 1, title: 'Submit Position Paper', href: '/dashboard/papers', icon: FileText,
             priority: latestPaper ? 'done' : isPaperDeadlinePassed ? 'closed' : 'high',
             due: latestPaper
                 ? (latestPaper.status === 'Approved' ? 'Approved' : latestPaper.status === 'Rejected' ? 'Rejected' : 'Submitted')
                 : isPaperDeadlinePassed ? 'Closed' : 'Open',
             done: !!latestPaper,
         },
-        { id: 2, title: registration?.paymentStatus === 'Paid' ? 'Payment Successfully' : 'Waiting Payment', href: '/dashboard/payments',
+        { id: 2, title: registration?.paymentStatus === 'Paid' ? 'Payment Successfully' : 'Waiting Payment', href: '/dashboard/payments', icon: CreditCard,
             priority: registration?.paymentStatus === 'Paid' ? 'done' : 'high',
             due: registration?.paymentStatus === 'Paid' ? 'Confirmed' : 'Required',
             done: registration?.paymentStatus === 'Paid' },
         {
-            id: 3, title: 'Opening Speech Draft', href: '/dashboard/opening-speech',
+            id: 3, title: 'Opening Speech Draft', href: '/dashboard/opening-speech', icon: Mic,
             priority: openingSpeech ? 'done' : 'medium',
-            due: openingSpeech ? 'Submitted' : '5 Days',
+            due: openingSpeech ? 'Submitted' : 'Not submitted',
             done: !!openingSpeech,
         },
     ];
 
+    const doneCount = TASKS.filter(t => t.done).length;
+    const payment = getPaymentForDelegate(delegateId);
+    const isPaid = registration?.paymentStatus === 'Paid' && payment?.status !== 'Declined';
+    const paymentValue = isPaid ? 'Paid' : payment?.status === 'Pending' ? 'In review' : payment?.status === 'Declined' ? 'Declined' : 'Due';
+    const paymentHint = isPaid ? 'Confirmed' : payment?.status === 'Pending' ? 'Receipt sent' : payment?.status === 'Declined' ? 'Send a new receipt' : 'Receipt required';
+    const daysLeft = activeEvent?.startDate && now
+        ? Math.ceil((new Date(activeEvent.startDate + 'T00:00:00+01:00').getTime() - now) / 86_400_000)
+        : null;
+    const STATS = [
+        { label: 'Registration', icon: ClipboardList, tone: registration?.status === 'Accepted' ? 'green' : 'blue',
+          value: registration?.status ?? 'Not started', hint: registration ? 'Your application' : 'Open the form to begin', href: '/dashboard/registration' },
+        { label: 'Committee', icon: Users, tone: approvedApp ? 'green' : 'blue',
+          value: approvedApp?.committeeAbbr ?? application?.status ?? 'Not applied', hint: committee ?? 'Choose your committee', href: '/dashboard/committee' },
+        { label: 'Payment', icon: CreditCard, tone: isPaid ? 'green' : 'amber',
+          value: paymentValue, hint: paymentHint, href: '/dashboard/payments' },
+        { label: 'Conference', icon: CalendarDays, tone: 'gold',
+          value: daysLeft === null ? 'Soon' : daysLeft > 0 ? `${daysLeft} days` : isCertAvailable ? 'Completed' : 'Underway',
+          hint: activeEvent?.startDate ? fmtDate(activeEvent.startDate) : 'Dates to be announced', href: '/dashboard/schedule' },
+    ];
+
     return (
-        <div style={{ fontFamily: '"Inter",system-ui,sans-serif', display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div style={{ fontFamily: '"Dubai","Inter",system-ui,sans-serif', display: 'flex', flexDirection: 'column', gap: 20 }}>
 
             {/* ── Hero banner ── */}
             <div className="app-hero relative overflow-hidden rounded-xl px-5 py-6 sm:px-7 sm:py-8"
                 style={{
-                    background: 'linear-gradient(135deg, #0B1B3D 0%, #1B57E8 55%, #38BDF8 100%)',
+                    background: 'linear-gradient(150deg, #0f5eff 0%, #0a45c8 45%, #051c56 100%)',
                 }}>
                 <div className="absolute inset-0 pointer-events-none"
                     style={{ background: 'radial-gradient(ellipse 60% 80% at 90% 10%, rgba(255,255,255,0.12), transparent)' }} />
@@ -141,7 +174,7 @@ export default function DashboardPage() {
                         <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#38BDF8', display: 'inline-block', boxShadow: '0 0 8px rgba(0,212,255,0.8)', animation: 'live-pulse 2s infinite' }} />
                         Live Session Active
                     </div>
-                    <h1 className="app-hero-title" style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 'clamp(20px,5vw,32px)', color: 'white', lineHeight: 1.25, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    <h1 className="app-hero-title" style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 800, fontSize: 'clamp(20px,5vw,32px)', color: 'white', lineHeight: 1.25, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                         <img src={flagUrl || '/assets/MYIMUN-EMBLEM-WHITE.png'} alt={displayCountry || 'MYIMUN'} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: flagUrl ? 'cover' : 'contain', padding: flagUrl ? 0 : 2, border: '2px solid rgba(255,255,255,0.4)', flexShrink: 0 }} />
                         {isAssigned ? `Ready to lead, ${displayCountry} Delegate?` : `Welcome, ${user?.name || 'Delegate'}!`}
                     </h1>
@@ -169,13 +202,13 @@ export default function DashboardPage() {
                 <div className="rounded-xl overflow-hidden" style={{ background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow }}>
                     {/* Header */}
                     <div className="flex items-center gap-3 px-5 py-4"
-                        style={{ borderBottom: `1px solid ${C.border}`, background: 'linear-gradient(100deg, rgba(27, 87, 232,0.06), rgba(124,95,255,0.04))' }}>
-                        <div style={{ width: 38, height: 38, borderRadius: 11, background: 'linear-gradient(135deg,#0B1B3D,#1B57E8)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(27, 87, 232,0.3)', flexShrink: 0 }}>
+                        style={{ borderBottom: `1px solid ${C.border}`, background: 'linear-gradient(100deg, rgba(15, 94, 255,0.06), rgba(124,95,255,0.04))' }}>
+                        <div style={{ width: 38, height: 38, borderRadius: 11, background: 'linear-gradient(135deg,#0B1B3D,#0f5eff)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(15, 94, 255,0.3)', flexShrink: 0 }}>
                             <Megaphone size={18} style={{ color: '#fff' }} />
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <div className="flex items-center gap-2">
-                                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 15.5, fontWeight: 700, color: C.text }}>Announcements</p>
+                                <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 15.5, fontWeight: 700, color: C.text }}>Announcements</p>
                                 <span style={{ width: 7, height: 7, borderRadius: '50%', background: C.green, display: 'inline-block', animation: 'live-pulse 2s infinite' }} />
                             </div>
                             <p style={{ fontSize: 12.5, color: C.textMuted }}>Latest updates from the secretariat</p>
@@ -221,119 +254,74 @@ export default function DashboardPage() {
                 </div>
             )}
 
-            {/* ── Two-column ── */}
-            <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr]" style={{ gap: 16 }}>
+            {/* ── Status at a glance ── */}
+            <div className="dash-stats">
+                {STATS.map(stat => (
+                    <Link key={stat.label} href={stat.href} className={`dash-stat dash-stat--${stat.tone}`}>
+                        <span className="dash-stat__icon"><stat.icon size={19} /></span>
+                        <span className="dash-stat__label">{stat.label}</span>
+                        <b className="dash-stat__value">{stat.value}</b>
+                        <span className="dash-stat__hint">{stat.hint}</span>
+                    </Link>
+                ))}
+            </div>
 
-                {/* Country card */}
-                <div className="rounded-xl p-5 flex flex-col items-center text-center min-w-0"
-                    style={{ background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow }}>
-                    {/* Avatar */}
-                    <div className="relative mb-3">
-                        {flagUrl ? (
-                            <img src={flagUrl} alt={displayCountry}
-                                style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${C.border}`, display: 'block' }} />
-                        ) : isAssigned ? (
-                            <div style={{
-                                width: 64, height: 64, borderRadius: '50%',
-                                background: `${C.accent}15`, border: `2px solid ${C.border}`,
-                                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700,
-                                fontSize: 22, color: C.accent,
-                            }}>{(displayCountry as string).substring(0, 2).toUpperCase()}</div>
-                        ) : (
-                            <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="MYIMUN"
-                                style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'contain', padding: 7, border: `2px solid ${C.border}`, background: '#FFFFFF', display: 'block' }} />
-                        )}
-                        <span style={{
-                            position: 'absolute', bottom: 2, right: 2,
-                            width: 12, height: 12, borderRadius: '50%',
-                            background: isAssigned ? C.green : C.amber, border: `2px solid white`,
-                        }} />
+            <div className="dash-grid">
+                {/* Delegate pass */}
+                <section className="dash-card dash-pass">
+                    <div className="dash-pass__head">
+                        <span className="dash-pass__tag">Delegate pass</span>
+                        <span className="dash-pass__status" data-ready={isAssigned}>{isAssigned ? 'Assigned' : 'Pending'}</span>
                     </div>
-                    {isAssigned ? (
-                        <>
-                            <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 18, color: C.text, marginBottom: 2 }}>{displayCountry}</h2>
-                            <p style={{ fontSize: 13, color: C.accent, fontWeight: 500, marginBottom: 16 }}>{committee}</p>
-                        </>
-                    ) : (
-                        <>
-                            <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 18, color: C.text, marginBottom: 2 }}>Not Assigned Yet</h2>
-                            <p style={{ fontSize: 13, color: C.textMuted, fontWeight: 500, marginBottom: 16 }}>{committee ?? 'Awaiting committee approval'}</p>
-                        </>
+                    <div className="dash-pass__avatar">
+                        {flagUrl
+                            ? <img src={flagUrl} alt={displayCountry} className="dash-pass__flag" />
+                            : <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="MYIMUN" />}
+                    </div>
+                    <h2 className="dash-pass__name">{displayCountry ?? 'Not Assigned Yet'}</h2>
+                    <p className="dash-pass__sub">{committee ?? 'Awaiting committee approval'}</p>
+                    <dl className="dash-pass__list">
+                        <div><dt><UserRound size={15} /> Delegate</dt><dd>{user?.name || 'Honorable Delegate'}</dd></div>
+                        <div><dt><BadgeCheck size={15} /> Role</dt><dd>Delegate</dd></div>
+                        <div><dt><Hand size={15} /> Voting</dt><dd>{isAssigned ? 'Present' : 'Pending'}</dd></div>
+                    </dl>
+                    {isEligible && (
+                        <BadgeDownloadButton className="dash-pass__badge" delegateName={certName} country={displayCountry}
+                            flagUrl={flagUrl} committee={committee} committeeAbbr={approvedApp?.committeeAbbr}
+                            eventDate={certDate} location={certLocation || undefined} edition={certEdition} registrationId={registration?.id} />
                     )}
-
-                    {/* Chips */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, width: '100%', marginBottom: 12 }}>
-                        <div className="rounded-lg p-2.5" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
-                            <p style={{ fontSize: 10, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 2 }}>Role</p>
-                            <p style={{ fontSize: 13, color: C.text, fontWeight: 600 }}>Delegate</p>
-                        </div>
-                        <div className="rounded-lg p-2.5" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
-                            <p style={{ fontSize: 10, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 2 }}>Voting</p>
-                            <p style={{ fontSize: 13, fontWeight: 600, color: isAssigned ? C.green : C.textMuted }}>{isAssigned ? 'Present' : 'Pending'}</p>
-                        </div>
-                    </div>
-
-                    {/* Delegate name */}
-                    <div className="w-full rounded-lg p-2.5"
-                        style={{ background: C.bg, border: `1px solid ${C.border}` }}>
-                        <p style={{ fontSize: 10, fontWeight: 600, color: C.textMuted, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 3 }}>Delegate</p>
-                        <p style={{ fontSize: 13, fontWeight: 600, color: C.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.name || 'Honorable Delegate'}</p>
-                    </div>
-                </div>
+                    <Link href="/dashboard/committee" className="dash-pass__cta">My Committee <ArrowRight size={15} /></Link>
+                </section>
 
                 {/* Priority tasks */}
-                <div className="rounded-xl p-5 min-w-0"
-                    style={{ background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow }}>
-                    <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-2">
-                            <span style={{ width: 8, height: 8, borderRadius: '50%', background: C.green, display: 'inline-block', animation: 'live-pulse 2s infinite' }} />
-                            <span style={{ fontSize: 15, fontWeight: 600, color: C.text }}>Priority Tasks</span>
+                <section className="dash-card dash-tasks">
+                    <header className="dash-tasks__head">
+                        <div>
+                            <h2>Priority Tasks</h2>
+                            <p>{doneCount} of {TASKS.length} completed</p>
                         </div>
-                        <span className="text-xs font-medium px-2 py-0.5 rounded-full"
-                            style={{ background: `${C.amber}15`, color: C.amber }}>
-                            {TASKS.filter(t => !t.done).length} Pending
-                        </span>
-                    </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                        <div className="dash-ring" style={{ '--done': `${(doneCount / TASKS.length) * 360}deg` } as React.CSSProperties} aria-hidden="true">
+                            <span>{Math.round((doneCount / TASKS.length) * 100)}%</span>
+                        </div>
+                    </header>
+                    <ul>
                         {TASKS.map(task => {
                             const ps = PSTYLE[task.priority];
-                            const inner = (
-                                <>
-                                    <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                                        style={{ background: ps.iconBg }}>
-                                        {task.done
-                                            ? <CheckCircle size={14} style={{ color: ps.iconColor }} />
-                                            : <Clock size={14} style={{ color: ps.iconColor }} />}
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <p style={{ fontSize: 14, fontWeight: 600, color: C.text, marginBottom: 2 }}>{task.title}</p>
-                                        <div className="flex items-center gap-2">
-                                            <span style={{ fontSize: 12, color: ps.labelColor, fontWeight: 500 }}>{ps.label}</span>
-                                            <span style={{ color: C.border }}>·</span>
-                                            <span style={{ fontSize: 12, color: C.textMuted }}>{task.due}</span>
-                                        </div>
-                                    </div>
-                                    <ArrowRight size={13} style={{ color: C.textMuted, flexShrink: 0 }} />
-                                </>
-                            );
-                            const sharedStyle = { padding: '12px 14px', border: `1px solid ${C.border}`, background: C.bg, borderRadius: 8, display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' };
-                            return task.href ? (
-                                <Link key={task.id} href={task.href} style={sharedStyle}
-                                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#CDD3DE'; (e.currentTarget as HTMLElement).style.background = '#F0F2F5'; }}
-                                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = C.border; (e.currentTarget as HTMLElement).style.background = C.bg; }}>
-                                    {inner}
-                                </Link>
-                            ) : (
-                                <div key={task.id} style={sharedStyle}
-                                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#CDD3DE'; (e.currentTarget as HTMLElement).style.background = '#F0F2F5'; }}
-                                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = C.border; (e.currentTarget as HTMLElement).style.background = C.bg; }}>
-                                    {inner}
-                                </div>
+                            return (
+                                <li key={task.id}>
+                                    <Link href={task.href} className="dash-task" style={{ '--tone': ps.iconColor } as React.CSSProperties}>
+                                        <span className="dash-task__icon">{task.done ? <CheckCircle size={19} /> : <task.icon size={19} />}</span>
+                                        <span className="dash-task__body">
+                                            <b>{task.title}</b>
+                                            <span className="dash-task__meta"><em>{ps.label}</em> {task.due}</span>
+                                        </span>
+                                        <span className="dash-task__go"><ArrowRight size={15} /></span>
+                                    </Link>
+                                </li>
                             );
                         })}
-                    </div>
-                </div>
+                    </ul>
+                </section>
             </div>
 
             {/* ── Acceptance Letter (when accepted) ── */}
@@ -379,8 +367,8 @@ export default function DashboardPage() {
 
             {/* ── Certificate of Participation ── */}
             <div className="rounded-xl overflow-hidden" style={{ position: 'relative', background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow }}>
-                <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] p-5 sm:p-6 lg:p-6"
-                    style={{ gap: 24, alignItems: 'center', filter: isCertAvailable ? 'none' : 'blur(3px)', pointerEvents: isCertAvailable ? 'auto' : 'none', userSelect: isCertAvailable ? 'auto' : 'none' }}>
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] p-5 sm:p-6 lg:p-6" inert={!isCertOpen}
+                    style={{ gap: 24, alignItems: 'center', filter: isCertOpen ? 'none' : 'blur(3px)' }}>
                     <div className="min-w-0">
                         <div className="flex items-center gap-2 mb-3">
                             <div className="w-9 h-9 rounded-xl flex items-center justify-center"
@@ -397,19 +385,33 @@ export default function DashboardPage() {
                             <strong style={{ color: C.text }}>{certName}</strong> for participation in MYIMUN {certDate}.
                         </p>
                         <CertificateDownloadButton
+                            committee={committee}
+                            country={displayCountry}
+                            registrationId={registration?.id}
                             delegateName={certName}
                             eventDate={certDate}
                             location={certLocation}
                             signatory={certSignatory}
+                            director={certDirector}
                             edition={certEdition}
                         />
+                        {AWARD_TYPES.filter(type => myAwards.some(a => a.registrationId === registration?.id && a.type === type)).map(type => (
+                            <div key={type} style={{ marginTop: 10 }}>
+                                <CertificateDownloadButton label={`Download ${AWARDS[type].title} award`} type={type} registrationId={registration?.id}
+                                    delegateName={certName} eventDate={certDate} location={certLocation} signatory={certSignatory}
+                                    edition={certEdition} committee={committee} country={displayCountry} />
+                            </div>
+                        ))}
                     </div>
                     <div className="hidden lg:block">
                         <CertificatePreview
+                            committee={committee}
+                            country={displayCountry}
                             delegateName={certName}
                             eventDate={certDate}
                             location={certLocation}
                             signatory={certSignatory}
+                            director={certDirector}
                             edition={certEdition}
                             scale={0.34}
                         />
@@ -417,13 +419,14 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Lock overlay when not yet available */}
-                {!isCertAvailable && (
+                {!isCertOpen && (
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(1px)' }}>
                         <div style={{ padding: '6px 18px', borderRadius: 999, background: `${C.purple}18`, color: C.purple, fontSize: 13, fontWeight: 700, border: `1px solid ${C.purple}30` }}>
-                            Available from{' '}
-                            {activeEvent?.endDate
-                                ? new Date(activeEvent.endDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-                                : 'the last conference day'}
+                            {!isEligible
+                                ? 'Available once you are accepted and your payment is confirmed'
+                                : `Available from ${activeEvent?.endDate
+                                    ? new Date(activeEvent.endDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+                                    : 'the last conference day'}`}
                         </div>
                     </div>
                 )}

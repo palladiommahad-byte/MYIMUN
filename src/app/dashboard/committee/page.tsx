@@ -11,7 +11,7 @@ import { getFlagUrl } from '@/lib/countries';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    accent: '#0f5eff', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -121,7 +121,7 @@ export default function CommitteePage() {
     const waitingCount = approvedCommittee ? (waitingCounts[approvedCommittee.abbr] ?? 0) : 0;
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 28, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 28, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* ── APPROVED: Committee hub ── */}
             {approvedCommittee && (
@@ -130,7 +130,7 @@ export default function CommitteePage() {
                     {/* Banner */}
                     <div className="committee-hero" style={{
                         borderRadius: 16, padding: '28px 32px',
-                        background: 'linear-gradient(135deg, #0055FF 0%, #1B57E8 55%, #38BDF8 100%)',
+                        background: 'linear-gradient(150deg, #0f5eff 0%, #0a45c8 45%, #051c56 100%)',
                         position: 'relative', overflow: 'hidden',
                     }}>
                         <div style={{ position: 'absolute', top: 0, right: 0, width: 200, height: 200, background: 'rgba(255,255,255,0.10)', borderRadius: '50%', filter: 'blur(50px)', transform: 'translate(30%,-30%)' }} />
@@ -340,7 +340,7 @@ export default function CommitteePage() {
             {/* ── ALL COMMITTEES GRID — always visible ── */}
             <div>
                 <div style={{ marginBottom: 16 }}>
-                    <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: approvedCommittee ? 18 : 26, color: C.text, marginBottom: 4 }}>
+                    <h2 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: approvedCommittee ? 18 : 26, color: C.text, marginBottom: 4 }}>
                         {approvedCommittee ? 'All Committees' : 'Apply to a Committee'}
                     </h2>
                     {!approvedCommittee && (
@@ -481,13 +481,13 @@ export default function CommitteePage() {
                                             ) : isApplied && appStatus === 'Rejected' ? (
                                                 <button onClick={() => handleApply(c.abbr)}
                                                     style={{ width: '100%', padding: '9px 0', borderRadius: 8, border: 'none', background: C.accent, color: '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
-                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
+                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#0a4be0'}
                                                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                                                 ><UserPlus size={13} style={{ display: 'inline', marginRight: 6, verticalAlign: 'middle' }} />Reapply to {c.abbr}</button>
                                             ) : canApply ? (
                                                 <button onClick={() => handleApply(c.abbr)}
                                                     style={{ width: '100%', padding: '9px 0', borderRadius: 8, border: 'none', background: C.accent, color: '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
-                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
+                                                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#0a4be0'}
                                                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                                                 ><UserPlus size={13} style={{ display: 'inline', marginRight: 6, verticalAlign: 'middle' }} />Apply to {c.abbr}</button>
                                             ) : (
@@ -593,7 +593,7 @@ export default function CommitteePage() {
                             >Cancel</button>
                             <button onClick={handleSubmitApplication}
                                 style={{ flex: 2, padding: '11px 0', borderRadius: 8, border: 'none', background: C.accent, color: 'white', fontSize: 14, fontWeight: 600, cursor: 'pointer', boxShadow: `0 2px 8px ${C.accent}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7 }}
-                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
+                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#0a4be0'}
                                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                             >
                                 <UserPlus size={15} /> Submit Application

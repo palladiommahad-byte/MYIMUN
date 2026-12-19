@@ -1,142 +1,102 @@
 /**
- * MYIMUN participation-certificate template.
- *
- * Composites the official element PNGs (in /public/assets/certificate/) at exact
- * positions on a 1200×849 A4-landscape canvas — the same aspect ratio as the
- * background art (3508×2480). Only the delegate NAME and DATE are live text.
- *
- * Elements:
- *   background.png  full pattern + centre watermark   (3508×2480)
- *   logo.png        top-left blue lockup              (1027×354)
- *   badge.png       top-right gold "7 edition" laurel (288×236)
- *   title.png       CERTIFICATE OF PARTICIPATION +sub (2574×295)
- *   body.png        "FOR SUCCESSFULLY PARTICIPATING…" (2163×333)
- *   slogan.png      "One World, One Future…"          (1285×177)
- *   seal.png        official stamp + signature        (403×381)
+ * MYIMUN participation certificate, 1200×849 (A4 landscape): blue chevron
+ * header with gold bands, emblem medallion, two signatories and a QR code that
+ * opens the public verification page. The official stamp, without a signature
+ * (/assets/certificate/cachet.png), sits above the Director General only; signing is by hand.
  */
+
+import { escapeHtml, toTitleCase } from './html';
+import { buildAwardHTML } from './buildAwardHTML';
+import type { CertificateType } from './awards';
+import { CACHET, DIRECTOR, EMBLEM_BLUE, PRESIDENT, PRINT, SAMPLE_VERIFY_URL, SCRIPT, SERIF, TITLE, medallion, ordinal, qrImage } from './certificateArt';
 
 export interface CertificateData {
     delegateName: string;
     eventDate: string;
-    /** Printed (underlined) name under the seal. */
+    /** President of MYIMUN. */
     signatory?: string;
-    /** Location line printed before the date (default "Marrakech"). */
+    /** Director General. */
+    director?: string;
+    /** City printed after the date (default "Marrakech"). */
     location?: string;
-    /** kept for backwards-compat; the edition number is baked into badge.png */
     edition?: number;
+    /** Participation by default; an award uses the award design. */
+    type?: CertificateType;
+    committee?: string;
+    country?: string;
+    /** When set, downloading records the certificate and prints its real QR code. */
+    registrationId?: number;
+    verifyUrl?: string;
+    code?: string;
 }
 
-import { escapeHtml, toTitleCase } from './html';
+const { cobalt, navy, name: nameBlue, gold, goldLight, ink, muted } = PRINT;
 
-const DIR = '/assets/certificate';
+/* Header shapes: blue chevron, gold band, silver side wedges, gold frame. */
+const BACKGROUND = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="849" viewBox="0 0 1200 849" style="position:absolute;left:0;top:0;">
+  <defs>
+    <linearGradient id="certBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${navy}"/><stop offset="1" stop-color="${cobalt}"/></linearGradient>
+    <linearGradient id="certGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E39A12"/><stop offset="0.5" stop-color="${goldLight}"/><stop offset="1" stop-color="#E39A12"/></linearGradient>
+    <linearGradient id="certSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3CAD8"/><stop offset="1" stop-color="#F4F6FA"/></linearGradient>
+  </defs>
+  <path d="M16 170L430 344L16 500Z" fill="url(#certSilver)"/>
+  <path d="M1184 170L770 344L1184 500Z" fill="url(#certSilver)"/>
+  <path d="M16 16H1184V88L600 376L16 88Z" fill="url(#certBlue)"/>
+  <path d="M16 106L600 394L1184 106V158L600 404L16 158Z" fill="url(#certGold)"/>
+  <rect x="9" y="9" width="1182" height="831" fill="none" stroke="${gold}" stroke-width="4"/>
+  <rect x="16" y="16" width="1168" height="817" fill="none" stroke="${gold}" stroke-width="1"/>
+</svg>`;
 
-/** Name is fixed at 72px per design; long names shrink so they never overflow. */
-export function getNameFontSize(name: string): number {
-    const len = (name || '').length;
-    if (len <= 22) return 72;
-    if (len <= 28) return 60;
-    if (len <= 34) return 50;
-    return 42;
-}
-
-export function buildCertificateHTML({
+export function buildCertificateHTML(data: CertificateData): string {
+    if (data.type && data.type !== 'participation') return buildAwardHTML(data.type, data);
+    const {
     delegateName,
     eventDate,
-    signatory = 'Mustapha Ait Mbark',
-    location = 'Marrakech',
+    signatory,
+    director,
+    location,
     edition,
-}: CertificateData): string {
+    verifyUrl,
+    code,
+    committee,
+    country,
+    } = data;
     const name = toTitleCase(delegateName);
-    const nameSize = getNameFontSize(name);
+    const conference = `${edition != null ? `${ordinal(edition)} ` : ''}Moroccan Youth International Model UN`;
 
-    const editionOverlay = edition != null ? `
-      <div style="position:absolute;top:0;left:0;width:96px;height:79px;display:flex;align-items:center;justify-content:center;padding-bottom:6px;pointer-events:none;">
-        <div style="background:rgba(255,248,220,0.88);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
-          <span style="font-family:'Times New Roman',serif;font-size:17px;font-weight:700;color:#7A5600;line-height:1;">${edition}</span>
-        </div>
-      </div>` : '';
+    const role = country ? ` while representing ${escapeHtml(country)}` : '';
+    const where = committee ? `in the ${escapeHtml(committee)} ` : '';
+    const body = (top: number, text: string) =>
+        `<div data-fit="20.5" style="position:absolute;top:${top}px;left:100px;width:1000px;height:29px;line-height:29px;text-align:center;white-space:nowrap;overflow:hidden;font-size:20.5px;">${text}</div>`;
+
+    const signature = (left: number, person: string, role: string) => `
+      <div style="position:absolute;left:${left}px;top:764px;width:260px;height:2px;background:${ink};"></div>
+      <div data-fit="20" style="position:absolute;left:${left}px;top:770px;width:260px;height:24px;line-height:24px;text-align:center;white-space:nowrap;overflow:hidden;font-weight:700;font-size:20px;color:${nameBlue};">${escapeHtml(person)}</div>
+      <div style="position:absolute;left:${left}px;top:796px;width:260px;text-align:center;font-size:14px;font-weight:700;color:${ink};">${role}</div>`;
 
     return `
-    <div class="cert" style="width:1200px;height:849px;position:relative;overflow:hidden;background:#FFFFFF;font-family:'Times New Roman',serif;">
+    <div class="cert" style="width:1200px;height:849px;position:relative;overflow:hidden;background:#FFFFFF;color:${ink};font-family:${SERIF};font-weight:600;">
+      <img src="${EMBLEM_BLUE}" alt="" style="position:absolute;left:380px;top:380px;width:440px;height:440px;opacity:0.07;" />
+      ${BACKGROUND}
 
-      <!-- Background art (pattern + watermark) -->
-      <img src="${DIR}/background.png" alt="" crossorigin="anonymous"
-        style="position:absolute;top:0;left:0;width:1200px;height:849px;object-fit:cover;z-index:0;" />
+      <div style="position:absolute;top:38px;left:0;width:1200px;padding-left:8px;text-align:center;font-family:${TITLE};font-weight:700;font-size:68px;line-height:80px;letter-spacing:8px;color:#FFFFFF;">CERTIFICATE</div>
+      <div style="position:absolute;top:128px;left:0;width:1200px;padding-left:5px;text-align:center;font-weight:800;font-size:24px;line-height:30px;letter-spacing:5px;color:${goldLight};">OF PARTICIPATION</div>
+      ${medallion(488, 186, 224)}
 
-      <!-- ===== Element layer ===== -->
-      <div style="position:absolute;top:0;left:0;width:1200px;height:849px;z-index:1;">
+      <div style="position:absolute;top:426px;left:0;width:1200px;text-align:center;font-size:20px;letter-spacing:2px;color:${ink};">THIS CERTIFICATE IS PRESENTED TO</div>
+      <div data-fit="58" style="position:absolute;top:452px;left:150px;width:900px;height:76px;line-height:76px;text-align:center;white-space:nowrap;overflow:hidden;font-family:${SCRIPT};font-weight:400;font-size:58px;color:${nameBlue};">${escapeHtml(name)}</div>
+      <div style="position:absolute;top:531px;left:220px;width:760px;height:2px;background:${ink};"></div>
 
-        <!-- Logo (top-left) -->
-        <img src="${DIR}/logo.png" alt="" crossorigin="anonymous"
-          style="position:absolute;left:30px;top:26px;width:340px;height:auto;" />
+      ${body(542, `For showcasing outstanding negotiation and leadership skills${role}`)}
+      ${body(571, `${where || 'during the Diplomatic Simulation of the United Nations '}at the ${conference}`)}
+      <div style="position:absolute;top:610px;left:100px;width:1000px;text-align:center;font-size:19px;">Held in ${escapeHtml(location || 'Marrakech')}, <b style="color:${nameBlue};">${escapeHtml(eventDate)}</b></div>
 
-        <!-- Edition badge (top-right) with optional edition number overlay -->
-        <div style="position:absolute;right:40px;top:22px;width:96px;height:79px;">
-          <img src="${DIR}/badge.png" alt="" crossorigin="anonymous"
-            style="width:96px;height:auto;display:block;" />
-          ${editionOverlay}
-        </div>
+      ${signature(94, signatory || PRESIDENT, 'President of MYIMUN')}
+      <img src="${CACHET}" alt="Official stamp" style="position:absolute;left:918px;top:646px;width:116px;height:116px;" />
+      ${signature(846, director || DIRECTOR, 'Director General')}
 
-        <!-- Title + subtitle -->
-        <img src="${DIR}/title.png" alt="Certificate of Participation" crossorigin="anonymous"
-          style="position:absolute;top:160px;left:50%;transform:translateX(-50%);width:880px;height:auto;" />
-
-        <!-- Name (live text) — vertically centred, no rules -->
-        <div style="position:absolute;top:349px;left:90px;right:90px;">
-          <div data-cert-name="1" style="width:100%;font-family:'Edwardian Script ITC','Edwardian Script','Great Vibes',cursive;
-            font-size:${nameSize}px;color:#1AABF0;text-align:center;line-height:1.3;white-space:nowrap;">${escapeHtml(name)}</div>
-        </div>
-
-        <!-- Body text -->
-        <img src="${DIR}/body.png" alt="For successfully participating as a delegate" crossorigin="anonymous"
-          style="position:absolute;top:470px;left:50%;transform:translateX(-50%);width:740px;height:auto;" />
-
-        <!-- Date (live text) -->
-        <div style="position:absolute;top:602px;left:0;right:0;text-align:center;
-          font-family:'Times New Roman',serif;font-size:18px;color:#3A3A3A;letter-spacing:0.01em;">${escapeHtml(location)} from ${escapeHtml(eventDate)}</div>
-
-        <!-- Slogan (bottom-left) -->
-        <img src="${DIR}/slogan.png" alt="One World, One Future" crossorigin="anonymous"
-          style="position:absolute;left:44px;top:748px;width:440px;height:auto;" />
-
-        <!-- Seal + signatory (bottom-right) -->
-        <div style="position:absolute;right:48px;bottom:24px;display:flex;flex-direction:column;align-items:center;gap:2px;">
-          <img src="${DIR}/seal.png" alt="Official seal" crossorigin="anonymous" style="width:128px;height:auto;" />
-          <span style="font-family:'Times New Roman',serif;font-size:12px;color:#3A3A3A;text-decoration:underline;letter-spacing:0.01em;white-space:nowrap;">${escapeHtml(signatory)}</span>
-        </div>
-
-        <!-- Right-edge URL -->
-        <div style="position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;
-          font-family:'Inter',Arial,sans-serif;font-size:9px;font-weight:600;color:#B8BCC4;letter-spacing:0.24em;text-transform:uppercase;white-space:nowrap;">MYIMUN.ORG</div>
-
-      </div>
+      ${qrImage(verifyUrl || SAMPLE_VERIFY_URL, 'position:absolute;left:541px;top:650px;width:118px;height:118px;')}
+      <div style="position:absolute;top:778px;left:450px;width:300px;text-align:center;font-size:10px;font-weight:700;letter-spacing:3px;color:${cobalt};">SCAN TO VERIFY</div>
+      <div style="position:absolute;top:795px;left:450px;width:300px;text-align:center;font-size:11px;font-weight:600;color:${muted};">${code ? `ID ${escapeHtml(code)}` : 'SAMPLE'}</div>
     </div>`;
-}
-
-/**
- * Shift the rendered name so its visual INK is centered, compensating for
- * script-font swashes (e.g. Edwardian Script's leading "A" flourish) that CSS
- * text-align centring ignores (it centres by glyph advance, not ink).
- * Call after the element is in the DOM and fonts are ready.
- */
-export async function centerCertificateName(container: HTMLElement): Promise<void> {
-    const el = container.querySelector<HTMLElement>('[data-cert-name]');
-    if (!el) return;
-    try { await document.fonts.ready; } catch { /* fonts API unavailable */ }
-
-    const cs = getComputedStyle(el);
-    const ctx = document.createElement('canvas').getContext('2d');
-    if (!ctx) return;
-    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-
-    const text = (el.textContent || '').trim();
-    const m = ctx.measureText(text);
-    const advance = m.width;
-    const inkLeft = m.actualBoundingBoxLeft;
-    const inkRight = m.actualBoundingBoxRight;
-    if (!advance || !isFinite(inkLeft) || !isFinite(inkRight)) return;
-
-    // With text-align:center the advance box is centred; shift so the ink is.
-    const delta = (advance - inkRight + inkLeft) / 2;
-    el.style.transform = Math.abs(delta) > 0.5 ? `translateX(${delta}px)` : '';
 }

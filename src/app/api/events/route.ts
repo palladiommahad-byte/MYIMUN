@@ -6,7 +6,7 @@ export const EVENT_FIELDS = [
     'title', 'subtitle', 'edition', 'startDate', 'endDate', 'venue', 'address', 'city', 'country',
     'description', 'guidelines', 'bannerUrl', 'guideImageUrl', 'galleryUrls', 'hotel', 'agenda', 'published',
     'registrationDeadline', 'capacity', 'certEditionNumber', 'certDateDisplay', 'certLocation',
-    'certSignatory', 'letterEditionYear',
+    'certSignatory', 'certDirector', 'letterEditionYear',
 ] as const;
 
 /** GET — public list of conference events. */

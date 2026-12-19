@@ -9,7 +9,7 @@ import { useConference, Conversation } from '@/context/ConferenceContext';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', purple: '#B8923F',
+    accent: '#0f5eff', purple: '#B8923F',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -122,7 +122,7 @@ export default function DelegateMessagesPage() {
     const isGroup = selected?.type === 'group';
 
     return (
-        <div className="delegate-messages-shell" data-mobile-pane={mobilePane} style={{ fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div className="delegate-messages-shell" data-mobile-pane={mobilePane} style={{ fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
             <style jsx>{`
                 .delegate-messages-shell {
                     height: calc(100vh - 140px);
@@ -166,7 +166,7 @@ export default function DelegateMessagesPage() {
             {/* ── Sidebar ── */}
             <div className="delegate-messages-sidebar" style={{ width: 280, display: 'flex', flexDirection: 'column', gap: 12, flexShrink: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 22, color: C.text }}>Messages</h1>
+                    <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 22, color: C.text }}>Messages</h1>
                     {totalUnread > 0 && (
                         <span style={{ background: C.accent, color: 'white', fontSize: 11, fontWeight: 700, padding: '2px 7px', borderRadius: 999 }}>{totalUnread}</span>
                     )}

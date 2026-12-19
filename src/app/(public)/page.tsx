@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ChevronUp, MapPin, Plus, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ChevronUp, Feather, Flag, Globe, Landmark, MapPin, Plus, ScrollText, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useConference } from '@/context/ConferenceContext';
 import { phoneDigits, whatsappHref } from '@/lib/contactLinks';
@@ -30,35 +30,57 @@ const HERO_VIDEO_START = 30;
 /** Keeps a muted YouTube embed looping from `start` using the player's postMessage API
     (no extra script needed). YouTube's own loop=1 always restarts at 0:00. */
 function useYoutubeLoopFrom(iframe: React.RefObject<HTMLIFrameElement | null>, enabled: boolean, start: number) {
+    // True only while the player has been playing long enough for YouTube's own
+    // play/pause icon and title to have faded. Until then the picture stays on top,
+    // and if the browser blocks autoplay the video is simply never shown.
+    const [clean, setClean] = useState(false);
     useEffect(() => {
         if (!enabled) return;
         const send = (func: string, args: unknown[] = []) =>
             iframe.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
         const restart = () => { send('seekTo', [start, true]); send('playVideo'); };
         let duration = 0;
+        let reveal: ReturnType<typeof setTimeout> | undefined;
+        const onState = (state: number) => {
+            if (state === 1) { // playing
+                reveal ??= setTimeout(() => setClean(true), 3500);
+            } else if (state !== 3) { // anything but a short buffering: hide again
+                clearTimeout(reveal);
+                reveal = undefined;
+                setClean(false);
+            }
+        };
+
+        // Ask the player to start sending state/time events (retry until it answers).
+        const listen = () => iframe.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'myimun-hero', channel: 'widget' }), '*');
+        const retry = setInterval(listen, 500);
 
         const onMessage = (event: MessageEvent) => {
             if (event.source !== iframe.current?.contentWindow) return;
             let data: { event?: string; info?: unknown };
             try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch { return; }
-            if (data?.event === 'onStateChange' && data.info === 0) restart(); // 0 = ended
-            if (data?.event === 'infoDelivery' && data.info && typeof data.info === 'object') {
+            clearInterval(retry);
+            if (data?.event === 'onStateChange' && typeof data.info === 'number') {
+                onState(data.info);
+                if (data.info === 0) restart(); // 0 = ended
+            }
+            if (data?.info && typeof data.info === 'object') {
                 const info = data.info as { duration?: number; currentTime?: number; playerState?: number };
                 if (info.duration) duration = info.duration;
+                if (typeof info.playerState === 'number') onState(info.playerState);
                 // Jump back just before the end so YouTube's end screen never shows.
                 if (info.playerState === 0 || (duration && info.currentTime && info.currentTime >= duration - 0.8)) restart();
             }
         };
         window.addEventListener('message', onMessage);
-
-        // Ask the player to start sending state/time events (retry until it is ready).
-        const listen = () => iframe.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'myimun-hero', channel: 'widget' }), '*');
-        const timers = [500, 1500, 3000, 6000].map(ms => setTimeout(listen, ms));
         return () => {
             window.removeEventListener('message', onMessage);
-            timers.forEach(clearTimeout);
+            clearInterval(retry);
+            clearTimeout(reveal);
+            setClean(false);
         };
     }, [iframe, enabled, start]);
+    return clean;
 }
 
 /* Default gallery photos (used until the admin uploads their own) */
@@ -136,7 +158,7 @@ const triggerRegister = () => document.getElementById('register-trigger')?.click
 function useAutoplayEnabled() {
     const [enabled, setEnabled] = useState(false);
     useEffect(() => {
-        const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+        const media = window.matchMedia('(prefers-reduced-motion: no-preference)');
         const sync = () => setEnabled(media.matches);
         sync();
         media.addEventListener('change', sync);
@@ -236,18 +258,37 @@ export default function LandingPage() {
 }
 
 /* ════ HERO ════ */
+/** Sizes the name so it is exactly as wide as the line under it, whatever the font or screen. */
+function useMatchWidth() {
+    const name = useRef<HTMLSpanElement>(null);
+    const line = useRef<HTMLSpanElement>(null);
+    useEffect(() => {
+        const top = name.current, bottom = line.current;
+        if (!top || !bottom || typeof ResizeObserver === 'undefined') return;
+        const fit = () => {
+            top.style.fontSize = '';
+            if (!top.offsetWidth) return;
+            top.style.fontSize = `${parseFloat(getComputedStyle(top).fontSize) * bottom.offsetWidth / top.offsetWidth}px`;
+        };
+        const observer = new ResizeObserver(fit); // the line changes size with the screen and when the font loads
+        observer.observe(bottom);
+        return () => observer.disconnect();
+    }, []);
+    return [name, line] as const;
+}
+
 function Hero() {
     const { landingPage, events, isPublicLoading } = useConference();
     const h = landingPage.hero;
     const slides = h.backgroundImages ?? [];
     const [index, setIndex] = useState(0);
-    const [videoReady, setVideoReady] = useState(false);
     const autoplay = useAutoplayEnabled();
 
     const videoId = youtubeId(h.videoUrl) ?? youtubeId(DEFAULT_HERO_VIDEO);
     const showVideo = autoplay && !!videoId;
+    const [nameRef, lineRef] = useMatchWidth();
     const videoRef = useRef<HTMLIFrameElement>(null);
-    useYoutubeLoopFrom(videoRef, showVideo, HERO_VIDEO_START);
+    const videoReady = useYoutubeLoopFrom(videoRef, showVideo, HERO_VIDEO_START);
     const event = events.find(e => e.published) ?? events[0];
     const dateRange = event ? formatDateRange(event.startDate, event.endDate) : '';
     const place = event ? [event.city, event.country].filter(Boolean).join(', ') : '';
@@ -275,7 +316,6 @@ function Hero() {
                         ref={videoRef}
                         className="site-hero__video"
                         data-ready={videoReady}
-                        onLoad={() => setTimeout(() => setVideoReady(true), 900)}
                         src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&controls=0&disablekb=1&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&start=${HERO_VIDEO_START}`}
                         title="MYIMUN highlights"
                         allow="autoplay; encrypted-media; picture-in-picture"
@@ -292,8 +332,8 @@ function Hero() {
                         {landingPage.ticker.text}
                     </span>
                     <h1 className="site-display site-hero__title site-enter" style={{ '--d': '220ms' } as React.CSSProperties}>
-                        <span className="site-accent">{h.headlineAccent}</span>{' '}
-                        {h.headline}
+                        <span ref={nameRef} className="site-accent site-hero__name">{h.headlineAccent}</span>{' '}
+                        <span ref={lineRef} className="site-hero__rest">{h.headline}</span>
                     </h1>
                     <p className="site-hero__copy site-enter" style={{ '--d': '380ms' } as React.CSSProperties}>{h.subheadline}</p>
                     <div className="site-hero__actions site-enter" style={{ '--d': '520ms' } as React.CSSProperties}>
@@ -639,18 +679,18 @@ function EventAnnouncement() {
 const UN_STORY_IMAGE = '/assets/un-story.webp';
 
 const UN_MILESTONES = [
-    { year: '1942', title: 'A name is born', body: 'On 1 January, 26 nations sign the “Declaration by United Nations”, a name coined by U.S. President Franklin D. Roosevelt.' },
-    { year: '1945', title: 'The Charter is signed', body: 'On 26 June in San Francisco, 50 countries sign the UN Charter. The UN officially comes into existence on 24 October — celebrated every year as UN Day.' },
-    { year: '1946', title: 'The first General Assembly', body: 'On 10 January, delegates of 51 nations meet in London for the very first session of the General Assembly.' },
-    { year: '1956', title: 'Morocco joins', body: 'On 12 November, the same year it regained its independence, Morocco becomes a Member State of the United Nations.' },
-    { year: 'Today', title: 'One world, one table', body: '193 Member States work together on peace and security, human rights, development and climate — from UN Headquarters in New York.' },
+    { year: '1942', icon: Feather, title: 'A name is born', body: 'On 1 January, 26 nations sign the “Declaration by United Nations”, a name coined by U.S. President Franklin D. Roosevelt.' },
+    { year: '1945', icon: ScrollText, title: 'The Charter is signed', body: 'On 26 June in San Francisco, 50 countries sign the UN Charter. The UN officially comes into existence on 24 October — celebrated every year as UN Day.' },
+    { year: '1946', icon: Landmark, title: 'The first General Assembly', body: 'On 10 January, delegates of 51 nations meet in London for the very first session of the General Assembly.' },
+    { year: '1956', icon: Flag, title: 'Morocco joins', body: 'On 12 November, the same year it regained its independence, Morocco becomes a Member State of the United Nations.' },
+    { year: 'Today', icon: Globe, title: 'One world, one table', body: '193 Member States work together on peace and security, human rights, development and climate — from UN Headquarters in New York.' },
 ];
 
 const UN_FACTS = [
-    { value: '1945', label: 'Founded' },
-    { value: '51', label: 'Founding members' },
-    { value: '193', label: 'Member States' },
-    { value: '6', label: 'Principal organs' },
+    { value: '1945', label: 'Founded', icon: CalendarDays },
+    { value: '51', label: 'Founding members', icon: Users },
+    { value: '193', label: 'Member States', icon: Globe },
+    { value: '6', label: 'Principal organs', icon: Landmark },
 ];
 
 /** Shows the UN story photo if one has been added; otherwise a branded placeholder. */
@@ -705,6 +745,7 @@ function UnStory() {
                         <div ref={factsRef} className="site-un__facts site-stagger" data-visible={factsVisible}>
                             {UN_FACTS.map((f, i) => (
                                 <div key={f.label} className="site-un__fact" style={stagger(i)}>
+                                    <f.icon size={22} aria-hidden="true" />
                                     <b>{f.value === '1945' ? f.value : <CountUp value={f.value} />}</b>
                                     <span>{f.label}</span>
                                 </div>
@@ -715,10 +756,14 @@ function UnStory() {
 
                 <ol ref={listRef} className="site-un__timeline site-stagger" data-visible={listVisible}>
                     {UN_MILESTONES.map((m, i) => (
-                        <li key={m.year} className={`site-un__step${m.year === '1956' ? ' site-un__step--morocco' : ''}`} style={stagger(i)}>
-                            <span className="site-un__year">{m.year}</span>
-                            <h3>{m.title}</h3>
-                            <p>{m.body}</p>
+                        <li key={m.year} className={`site-un__step${m.year === '1956' ? ' site-un__step--morocco' : ''}${m.year === 'Today' ? ' site-un__step--now' : ''}`} style={stagger(i)}>
+                            <span className="site-un__node" aria-hidden="true" />
+                            <div className="site-un__card">
+                                <span className="site-un__icon" aria-hidden="true"><m.icon size={20} /></span>
+                                <span className="site-un__year">{m.year}</span>
+                                <h3>{m.title}</h3>
+                                <p>{m.body}</p>
+                            </div>
                         </li>
                     ))}
                 </ol>
@@ -813,7 +858,7 @@ function GallerySection() {
                 {variant === 'feature' && (
                     <span className="site-bento__overlay">
                         <span className="site-bento__pill">
-                            <img src="/assets/MYIMUN-EMBLEM-WHITE.png" alt="" />
+                            <img src="/assets/MYIMUN-EMBLEM-BLUE.png" alt="" />
                             {pill || 'MYIMUN'}
                         </span>
                         <span className="site-bento__title">

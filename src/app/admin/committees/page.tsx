@@ -10,7 +10,7 @@ import { StatCard, StatPanel, BarRow } from '@/components/admin/StatWidgets';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    accent: '#0f5eff', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
     purple: '#B8923F',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
     shadowModal: '0 30px 70px -20px rgba(11,27,61,0.45)',
@@ -187,11 +187,11 @@ function CommitteeModal({ committee, onClose, onSave }: {
     };
 
     return (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)' }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)' }}>
             <div style={{ background: C.surface, borderRadius: 14, padding: 28, width: '100%', maxWidth: 560, maxHeight: '90vh', overflowY: 'auto', boxShadow: C.shadowModal }}>
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-                    <h3 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text }}>
+                    <h3 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 18, fontWeight: 700, color: C.text }}>
                         {committee ? 'Edit Committee' : 'New Committee'}
                     </h3>
                     <button onClick={onClose} style={{ padding: 6, borderRadius: 7, border: 'none', background: 'transparent', cursor: 'pointer', color: C.textMuted }}
@@ -289,7 +289,7 @@ function CommitteeModal({ committee, onClose, onSave }: {
                     >Cancel</button>
                     <button onClick={handleSave} disabled={!form.name.trim() || !form.abbr.trim()}
                         style={{ flex: 2, padding: '10px 0', borderRadius: 8, border: 'none', background: form.name && form.abbr ? C.accent : C.border, color: form.name && form.abbr ? 'white' : C.textMuted, fontSize: 14, fontWeight: 600, cursor: form.name && form.abbr ? 'pointer' : 'not-allowed', boxShadow: form.name && form.abbr ? `0 2px 8px ${C.accent}40` : 'none' }}
-                        onMouseEnter={e => { if (form.name && form.abbr) (e.currentTarget as HTMLElement).style.background = '#1447C9'; }}
+                        onMouseEnter={e => { if (form.name && form.abbr) (e.currentTarget as HTMLElement).style.background = '#0a4be0'; }}
                         onMouseLeave={e => { if (form.name && form.abbr) (e.currentTarget as HTMLElement).style.background = C.accent; }}
                     >{committee ? 'Save Changes' : 'Create Committee'}</button>
                 </div>
@@ -365,17 +365,17 @@ export default function AdminCommitteesPage() {
     };
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+            <div className="page-banner" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                 <div>
-                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Committees</h1>
+                    <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Committees</h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>Manage committee details, topics, directors, and delegate applications.</p>
                 </div>
                 <button onClick={openCreate}
                     style={{ display: 'flex', alignItems: 'center', gap: 7, background: C.accent, color: 'white', padding: '9px 18px', borderRadius: 8, border: 'none', fontWeight: 600, fontSize: 13, cursor: 'pointer', boxShadow: `0 2px 8px ${C.accent}40` }}
-                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#0a4be0'}
                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                 >
                     <Plus size={14} /> New Committee
@@ -383,7 +383,7 @@ export default function AdminCommitteesPage() {
             </div>
 
             {/* ── Aggregate stats ── */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" style={{ gap: 16 }}>
+            <div className="dash-stats">
                 <StatCard label="Committees" value={String(committees.length)} trend={`${totalCapacity} total seats`} iconBg={`${C.accent}15`} iconColor={C.accent} Icon={Shield} />
                 <StatCard label="Capacity" value={String(totalCapacity)} trend={`${avgFillPct}% filled overall`} iconBg={`${C.purple}15`} iconColor={C.purple} Icon={Layers} />
                 <StatCard label="Delegates Assigned" value={String(totalApproved)} trend={`${totalCapacity - totalApproved} seats open`} iconBg={`${C.green}15`} iconColor={C.green} Icon={Users} />

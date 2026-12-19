@@ -29,7 +29,7 @@ export function AcceptanceLetterDownloadButton({ delegateName, editionYear, star
                     padding: '10px 22px',
                     background: loading ? '#9CA3AF' : 'linear-gradient(135deg,#10B981,#059669)',
                     color: '#fff', border: 'none', borderRadius: 10,
-                    fontFamily: '"Inter",sans-serif', fontSize: 14, fontWeight: 600,
+                    fontFamily: '"Dubai","Inter",sans-serif', fontSize: 14, fontWeight: 600,
                     cursor: loading ? 'not-allowed' : 'pointer',
                     boxShadow: loading ? 'none' : '0 4px 14px rgba(16,185,129,0.35)',
                     transition: 'all 0.2s',

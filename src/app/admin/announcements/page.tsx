@@ -8,7 +8,7 @@ import { useConference } from '@/context/ConferenceContext';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', amber: '#F59E0B', green: '#10B981', red: '#EF4444',
+    accent: '#0f5eff', amber: '#F59E0B', green: '#10B981', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -54,11 +54,11 @@ export default function AdminAnnouncementsPage() {
     };
 
     return (
-        <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* Header */}
-            <div>
-                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+            <div className="page-banner">
+                <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     Broadcasts
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Send targeted announcements that appear on delegates&apos; dashboards instantly.</p>
@@ -132,7 +132,7 @@ export default function AdminAnnouncementsPage() {
                         disabled={sending}
                         className="flex items-center gap-2 font-semibold text-sm text-white"
                         style={{ background: C.accent, padding: '10px 22px', borderRadius: 8, boxShadow: `0 2px 8px ${C.accent}40`, opacity: sending ? 0.7 : 1, cursor: sending ? 'default' : 'pointer', border: 'none' }}
-                        onMouseEnter={e => { if (!sending) (e.currentTarget as HTMLElement).style.background = '#1447C9'; }}
+                        onMouseEnter={e => { if (!sending) (e.currentTarget as HTMLElement).style.background = '#0a4be0'; }}
                         onMouseLeave={e => { if (!sending) (e.currentTarget as HTMLElement).style.background = C.accent; }}
                     >
                         {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} {sending ? 'Sending…' : 'Broadcast Now'}

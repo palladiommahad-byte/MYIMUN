@@ -322,6 +322,7 @@ model ConferenceEvent {
   certDateDisplay      String?
   certLocation         String?
   certSignatory        String?
+  certDirector         String?
   letterEditionYear    String?
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
@@ -421,4 +422,31 @@ model Announcement {
   createdAt DateTime @default(now())
 
   @@index([audience])
+}
+
+// What was printed on a certificate or badge, looked up by its QR code.
+// No relation to Registration on purpose: a printed certificate stays verifiable.
+model Certificate {
+  id             Int      @id @default(autoincrement())
+  code           String   @unique
+  registrationId Int
+  delegateName   String
+  type           String   @default("participation") // or an award, see src/lib/awards.ts
+  committee      String?
+  country        String?
+  eventDate      String
+  location       String
+  edition        Int?
+  issuedAt       DateTime @default(now())
+
+  @@unique([registrationId, eventDate, type])
+}
+
+model Award {
+  id             Int      @id @default(autoincrement())
+  registrationId Int
+  type           String
+  createdAt      DateTime @default(now())
+
+  @@unique([registrationId, type])
 }

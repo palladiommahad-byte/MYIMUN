@@ -1,5 +1,6 @@
 'use client';
 
+import { StatCard } from '@/components/admin/StatWidgets';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
     Activity, Clock3, Laptop, Monitor, Radio, RefreshCw,
@@ -10,7 +11,7 @@ import type { PresenceEntry, PresenceSnapshot } from '@/types';
 const C = {
     surface: '#FFFFFF', border: '#E3E8F2', bg: '#F3F6FB',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', purple: '#B8923F', amber: '#F59E0B',
+    accent: '#0f5eff', green: '#10B981', purple: '#B8923F', amber: '#F59E0B',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -162,11 +163,11 @@ export default function LiveUsersPage() {
     const connectionColor = connection === 'live' ? C.green : connection === 'reconnecting' ? C.amber : C.textMuted;
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 22, fontFamily: '"Inter",system-ui,sans-serif' }}>
-            <div className="live-users-titlebar">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
+            <div className="page-banner live-users-titlebar">
                 <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                        <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Live Users</h1>
+                        <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Live Users</h1>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 9px', borderRadius: 999, background: `${connectionColor}12`, color: connectionColor, fontSize: 11, fontWeight: 700 }}>
                             <span className={connection === 'live' ? 'live-users-pulse' : ''} style={{ width: 7, height: 7, borderRadius: '50%', background: connectionColor }} />
                             {connection === 'live' ? 'Live' : connection === 'reconnecting' ? 'Reconnecting' : 'Connecting'}
@@ -182,14 +183,7 @@ export default function LiveUsersPage() {
 
             <div className="live-users-stats">
                 {stats.map(({ label, value, note, Icon, color }) => (
-                    <div key={label} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 8, padding: 18, boxShadow: C.shadow, minWidth: 0 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-                            <p style={{ fontSize: 11, fontWeight: 700, color: C.textMuted, textTransform: 'uppercase' }}>{label}</p>
-                            <div style={{ width: 32, height: 32, borderRadius: 8, background: `${color}12`, color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon size={16} /></div>
-                        </div>
-                        <p style={{ marginTop: 10, fontFamily: '"Sora",Inter,sans-serif', fontSize: 30, fontWeight: 800, color: C.text, lineHeight: 1 }}>{value}</p>
-                        <p style={{ marginTop: 5, fontSize: 11.5, color: C.textMuted }}>{note}</p>
-                    </div>
+                    <StatCard key={label} label={label} value={String(value)} trend={note} iconColor={color} Icon={Icon} />
                 ))}
             </div>
 

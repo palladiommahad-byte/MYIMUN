@@ -76,6 +76,7 @@ export interface ConferenceEvent {
     certDateDisplay?: string;
     certLocation?: string;
     certSignatory?: string;
+    certDirector?: string;
     letterEditionYear?: string;
 }
 
@@ -393,7 +394,7 @@ export const DEFAULT_LANDING: LandingPageData = {
         subheadline: 'MYIMUN is an international platform where youth simulate UN debates, represent countries, and develop diplomacy and leadership skills. Based in Morocco.',
         ctaPrimary: 'Register Now', ctaSecondary: 'Log In',
         videoUrl: '', imageUrl: '',
-        backgroundImages: [],
+        backgroundImages: ['/assets/site/hero-1.jpg', '/assets/site/hero-2.jpg', '/assets/site/hero-3.jpg', '/assets/site/hero-4.jpg'],
         socialProofText: '500+ Delegates', socialProofSub: 'from 50+ countries',
     },
     ticker: { text: "Registration is Closed. We'll be back soon." },
@@ -404,15 +405,15 @@ export const DEFAULT_LANDING: LandingPageData = {
         stat1Prefix: '6th', stat1Value: 'Editions', stat1Label: 'And More',
         stat2Prefix: '', stat2Value: '+436', stat2Label: 'Participants',
         body: "Be part of Morocco's leading Model United Nations experience. Debate global issues, build leadership skills, and connect with passionate youth from across the world.",
-        cta: 'Register Now', image: '',
+        cta: 'Register Now', image: '/assets/site/who-we-are.jpg',
     },
     partners: {
         heading: 'In Strategic Partnership With',
         logos: [
-            { name: 'AL AKHAWAYN UNIVERSITY', image: '' },
-            { name: 'United Nations', image: '/assets/010-un.png' },
-            { name: 'MUN ENCG', image: '' },
-            { name: 'ENCG CASABLANCA', image: '' },
+            { name: 'AL AKHAWAYN UNIVERSITY', image: '/assets/partners/al-akhawayn.png' },
+            { name: 'ENCG CASABLANCA', image: '/assets/partners/encg-casablanca.png' },
+            { name: 'MUN ENCG', image: '/assets/partners/mun-encg.png' },
+            { name: 'AUI MUN', image: '/assets/partners/aui-mun.png' },
         ],
     },
     announcement: {
@@ -432,12 +433,12 @@ export const DEFAULT_LANDING: LandingPageData = {
             'International Committees',
             'Diplomatic Dinner',
         ],
-        cta: 'Register Now', image: '',
+        cta: 'Register Now', image: '/assets/site/announcement.jpg',
     },
     getStarted: {
         tag: 'GET STARTED TODAY',
         heading: 'Join us in Marrakech where youth lead, voices matter, and the world listens.',
-        cta: 'Register Now', contactLabel: 'Message us:', phone: '+212 681 537 480', image: '',
+        cta: 'Register Now', contactLabel: 'Message us:', phone: '+212 681 537 480', image: '/assets/site/get-started.jpg',
     },
     faq: {
         tag: 'FREQUENTLY ASKED QUESTIONS',
@@ -475,7 +476,7 @@ export const DEFAULT_LANDING: LandingPageData = {
         checklist: ['Opening & Closing Ceremonies', 'Public Speaking Workshops', 'Live Hague Simulation', 'Cultural Exchange Evening', 'Diplomatic Dinners', 'Guided Tour of the Medina'],
         ctaLabel: 'Register Now', photo: '',
     },
-    gallery: { eyebrow: 'Gallery', title: 'Moments from MYIMUN', images: [] },
+    gallery: { eyebrow: 'Gallery', title: 'Moments from MYIMUN', images: ['/assets/site/gallery-1.jpg', '/assets/site/gallery-2.jpg', '/assets/site/gallery-3.jpg', '/assets/site/gallery-4.jpg', '/assets/site/gallery-5.jpg', '/assets/site/gallery-6.jpg', '/assets/site/gallery-7.jpg'] },
     committeePhotos: [],
     testimonials: [
         { name: 'Sarah Johnson',  role: 'Delegate 2024 · UK',      quote: 'The most immersive MUN experience I have ever had. World-class organization and incredible debates that challenged me every step of the way.', initials: 'SJ' },
@@ -513,7 +514,10 @@ function resolveLandingPage(saved: Partial<LandingPageData> | undefined): Landin
         // New redesigned sections — merge each onto defaults so older saved state gains them.
         ticker:       { ...DEFAULT_LANDING.ticker,       ...saved.ticker },
         whoWeAre:     { ...DEFAULT_LANDING.whoWeAre,     ...saved.whoWeAre },
-        partners:     { ...DEFAULT_LANDING.partners,     ...saved.partners },
+        partners:     {
+            ...DEFAULT_LANDING.partners, ...saved.partners,
+            ...(saved.partners?.logos?.some(l => l.name?.trim() || l.image) ? {} : { logos: DEFAULT_LANDING.partners.logos }),
+        },
         announcement: { ...DEFAULT_LANDING.announcement, ...saved.announcement },
         getStarted:   { ...DEFAULT_LANDING.getStarted,   ...saved.getStarted },
         faq:          { ...DEFAULT_LANDING.faq,          ...saved.faq },

@@ -11,7 +11,7 @@ const C = {
 /** Card wrapper used to host a Donut / BarRow group with a consistent title. */
 export function StatPanel({ title, subtitle, right, children }: { title: string; subtitle?: string; right?: React.ReactNode; children: React.ReactNode }) {
     return (
-        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="stat-panel" style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 16, padding: 20, boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
                 <div>
                     <h3 style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{title}</h3>
@@ -51,7 +51,7 @@ export function Donut({ segments, size = 116, thickness = 15, centerLabel, cente
                     position: 'absolute', inset: thickness, borderRadius: '50%', background: C.surface,
                     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                 }}>
-                    {centerLabel && <span style={{ fontSize: size * 0.19, fontWeight: 800, color: C.text, fontFamily: '"Sora",Inter,sans-serif', lineHeight: 1 }}>{centerLabel}</span>}
+                    {centerLabel && <span style={{ fontSize: size * 0.19, fontWeight: 800, color: C.text, fontFamily: '"Dubai","Sora",Inter,sans-serif', lineHeight: 1 }}>{centerLabel}</span>}
                     {centerSub && <span style={{ fontSize: size * 0.085, color: C.textMuted, marginTop: 2 }}>{centerSub}</span>}
                 </div>
             </div>
@@ -84,20 +84,16 @@ export function BarRow({ label, value, max, color, sublabel }: { label: string; 
     );
 }
 
-/** Compact KPI tile — icon + label + big number + small trend line. Matches the Overview stat cards. */
-export function StatCard({ label, value, trend, iconBg, iconColor, Icon }: {
-    label: string; value: string; trend?: string; iconBg: string; iconColor: string; Icon: React.ElementType;
+/** KPI tile in the dashboard style: colored icon, label, big number, short note. */
+export function StatCard({ label, value, trend, iconColor, Icon }: {
+    label: string; value: string; trend?: string; iconBg?: string; iconColor: string; Icon: React.ElementType;
 }) {
     return (
-        <div className="flex items-center gap-4 rounded-xl p-5" style={{ background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow, minWidth: 0 }}>
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: iconBg }}>
-                <Icon size={20} style={{ color: iconColor }} />
-            </div>
-            <div style={{ minWidth: 0 }}>
-                <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 2 }}>{label}</p>
-                <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 28, color: C.text, lineHeight: 1 }}>{value}</p>
-                {trend && <p className="mt-1" style={{ fontSize: 12, color: C.textSec, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{trend}</p>}
-            </div>
+        <div className="dash-stat" style={{ '--tone': iconColor } as React.CSSProperties}>
+            <span className="dash-stat__icon"><Icon size={19} /></span>
+            <span className="dash-stat__label">{label}</span>
+            <b className="dash-stat__value">{value}</b>
+            {trend && <span className="dash-stat__hint">{trend}</span>}
         </div>
     );
 }

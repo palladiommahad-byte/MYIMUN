@@ -47,9 +47,9 @@ export function NavigationProgress() {
             <div style={{
                 height: '100%',
                 width: `${width}%`,
-                background: 'linear-gradient(90deg, #0B1B3D, #1B57E8)',
+                background: 'linear-gradient(90deg, #0B1B3D, #0f5eff)',
                 borderRadius: '0 2px 2px 0',
-                boxShadow: '0 0 8px rgba(27, 87, 232,0.6)',
+                boxShadow: '0 0 8px rgba(15, 94, 255,0.6)',
                 opacity: visible ? 1 : 0,
                 transitionProperty: 'width, opacity',
                 transitionDuration: `${width === 100 ? 0.15 : 0.4}s, 0.3s`,

@@ -77,6 +77,6 @@ export const TERMS_SECTIONS: { title: string; body: React.ReactNode }[] = [
     },
     {
         title: '9. Contact',
-        body: <>Questions about these Terms can be sent through <Link href="/dashboard/contact" style={{ color: '#1B57E8', fontWeight: 600 }}>Contact Support</Link>.</>,
+        body: <>Questions about these Terms can be sent through <Link href="/dashboard/contact" style={{ color: '#0f5eff', fontWeight: 600 }}>Contact Support</Link>.</>,
     },
 ];

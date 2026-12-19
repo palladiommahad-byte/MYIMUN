@@ -11,7 +11,7 @@ import { usePathname } from 'next/navigation';
 import { useToast } from '@/components/ui/Toast';
 import { useConference } from '@/context/ConferenceContext';
 import { useAuth } from '@/auth/AuthContext';
-import { Donut, StatPanel } from '@/components/admin/StatWidgets';
+import { StatCard } from '@/components/admin/StatWidgets';
 import { hasAdminPageAccess } from '@/lib/adminPages';
 import { TermsContract, type ContractParty } from '@/components/legal/TermsContract';
 import { RefundReviewModal, REFUND_STATUS_STYLE } from '@/components/admin/RefundReviewModal';
@@ -24,7 +24,7 @@ const C = {
     text:     '#0B1B3D',
     textSec:  '#5D6A82',
     textMuted:'#8A96AD',
-    accent:   '#1B57E8',
+    accent:   '#0f5eff',
     green:    '#10B981',
     amber:    '#F59E0B',
     red:      '#EF4444',
@@ -173,15 +173,12 @@ export default function AdminDashboardPage() {
     const totalRegistered = scopedRegistrations.length;
     const acceptedCount   = scopedRegistrations.filter(r => r.status === 'Accepted').length;
     const pendingRegCount = scopedRegistrations.filter(r => r.status === 'Pending').length;
-    const declinedRegCount = scopedRegistrations.filter(r => r.status === 'Declined').length;
 
     const paidCount   = scopedRegistrations.filter(r => paymentStatusFor(r.delegateId, r.paymentStatus) === 'Paid').length;
     const unpaidCount = totalRegistered - paidCount;
 
     const delegatesWithPapers = new Set(scopedPapers.map(p => p.delegateId)).size;
     const pendingPapers       = scopedPapers.filter(p => p.status === 'Pending').length;
-    const approvedPapers      = scopedPapers.filter(p => p.status === 'Approved').length;
-    const rejectedPapers      = scopedPapers.filter(p => p.status === 'Rejected').length;
 
     const approvedApplications = scopedApplications.filter(a => a.status === 'Approved').length;
 
@@ -209,12 +206,12 @@ export default function AdminDashboardPage() {
     ];
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* ── Page header ── */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="page-banner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 2 }}>
+                    <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 2 }}>
                         {confirmedOnly ? 'Confirmed Delegates' : 'Overview'}
                     </h1>
                     <p style={{ fontSize: 14, color: C.textSec }}>
@@ -234,52 +231,10 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* ── Stat cards ── */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" style={{ gap: 16 }}>
-                {STATS.map(({ label, value, trend, iconBg, iconColor, Icon }) => (
-                    <div key={label} className="flex items-center gap-4 rounded-xl p-5"
-                        style={{ background: C.surface, border: `1px solid ${C.border}`, boxShadow: C.shadow, minWidth: 0 }}>
-                        <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                            style={{ background: iconBg }}>
-                            <Icon size={20} style={{ color: iconColor }} />
-                        </div>
-                        <div style={{ minWidth: 0 }}>
-                            <p style={{ fontSize: 11, fontWeight: 600, color: C.textMuted, letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 2 }}>
-                                {label}
-                            </p>
-                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 800, fontSize: 32, color: C.text, lineHeight: 1 }}>
-                                {value}
-                            </p>
-                            <p className="mt-1" style={{ fontSize: 12, color: C.textSec, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                {trend}
-                            </p>
-                        </div>
-                    </div>
-                ))}
+            <div className="dash-stats">
+                {STATS.map(stat => <StatCard key={stat.label} {...stat} />)}
             </div>
 
-            {/* ── Breakdown donuts ── */}
-            <div className="grid grid-cols-1 sm:grid-cols-3" style={{ gap: 16 }}>
-                <StatPanel title="Registration Status" subtitle={`${totalRegistered} total registrations`}>
-                    <Donut centerLabel={String(totalRegistered)} centerSub="total" segments={[
-                        { value: acceptedCount, color: C.green, label: 'Accepted' },
-                        { value: pendingRegCount, color: C.amber, label: 'Pending' },
-                        { value: declinedRegCount, color: C.red, label: 'Declined' },
-                    ]} />
-                </StatPanel>
-                <StatPanel title="Payment Status" subtitle={`${unpaidCount} unpaid delegate${unpaidCount !== 1 ? 's' : ''}`}>
-                    <Donut centerLabel={totalRegistered > 0 ? `${Math.round((paidCount / totalRegistered) * 100)}%` : '0%'} centerSub="paid" segments={[
-                        { value: paidCount, color: C.green, label: 'Paid' },
-                        { value: unpaidCount, color: C.textMuted, label: 'Unpaid' },
-                    ]} />
-                </StatPanel>
-                <StatPanel title="Position Papers" subtitle={`${scopedPapers.length} submitted`}>
-                    <Donut centerLabel={String(scopedPapers.length)} centerSub="papers" segments={[
-                        { value: approvedPapers, color: C.green, label: 'Approved' },
-                        { value: pendingPapers, color: C.amber, label: 'Pending' },
-                        { value: rejectedPapers, color: C.red, label: 'Rejected' },
-                    ]} />
-                </StatPanel>
-            </div>
 
             {/* ── Delegates per Committee ── */}
             <div className="rounded-xl p-5"

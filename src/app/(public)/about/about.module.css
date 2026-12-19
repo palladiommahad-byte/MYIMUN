@@ -1,5 +1,5 @@
 .page {
-    --blue: var(--site-brand, #1b57e8);
+    --blue: var(--site-brand, #0f5eff);
     --sky: var(--site-sky, #38bdf8);
     --ink: var(--site-ink, #0b1b3d);
     --body: var(--site-muted, #5d6a82);
@@ -149,35 +149,18 @@
 }
 
 .partner {
-    min-height: 96px;
+    min-height: 104px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px 20px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #ffffff;
     color: var(--ink);
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.partner:hover {
-    border-color: transparent;
-    box-shadow: 0 12px 32px -12px rgba(11, 27, 61, 0.18);
 }
 
 .partner img {
-    max-width: 150px;
-    max-height: 60px;
+    width: 100%;
+    max-width: 220px;
+    height: 104px;
     object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.72;
-    transition: filter 0.2s ease, opacity 0.2s ease;
-}
-
-.partner:hover img {
-    filter: none;
-    opacity: 1;
 }
 
 .partner span {
@@ -196,9 +179,9 @@
     padding: 104px 0 112px;
     color: #ffffff;
     background:
-        radial-gradient(900px 500px at 85% 0%, rgba(27, 87, 232, 0.35), transparent 60%),
+        radial-gradient(900px 500px at 85% 0%, rgba(15, 94, 255, 0.35), transparent 60%),
         radial-gradient(700px 420px at 0% 100%, rgba(56, 189, 248, 0.12), transparent 60%),
-        linear-gradient(180deg, var(--ink) 0%, #0f2552 100%);
+        var(--site-gradient);
 }
 
 .whyBand .tag {
@@ -264,7 +247,7 @@
     font-family: var(--site-display, "Sora", sans-serif);
     font-size: 14px;
     font-weight: 700;
-    box-shadow: 0 10px 20px -10px rgba(27, 87, 232, 0.9);
+    box-shadow: 0 10px 20px -10px rgba(15, 94, 255, 0.9);
 }
 
 .feature h3 {
@@ -487,13 +470,12 @@
         font-size: 32px;
     }
 
-    .partnerGrid,
     .featureGrid {
         grid-template-columns: 1fr;
     }
 
     .partnerGrid {
-        gap: 12px;
+        gap: 24px 16px;
     }
 
     .whyBand {

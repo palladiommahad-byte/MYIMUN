@@ -12,7 +12,7 @@ import { fileUrl, uploadFile } from '@/lib/fileStore';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', purple: '#B8923F',
+    accent: '#0f5eff', green: '#10B981', purple: '#B8923F',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -32,9 +32,9 @@ export default function ProfilePage() {
     if (!user) return <p style={{ fontSize: 14, color: C.textSec }}>Loading profile…</p>;
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif' }}>
-            <div>
-                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
+            <div className="page-banner">
+                <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>
                     My Profile
                 </h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Manage your personal information and delegate settings.</p>
@@ -201,10 +201,10 @@ function ProfileContent({ user }: { user: any }) {
                 <div style={{ position: 'relative', width: 80, flexShrink: 0 }}>
                     <div style={{
                         width: 80, height: 80, borderRadius: '50%', overflow: 'hidden',
-                        background: 'linear-gradient(135deg, #1B57E8, #38BDF8)',
+                        background: 'linear-gradient(135deg, #0f5eff, #38BDF8)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         fontSize: 28, fontWeight: 700, color: 'white',
-                        boxShadow: '0 4px 16px rgba(27, 87, 232,0.35)',
+                        boxShadow: '0 4px 16px rgba(15, 94, 255,0.35)',
                     }}>
                         {(isEditing ? formData.avatarUrl : user.avatarUrl)
                             ? <img src={isEditing ? formData.avatarUrl : user.avatarUrl} alt="Profile photo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -292,7 +292,7 @@ function ProfileContent({ user }: { user: any }) {
                         ) : (
                             <button onClick={() => setIsEditing(true)}
                                 style={{ padding: '9px 20px', borderRadius: 8, border: 'none', cursor: 'pointer', background: C.accent, color: 'white', fontSize: 14, fontWeight: 600, boxShadow: `0 2px 8px ${C.accent}40` }}
-                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#1447C9'}
+                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#0a4be0'}
                                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = C.accent}
                             >Edit Profile</button>
                         )}

@@ -16,12 +16,12 @@ import { AppShell, type AppNavGroup, type AppNavItem } from './AppShell';
 
 /* ── Landing-page section sub-nav items ── */
 export const LANDING_SECTIONS = [
-    { key: 'hero',         label: 'Hero',          icon: LayoutTemplate, color: '#1B57E8' },
+    { key: 'hero',         label: 'Hero',          icon: LayoutTemplate, color: '#0f5eff' },
     { key: 'ticker',       label: 'Ticker Bar',    icon: Zap,            color: '#F59E0B' },
     { key: 'whoWeAre',     label: 'Who We Are',    icon: Info,           color: '#B8923F' },
     { key: 'partners',     label: 'Partners',      icon: Users,          color: '#10B981' },
     { key: 'announcement', label: 'Announcement',  icon: Calendar,       color: '#EF4444' },
-    { key: 'getStarted',   label: 'Get Started',   icon: Star,           color: '#1B57E8' },
+    { key: 'getStarted',   label: 'Get Started',   icon: Star,           color: '#0f5eff' },
     { key: 'gallery',      label: 'Gallery',       icon: ImageIcon,      color: '#EF4444' },
     { key: 'faq',          label: 'FAQ',           icon: MessageSquare,  color: '#10B981' },
     { key: 'footer',       label: 'Footer',        icon: Info,           color: '#F59E0B' },
@@ -43,7 +43,7 @@ const NAV_GROUPS: { label: string; items: Omit<AppNavItem, 'badge'>[] }[] = [
             { label: 'Delegates',       icon: Users,         path: '/admin/delegates' },
             { label: 'Payments',        icon: CreditCard,    path: '/admin/payments' },
             { label: 'Position Papers', icon: FileText,      path: '/admin/papers' },
-            { label: 'Certificates',    icon: Award,         path: '/admin/certificates' },
+            { label: 'Certificates & Badges',    icon: Award,         path: '/admin/certificates' },
         ],
     },
     {
@@ -136,7 +136,7 @@ export const AdminLayout: React.FC<{ children: ReactNode }> = ({ children }) => 
                     </p>
                     {firstAllowedPage && (
                         <button onClick={() => router.push(firstAllowedPage.path)}
-                            style={{ marginTop: 8, padding: '10px 18px', borderRadius: 10, border: 'none', background: '#1B57E8', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
+                            style={{ marginTop: 8, padding: '10px 18px', borderRadius: 10, border: 'none', background: '#0f5eff', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
                             Go to {firstAllowedPage.label}
                         </button>
                     )}

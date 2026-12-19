@@ -7,7 +7,7 @@ import { ShieldCheck } from 'lucide-react';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8',
+    accent: '#0f5eff',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -52,13 +52,13 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 
 export default function PrivacyPolicyPage() {
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif', maxWidth: 760 }}>
-            <div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif', maxWidth: 760 }}>
+            <div className="page-banner">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
-                    <div style={{ width: 40, height: 40, borderRadius: 10, background: `${C.accent}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 40, height: 40, borderRadius: 10, background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <ShieldCheck size={19} style={{ color: C.accent }} />
                     </div>
-                    <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>
+                    <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>
                         Privacy Policy
                     </h1>
                 </div>
@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
             <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 14, padding: '28px 28px', boxShadow: C.shadow, display: 'flex', flexDirection: 'column', gap: 22 }}>
                 {SECTIONS.map(s => (
                     <section key={s.title}>
-                        <h2 style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 15, fontWeight: 700, color: C.text, marginBottom: 6 }}>{s.title}</h2>
+                        <h2 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 15, fontWeight: 700, color: C.text, marginBottom: 6 }}>{s.title}</h2>
                         <p style={{ fontSize: 13.5, color: C.textSec, lineHeight: 1.7 }}>{s.body}</p>
                     </section>
                 ))}

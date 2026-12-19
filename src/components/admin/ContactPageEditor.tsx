@@ -7,7 +7,7 @@ import { DEFAULT_CONTACT_PAGE, resolveContactPage, type ContactPageData, type Co
 
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2', text: '#0B1B3D', textSec: '#5D6A82',
-    textMuted: '#8A96AD', accent: '#1B57E8', green: '#10B981', red: '#EF4444',
+    textMuted: '#8A96AD', accent: '#0f5eff', green: '#10B981', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -96,11 +96,11 @@ export function ContactPageEditor({ onBack }: { onBack: () => void }) {
     const iconButton: React.CSSProperties = { width: 30, height: 30, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 6, border: `1px solid ${C.border}`, background: C.surface, color: C.textSec, cursor: 'pointer' };
     const twoColumns: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 };
 
-    return <div style={{ maxWidth: 1000, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20, paddingBottom: 48, fontFamily: '"Inter",system-ui,sans-serif' }}>
+    return <div style={{ maxWidth: 1000, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 20, paddingBottom: 48, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <button type="button" title="Back to events" onClick={onBack} style={{ ...iconButton, width: 38, height: 38 }}><ArrowLeft size={17} /></button>
-                <div><h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Contact Page</h1><p style={{ marginTop: 4, fontSize: 14, color: C.textSec }}>Manage public contact details, enquiry form copy, and social links.</p></div>
+                <div><h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text }}>Contact Page</h1><p style={{ marginTop: 4, fontSize: 14, color: C.textSec }}>Manage public contact details, enquiry form copy, and social links.</p></div>
             </div>
             <button type="button" onClick={save} disabled={saving} style={{ minWidth: 150, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7, padding: '10px 16px', borderRadius: 8, border: 'none', background: C.accent, color: 'white', fontSize: 13, fontWeight: 600, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.65 : 1 }}>
                 {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Save Page

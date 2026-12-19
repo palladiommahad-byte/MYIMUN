@@ -69,7 +69,7 @@ export const Navbar: React.FC = () => {
                 <div className="site-shell site-nav__inner">
                     <Link href="/" className="site-nav__brand" onClick={() => setIsMobileMenuOpen(false)}>
                         <img
-                            src={navTransparent ? '/assets/MYIMUN-EMBLEM-WHITE.png' : '/assets/MYIMUN-EMBLEM-BLUE.png'}
+                            src="/assets/MYIMUN-EMBLEM-WHITE.png"
                             alt="MYIMUN — Moroccan Youth International Model UN"
                         />
                     </Link>

@@ -17,7 +17,7 @@ import { RefundSection } from './RefundSection';
 const C = {
     bg: '#F3F6FB', surface: '#FFFFFF', border: '#E3E8F2',
     text: '#0B1B3D', textSec: '#5D6A82', textMuted: '#8A96AD',
-    accent: '#1B57E8', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
+    accent: '#0f5eff', green: '#10B981', amber: '#F59E0B', red: '#EF4444',
     shadow: '0 1px 2px rgba(11,27,61,0.04), 0 12px 28px -16px rgba(11,27,61,0.22)',
 };
 
@@ -115,11 +115,11 @@ export default function PaymentsPage() {
     const showPending = accepted && !paid && payment?.status === 'Pending';
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Inter",system-ui,sans-serif' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontFamily: '"Dubai","Inter",system-ui,sans-serif' }}>
 
             {/* Header */}
-            <div>
-                <h1 style={{ fontFamily: '"Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Payments</h1>
+            <div className="page-banner">
+                <h1 style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontWeight: 700, fontSize: 26, color: C.text, marginBottom: 4 }}>Payments</h1>
                 <p style={{ fontSize: 14, color: C.textSec }}>Select your registration package and submit your payment receipt.</p>
             </div>
 
@@ -232,7 +232,7 @@ export default function PaymentsPage() {
                                             )}
                                             <div style={{ fontSize: 36, lineHeight: 1, marginBottom: 10 }}>{pkg.emoji}</div>
                                             <p style={{ fontSize: 16, fontWeight: 700, color: '#fff', marginBottom: 4 }}>{pkg.name}</p>
-                                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 26, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+                                            <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 26, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
                                                 {formatMoney(Number(pkg.price), pkg.currency)}
                                                 <span style={{ fontSize: 13, fontWeight: 500, opacity: 0.85 }}> / person</span>
                                             </p>
@@ -287,7 +287,7 @@ export default function PaymentsPage() {
             {showSubmitForm && activePackage && (
                 <>
                     {/* Selected package summary */}
-                    <div style={{ background: 'linear-gradient(135deg, #0B1B3D, #1B57E8)', borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', boxShadow: `0 8px 24px ${C.accent}40` }}>
+                    <div style={{ background: 'linear-gradient(135deg, #0B1B3D, #0f5eff)', borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', boxShadow: `0 8px 24px ${C.accent}40` }}>
                         <div style={{ width: 54, height: 54, borderRadius: 14, background: 'rgba(255,255,255,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, flexShrink: 0 }}>
                             {activePackage.emoji}
                         </div>
@@ -297,7 +297,7 @@ export default function PaymentsPage() {
                                 {activePackage.badge && <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'rgba(255,255,255,0.2)', color: '#fff' }}>{activePackage.badge}</span>}
                             </div>
                             <p style={{ fontSize: 16, fontWeight: 700, color: '#fff', marginBottom: 2 }}>{activePackage.name}</p>
-                            <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 28, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+                            <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 28, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
                                 {formatMoney(Number(activePackage.price), activePackage.currency)}
                             </p>
                         </div>
@@ -469,7 +469,7 @@ export default function PaymentsPage() {
                                         {paidPkg?.badge && <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'rgba(255,255,255,0.25)', color: '#fff' }}>{paidPkg.badge}</span>}
                                     </div>
                                     <p style={{ fontSize: 17, fontWeight: 700, color: '#fff', marginBottom: 2 }}>{payment.packageName ?? 'Registration Package'}</p>
-                                    <p style={{ fontFamily: '"Sora",Inter,sans-serif', fontSize: 24, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+                                    <p style={{ fontFamily: '"Dubai","Sora",Inter,sans-serif', fontSize: 24, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
                                         {formatMoney(payment.amount, paidPkg?.currency ?? paymentSettings.currency)} <span style={{ fontSize: 13, fontWeight: 500, opacity: 0.8 }}>paid</span>
                                     </p>
                                 </div>
